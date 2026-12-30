@@ -434,6 +434,18 @@ A1: yol
 A2: araba kiralamak | Araba vapuru | benzin istasyonu | biniş kartı | Deniz otobüsü | direksiyon | fren | gecikme | hız | iniş
 A2: kalkış | kaza | park yeri | tünel | uçuş | vize | yakıt
 B1: birinci mevki | Cankurtaran sandalı | Cankurtaran yeleği | gümrük | Güverte | kamara | seyahat sigortası | turist mevki | şerit
+A1: minibüs | dolmuş | kamyon | helikopter | itfaiye aracı | polis arabası
+A2: troleybüs | metrobüs | çift katlı otobüs | okul servisi | şehirler arası otobüs | arazi aracı | üstü açık araba | elektrikli araba | yarış arabası | kamyonet
+A2: tır | elektrikli skuter | üç tekerlekli bisiklet | dağ bisikleti | kaykay | yolcu uçağı | sıcak hava balonu | drone | paraşüt | hızlı tren
+A2: vagon | teleferik | yat | yelkenli | sandal | balıkçı teknesi | şişme bot | sal | denizaltı | çöp kamyonu
+A2: ekskavatör | buldozer | vinç | traktör | çim biçme makinesi
+B1: pikap | limuzin | motokaravan | çekme karavan | panelvan | römork | moped | kargo uçağı | pervaneli uçak | deniz uçağı
+B1: planör | zeplin | yamaç paraşütü | özel jet | ambulans helikopter | yangın söndürme uçağı | çift kanatlı uçak | banliyö treni | yük treni | buharlı lokomotif
+B1: füniküler | at arabası | fayton | kar motosikleti | sürat teknesi | deniz kanosu | sahil güvenlik botu | deniz bisikleti | katamaran | gondol
+B1: buzkıran | kruvaziyer gemisi | konteyner gemisi | petrol tankeri | römorkör | mavna | yol süpürme aracı | kar küreme aracı | damperli kamyon | beton mikseri
+B1: yol silindiri | mobil vinç | forklift | tekerlekli yükleyici | greyder | kazıcı yükleyici | sepetli vinç | biçerdöver | ilaçlama makinesi | su tankeri
+B1: yakıt tankeri | araç taşıyıcı
+B2: hava yastıklı tekne | asfalt serme makinesi | beton pompası | paletli vinç | balya makinesi | frigorifik kamyon | para nakil aracı
 
 [vegetables] default=A2
 A1: acı biber | balkabağı | beyaz lahana | bezelye | biber | brokoli | domates | domates salatası | fasulye | havuç

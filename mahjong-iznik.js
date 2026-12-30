@@ -58,7 +58,7 @@ const Iznik = (() => {
     ["ibibik","ispinoz","tırtıl","güve","eşek arısı","bombus arısı","peygamberdevesi","ağustos böceği","cırcır böceği"],
     ["hamam böceği","geyik böceği","mayıs böceği","yaprak biti","kene","tarantula","kırkayak","çıyan","solucan"],
   ].flat().forEach((key,cell)=>pictures.set(key,{sheet:41,cell}));
-  // Листы 42–51. Каждая миниатюра с собственным белым полем.
+  // Листы 42–55. Каждая миниатюра с собственным белым полем.
   [
     ["çekiç balığı","balina köpek balığı","büyük beyaz köpek balığı","manta vatozu","uçan balık","kürk foku","deniz aslanı","katil balina","mavi balina","ispermeçet balinası","turna balığı","yayın balığı","tatlı su levreği","mersin balığı","pirana","ringa balığı","morina","barbunya balığı","palamut","kefal","deniz süngeri","deniz tarağı","denizşakayığı","kerevit","müren"],
     ["ara papağanı","jako papağanı","sultan papağanı","cennet papağanı","yeşil papağan","şakrak kuşu","tarla kuşu","baştankara","sığırcık","guguk kuşu","alakarga","karatavuk","kuyruksallayan","kumru","ebabil","puhu","atmaca","çaylak","albatros","deniz papağanı","arı kuşu","emu","kivi kuşu","beç tavuğu","kaz yavrusu"],
@@ -69,7 +69,11 @@ const Iznik = (() => {
     ["ladin","köknar","sedir ağacı","servi","ardıç","kavak","ıhlamur ağacı","kayın","dişbudak","karaağaç","akasya","okaliptüs","mimoza","defne ağacı","at kestanesi","elma ağacı","armut ağacı","kiraz ağacı","erik ağacı","kayısı ağacı","zeytin ağacı","limon ağacı","portakal ağacı","incir ağacı","ceviz ağacı"],
     ["leylak","yasemin","ortanca","zakkum","begonvil","açelya","kamelya","şimşir","alıç","kuşburnu","mürver","hanımeli","funda","forsitya","kadıntuzluğu","karahindiba","ısırgan otu","yonca","sinir otu","kuzukulağı","adaçayı","melisa","rezene","tarhun","civanperçemi"],
     ["şakayık","nergis","sümbül","süsen","glayöl","kasımpatı","yıldız çiçeği","gerbera","petunya","begonya","gelincik çiçeği","peygamber çiçeği","kardelen","inci çiçeği","unutmabeni","hercai menekşe","çuha çiçeği","kadife çiçeği","çan çiçeği","çiğdem","nilüfer","lotus","anemon","frezya","aslanağzı"],
-    ["aloe vera","devetabanı","paşa kılıcı","kauçuk bitkisi","benjamin çiçeği","barış çiçeği","flamingo çiçeği","kurdele çiçeği","para çiçeği","aşk merdiveni","sardunya","siklamen","yılbaşı çiçeği","afrika menekşesi","difenbahya","eğrelti otu","saz","bambu","sarı kantaron","kamış","fidan","filiz","kozalak","meşe palamudu","karınca yuvası"]
+    ["aloe vera","devetabanı","paşa kılıcı","kauçuk bitkisi","benjamin çiçeği","barış çiçeği","flamingo çiçeği","kurdele çiçeği","para çiçeği","aşk merdiveni","sardunya","siklamen","yılbaşı çiçeği","afrika menekşesi","difenbahya","eğrelti otu","saz","bambu","sarı kantaron","kamış","fidan","filiz","kozalak","meşe palamudu","karınca yuvası"],
+    ["minibüs","dolmuş","troleybüs","metrobüs","çift katlı otobüs","okul servisi","şehirler arası otobüs","arazi aracı","pikap","üstü açık araba","elektrikli araba","yarış arabası","limuzin","motokaravan","çekme karavan","kamyon","kamyonet","tır","panelvan","römork","elektrikli skuter","moped","üç tekerlekli bisiklet","dağ bisikleti","kaykay"],
+    ["helikopter","yolcu uçağı","kargo uçağı","pervaneli uçak","deniz uçağı","planör","sıcak hava balonu","zeplin","drone","yamaç paraşütü","paraşüt","özel jet","ambulans helikopter","yangın söndürme uçağı","çift kanatlı uçak","hızlı tren","banliyö treni","yük treni","buharlı lokomotif","vagon","teleferik","füniküler","at arabası","fayton","kar motosikleti"],
+    ["yat","yelkenli","sandal","sürat teknesi","balıkçı teknesi","hava yastıklı tekne","deniz kanosu","şişme bot","sahil güvenlik botu","deniz bisikleti","katamaran","sal","gondol","denizaltı","buzkıran","kruvaziyer gemisi","konteyner gemisi","petrol tankeri","römorkör","mavna","itfaiye aracı","polis arabası","çöp kamyonu","yol süpürme aracı","kar küreme aracı"],
+    ["ekskavatör","buldozer","damperli kamyon","beton mikseri","yol silindiri","vinç","mobil vinç","forklift","tekerlekli yükleyici","greyder","asfalt serme makinesi","beton pompası","kazıcı yükleyici","sepetli vinç","paletli vinç","traktör","biçerdöver","balya makinesi","ilaçlama makinesi","çim biçme makinesi","su tankeri","yakıt tankeri","frigorifik kamyon","para nakil aracı","araç taşıyıcı"]
   ].forEach((names,i)=>names.forEach((key,cell)=>pictures.set(key,{sheet:42+i,cell})));
   pictures.set('uçmak',{sheet:40,cell:0});
   pictures.set('kukumav',pictures.get('baykuşcuk'));
@@ -167,6 +171,10 @@ const Iznik = (() => {
   const corrections = new Map([['yemek','еда / есть'],['kavun','дыня'],['yiyecek','еда'],['tadım','дегустация'],
     ['kivi','киви'],['beyaz lahana','белокочанная капуста'],['çay','чай'],['saat','часы, час']]);
   const fixes={
+    'araba vapuru':['паром','автомобильный паром'],'vapur':['пароход','пассажирский паром'],
+    'deniz otobüsü':['судно на подводных крыльях','морской автобус'],
+    'araba kiralamak':['аренда автомобиля','арендовать машину'],
+    'uçak':['самолет','самолёт'],'trafik':['трафик','дорожное движение'],
     'ayak':['нога','стопа'],'el':['рука','кисть руки'],
     'abla':['сестра','старшая сестра'],'ocak':['январь / плита, очаг','январь'],
     'serin':['холодный','прохладный'],'eklem':['связка (сустав)','сустав'],
@@ -371,7 +379,7 @@ const Iznik = (() => {
     },
   };
   function tileRect(sheet,cell){
-    if(sheet>=42 && sheet<=51)return [((cell%5)*112+3)/560,(Math.floor(cell/5)*112+3)/560,106/560,106/560];
+    if(sheet>=42 && sheet<=55)return [((cell%5)*112+3)/560,(Math.floor(cell/5)*112+3)/560,106/560,106/560];
     if(sheet===41)return [((cell%9)*112+3)/1008,(Math.floor(cell/9)*112+3)/1008,106/1008,106/1008];
     if(sheet===40)return [0,0,1,1];
     const edges=rows[sheet] || [0,100,200,300,400,500,600,700,800];
@@ -461,7 +469,11 @@ const Iznik = (() => {
   for(const key of ["eşek","deve","fare","yarasa","kanguru","koala","tembel hayvan","oklu kirpi","kutup ayısı","panter","japon balığı","bukalemun","kobra","tavus kuşu","kuğu","pelikan","kırlangıç","sinek kuşu","civciv","ördek yavrusu","tırtıl","peygamberdevesi","hamam böceği","solucan"]) clearArt.add(key);
   for(const key of 'balina|fok|köpek balığı|kılıç balığı|vatoz|balık|papağan|kuş|güvercin|kuğu|penguen|ayı|boğa|at|keçi|yılan|baykuş|sincap|gelincik|köpek|kedi|geyik|ardıç kuşu|şahin'.split('|'))captioned.add(key);
   for(const key of 'arı|böcek|karınca|sinek|kelebek|güve|eşek arısı|bombus arısı|ipek böceği|ağaç|çam ağacı|ot|çalı|çiçek|menekşe|papatya|orkide|sukulent|gül|nane|fesleğen|biberiye|kekik|dal|tohum|gövde'.split('|'))captioned.add(key);
+  for(const key of 'araba|bisiklet|motosiklet|metro|otobüs|tramvay|tren|uçak|tekne|gemi|vapur|araba vapuru|cankurtaran sandalı|deniz otobüsü|çekici|ambulans|jetski|kano'.split('|'))captioned.add(key);
   const shortCaption=new Map(Object.entries({
+    "biçerdöver":"комбайн",
+    "kar küreme aracı":"снегоочиститель",
+    "araba vapuru":"автопаром","ambulans helikopter":"санитарный вертолёт",
     "baharatlı":"пряный","eksik":"неполный","eski moda":"старомодный","halsiz":"без сил","karma":"комби-кожа","katı":"твёрдый","pişmiş":"готовый","sığ":"мелкий","tertemiz":"чистейший","ızgara":"на гриле","adisyon":"счёт в кафе","spesiyal":"фирм. блюдо","alkol":"алкоголь","oda ısısında":"комнатной t°","tatlı (içki)":"сладкий","koyu sütlü":"с молоком","paket":"упаковка","rahatsız olmak":"ощущать дискомфорт","kayıtsız kalmak":"быть равнодушным","seyahat sigortası":"турстраховка","alet":"тренажёр","duruş":"осанка","tekrar":"повтор","yüzme yarışması":"заплыв","üyelik":"абонемент","bakiye":"баланс","danışma":"справочная","faiz":"процент","havale":"перевод","taksit":"рассрочка","tek yollu cadde":"улица в одну сторону","rezerve":"бронь","sanat (yer)":"искусство","müzik (yer)":"музыка","kilo":"вес в кг","bağırsak":"кишечник","diz kapağı":"надколенник","eğitim":"образование","sınıf defteri":"журнал","karbon kağıdı":"копирка","bu akşam":"сегодня вечером","dinleyici":"слушатель","performans":"выступление","telefon numarası":"№ телефона","enstrumantal müzik":"без вокала","oda müziği":"камерная музыка","gün ışığı tipi (film)":"плёнка для солнца","yapay ışık tipi (film)":"плёнка для ламп","poz sayıcı":"счётчик кадров","normal (benzin)":"бензин 82","su (araba)":"вода для авто","süper (benzin)":"бензин супер","saç maskesi":"маска для волос","saç serumu":"сыворотка для волос","saç yağı":"масло для волос","tırnak kremi":"крем для ногтей","vücut peelingi":"скраб","vücut sütü":"молочко","şampuan (yağlı saç için)":"для жирных волос","şampuan (kuru saç için)":"для сухих волос","saç jölesi":"гель для волос","krem":"крем","tıraş losyonu":"после бритья","yüz losyonu":"лосьон","renk açma":"осветление","mizanpli":"мытьё и укладка","şehir içi":"письмо по городу","ameliyat":"операция","dikkat":"внимание","kuruluk":"сухость","kızarıklık":"покраснение","muayene":"осмотр","rapor":"медсправка","yoğun bakım":"реанимация","yara merhemi":"мазь для ран","boğaz pastili":"пастилки","mide bozukluğu":"несварение","gargara":"полоскание","zatürree":"пневмония","apse":"нарыв","portföy":"портфель","kampanya":"рекламная кампания","müşteri sadakati":"лояльность","iş yükü":"нагрузка","mali tablo":"финотчёт","raporlama dönemi":"период отчёта","fesih":"расторжение","gizlilik maddesi":"пункт о тайне","arkadaki (diş)":"задний зуб","aşağıdaki (diş)":"нижний зуб","öndeki (diş)":"передний зуб","yukarıdaki (diş)":"верхний зуб","skor":"счёт","uzatma":"доп. время","boşluk":"пропуск","nokta":"точка","seçenek":"вариант","soru işareti":"знак вопроса","ünlem işareti":"знак «!»","gelecek":"будущий","32 mb hafıza":"память 32 МБ","amca":"дядя по отцу","dayı":"дядя по маме","hala":"тётя по отцу","kan bağı":"родство","kuzen":"кузен, кузина","yenge":"жена дяди","eş":"супруг(а)",
     'bekletmek':'выдерживать','bırakmak':'оставлять','vücut geliştirmek':'качать мышцы',
     'ezberlemek':'заучивать','dönüş yapmak':'поворачивать',
@@ -838,7 +850,7 @@ const Iznik = (() => {
       el.textContent=data===true ? "✓ Маджонг доступен без интернета" : "Для загрузки слов и картинок нужен интернет";
       channel.port1.close();
     };
-    sw.controller?.postMessage("iznik-status-v56",[channel.port2]);
+    sw.controller?.postMessage("iznik-status-v57",[channel.port2]);
   }
   return {deck,art,hasIllustration,label,fit,fitAll,checkOffline,preferCustom};
 })();
