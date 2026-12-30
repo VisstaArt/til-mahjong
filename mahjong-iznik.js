@@ -58,7 +58,7 @@ const Iznik = (() => {
     ["ibibik","ispinoz","tırtıl","güve","eşek arısı","bombus arısı","peygamberdevesi","ağustos böceği","cırcır böceği"],
     ["hamam böceği","geyik böceği","mayıs böceği","yaprak biti","kene","tarantula","kırkayak","çıyan","solucan"],
   ].flat().forEach((key,cell)=>pictures.set(key,{sheet:41,cell}));
-  // Листы 42–55. Каждая миниатюра с собственным белым полем.
+  // Листы 42–58. Каждая миниатюра с собственным белым полем.
   [
     ["çekiç balığı","balina köpek balığı","büyük beyaz köpek balığı","manta vatozu","uçan balık","kürk foku","deniz aslanı","katil balina","mavi balina","ispermeçet balinası","turna balığı","yayın balığı","tatlı su levreği","mersin balığı","pirana","ringa balığı","morina","barbunya balığı","palamut","kefal","deniz süngeri","deniz tarağı","denizşakayığı","kerevit","müren"],
     ["ara papağanı","jako papağanı","sultan papağanı","cennet papağanı","yeşil papağan","şakrak kuşu","tarla kuşu","baştankara","sığırcık","guguk kuşu","alakarga","karatavuk","kuyruksallayan","kumru","ebabil","puhu","atmaca","çaylak","albatros","deniz papağanı","arı kuşu","emu","kivi kuşu","beç tavuğu","kaz yavrusu"],
@@ -73,7 +73,10 @@ const Iznik = (() => {
     ["minibüs","dolmuş","troleybüs","metrobüs","çift katlı otobüs","okul servisi","şehirler arası otobüs","arazi aracı","pikap","üstü açık araba","elektrikli araba","yarış arabası","limuzin","motokaravan","çekme karavan","kamyon","kamyonet","tır","panelvan","römork","elektrikli skuter","moped","üç tekerlekli bisiklet","dağ bisikleti","kaykay"],
     ["helikopter","yolcu uçağı","kargo uçağı","pervaneli uçak","deniz uçağı","planör","sıcak hava balonu","zeplin","drone","yamaç paraşütü","paraşüt","özel jet","ambulans helikopter","yangın söndürme uçağı","çift kanatlı uçak","hızlı tren","banliyö treni","yük treni","buharlı lokomotif","vagon","teleferik","füniküler","at arabası","fayton","kar motosikleti"],
     ["yat","yelkenli","sandal","sürat teknesi","balıkçı teknesi","hava yastıklı tekne","deniz kanosu","şişme bot","sahil güvenlik botu","deniz bisikleti","katamaran","sal","gondol","denizaltı","buzkıran","kruvaziyer gemisi","konteyner gemisi","petrol tankeri","römorkör","mavna","itfaiye aracı","polis arabası","çöp kamyonu","yol süpürme aracı","kar küreme aracı"],
-    ["ekskavatör","buldozer","damperli kamyon","beton mikseri","yol silindiri","vinç","mobil vinç","forklift","tekerlekli yükleyici","greyder","asfalt serme makinesi","beton pompası","kazıcı yükleyici","sepetli vinç","paletli vinç","traktör","biçerdöver","balya makinesi","ilaçlama makinesi","çim biçme makinesi","su tankeri","yakıt tankeri","frigorifik kamyon","para nakil aracı","araç taşıyıcı"]
+    ["ekskavatör","buldozer","damperli kamyon","beton mikseri","yol silindiri","vinç","mobil vinç","forklift","tekerlekli yükleyici","greyder","asfalt serme makinesi","beton pompası","kazıcı yükleyici","sepetli vinç","paletli vinç","traktör","biçerdöver","balya makinesi","ilaçlama makinesi","çim biçme makinesi","su tankeri","yakıt tankeri","frigorifik kamyon","para nakil aracı","araç taşıyıcı"],
+    ["banka","banka şubesi","kart yuvası","para haznesi","tuş takımı","para çekme","para yatırma","bakiye sorgulama","makbuz","banka hesabı","mobil bankacılık","internet bankacılığı","hesap hareketleri","hesap özeti","sanal kart","temassız ödeme","karekod","kart şifresi","tek kullanımlık şifre","parmak izi","döviz","döviz bürosu","döviz kuru","kumbara","kiralık kasa"],
+    ["para gönderme","alıcı","gönderen","dekont","otomatik ödeme","kart limiti","kayıp kart","kart yenileme","kartı bloke etme","müşteri hizmetleri","sıra numarası","kimlik doğrulama","imza örneği","ödeme takvimi","konut kredisi","taşıt kredisi","mevduat","faiz oranı","nakit avans","pos cihazı","elektrik faturası","su faturası","doğal gaz faturası","kira ödemesi","bağış"],
+    ["pazarlama","dijital pazarlama","arama motoru","anahtar kelime","bağlantı","web sitesi","site haritası","mobil uyumluluk","tıklama","gösterim","sosyal medya","takipçi","beğeni","yorum","paylaşım","içerik takvimi","satış hunisi","e-ticaret","müşteri","satış grafiği","proje","görev listesi","son tarih","ihracat","fiyat artışı"]
   ].forEach((names,i)=>names.forEach((key,cell)=>pictures.set(key,{sheet:42+i,cell})));
   pictures.set('uçmak',{sheet:40,cell:0});
   pictures.set('kukumav',pictures.get('baykuşcuk'));
@@ -171,6 +174,7 @@ const Iznik = (() => {
   const corrections = new Map([['yemek','еда / есть'],['kavun','дыня'],['yiyecek','еда'],['tadım','дегустация'],
     ['kivi','киви'],['beyaz lahana','белокочанная капуста'],['çay','чай'],['saat','часы, час']]);
   const fixes={
+    'havale':['банковский перевод','перевод внутри банка'],
     'araba vapuru':['паром','автомобильный паром'],'vapur':['пароход','пассажирский паром'],
     'deniz otobüsü':['судно на подводных крыльях','морской автобус'],
     'araba kiralamak':['аренда автомобиля','арендовать машину'],
@@ -379,7 +383,7 @@ const Iznik = (() => {
     },
   };
   function tileRect(sheet,cell){
-    if(sheet>=42 && sheet<=55)return [((cell%5)*112+3)/560,(Math.floor(cell/5)*112+3)/560,106/560,106/560];
+    if(sheet>=42 && sheet<=58)return [((cell%5)*112+3)/560,(Math.floor(cell/5)*112+3)/560,106/560,106/560];
     if(sheet===41)return [((cell%9)*112+3)/1008,(Math.floor(cell/9)*112+3)/1008,106/1008,106/1008];
     if(sheet===40)return [0,0,1,1];
     const edges=rows[sheet] || [0,100,200,300,400,500,600,700,800];
@@ -850,7 +854,7 @@ const Iznik = (() => {
       el.textContent=data===true ? "✓ Маджонг доступен без интернета" : "Для загрузки слов и картинок нужен интернет";
       channel.port1.close();
     };
-    sw.controller?.postMessage("iznik-status-v57",[channel.port2]);
+    sw.controller?.postMessage("iznik-status-v58",[channel.port2]);
   }
   return {deck,art,hasIllustration,label,fit,fitAll,checkOffline,preferCustom};
 })();

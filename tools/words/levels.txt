@@ -107,6 +107,24 @@ B2: geri bildirim | getiri | gizlilik maddesi | hedef kitle | hisse senedi | his
 B2: liderlik | likidite | madde (sözleşme) | mali tablo | marka bilinirliği | mevzuat | müzakereci | müşteri sadakati | nakit akışı | pazar payı
 B2: politika (şirket) | portföy | raporlama dönemi | risk yönetimi | sermaye | son teklif | taviz | temettü | ticari marka | uzlaşma
 B2: vergi beyannamesi | vergi denetimi | vergi matrahı | vergi teşviki | verimlilik | vizyon | yaptırım | yönetim kurulu | zamanaşımı | çifte vergilendirme
+A1: müşteri
+A2: pazarlama | arama motoru | anahtar kelime | bağlantı | web sitesi | tıklama | sosyal medya | takipçi
+A2: beğeni | yorum | paylaşım | e-ticaret | satış grafiği | proje | görev listesi | son tarih
+A2: fiyat artışı | SEO | arama sorgusu | arama sonuçları | alan adı | ana sayfa | sayfa başlığı | reklam bütçesi
+A2: reklam metni | erişim | potansiyel müşteri | satış teklifi | satış hedefi | rakip | içerik üretimi | ürün tanıtımı
+A2: yönetim | planlama | iş planı | sorumluluk | ekip lideri | faaliyet raporu | toplantı | gündem
+A2: tedarikçi | iş ortağı | girişimci | insan kaynakları | ekonomi | piyasa | işsizlik | hayat pahalılığı
+A2: asgari ücret | merkez bankası | net zarar
+B1: dijital pazarlama | site haritası | mobil uyumluluk | gösterim | içerik takvimi | satış hunisi | ihracat | arama motoru optimizasyonu
+B1: organik trafik | ücretli trafik | arama hacmi | arama amacı | sıralama | görünürlük | tarama | dizine ekleme
+B1: geri bağlantı | dahili bağlantı | açılış sayfası | meta açıklaması | sayfa hızı | teknik SEO | yerel SEO | anahtar kelime araştırması
+B1: içerik pazarlaması | sosyal medya yönetimi | reklam grubu | hedefleme | yeniden pazarlama | etkileşim | etkileşim oranı | tıklama oranı
+B1: tıklama başına maliyet | dönüşüm | dönüşüm oranı | dönüşüm izleme | edinme başına maliyet | müşteri adayı | müşteri kazanımı | müşteri ilişkileri yönetimi
+B1: satış kanalı | satış sonrası hizmet | rakip analizi | pazar araştırması | konumlandırma | marka kimliği | proje yönetimi | iş süreci
+B1: iş bölümü | yetki devri | iş performansı | performans göstergesi | iş takibi | iş geliştirme | dış ticaret | ekonomik büyüme
+B1: satın alma gücü | millî gelir | ciro | hasılat | net kâr | kâr marjı | sabit gider | değişken gider
+B1: birim maliyet | mali yıl | durgunluk | katma değer vergisi | gelir vergisi | kurumlar vergisi
+B2: reklam harcamalarının getirisi | başa baş noktası | gayrisafi yurt içi hasıla
 
 [calendar] default=A2
 A1: akşam | aralık | ağustos | bazen | belki | Bu akşam | bugün | buçuk | cuma | cumartesi
@@ -485,3 +503,23 @@ B1: karşılaştırmak | kaşımak | kirletmek | korumak | meraklanmak | okşama
 B1: sağlamak | sergilemek | sinyal vermek | sotelemek | süzme | süzmek | sıçramak | takdir etmek | tartışmak | tedavi etmek
 B1: temas etmek | yaklaşmak | yalamak | yolda kalmak | yükselmek | önlemek | ötmek | övmek | şakalamak | şükretmek
 B2: arıtmak | cıvıldamak | gevelemek | yalanmak | yansımak
+
+[finance] default=A2
+A1: banka | banka şubesi | para çekme | para yatırma | bakiye sorgulama | banka hesabı | mobil bankacılık | kart şifresi
+A1: kumbara | para gönderme | kayıp kart | müşteri hizmetleri | sıra numarası | elektrik faturası | su faturası | doğal gaz faturası
+A1: kartlı işlemler | kartsız işlemler | ana menü | diğer işlemler | hızlı para çekme | tutar | diğer tutar | kullanılabilir bakiye
+A1: yetersiz bakiye | bilgi fişi | kart iadesi | devam | geri | çıkış yap | onayla | vazgeç
+A1: tekrar dene | şifremi unuttum | hesaplarım | hesap numarası | müşteri numarası | IBAN | fatura ödeme | doğrulama kodu
+A1: bildirim | şifre değişikliği | kart ayarları | kartlarım | giriş yap | ayarlar
+A2: kart yuvası | para haznesi | tuş takımı | makbuz | internet bankacılığı | hesap hareketleri | hesap özeti | sanal kart
+A2: temassız ödeme | karekod | tek kullanımlık şifre | parmak izi | döviz | döviz bürosu | döviz kuru | alıcı
+A2: gönderen | dekont | otomatik ödeme | kart limiti | kart yenileme | kartı bloke etme | kimlik doğrulama | imza örneği
+A2: ödeme takvimi | POS cihazı | kira ödemesi | bağış | para birimi | işlem ücreti | günlük limit | kalan limit
+A2: düzeltme | şube kodu | EFT | FAST | kayıtlı alıcı | açıklama | işlem tarihi | işlem geçmişi
+A2: referans numarası | son ödeme tarihi | kredi kartı borcu | vadesiz hesap | vadeli hesap | döviz hesabı | maaş hesabı | hesap açma
+A2: hesap kapatma | alış kuru | satış kuru | döviz alım satımı | kredi başvurusu | güvenlik kodu | oturum süresi | internet alışverişi
+A2: yurt dışı işlemleri | şüpheli işlem | geçici bloke | başarısız işlem | müşteri temsilcisi | işlem iptali | onay bekliyor | bekleyen işlemler
+A2: transfer limiti | şifre oluştur | güvenli çıkış | maaş ödemesi | vergi ödemesi | işlem onayı
+B1: kiralık kasa | konut kredisi | taşıt kredisi | mevduat | faiz oranı | nakit avans | ödeme talimatı | asgari ödeme tutarı
+B1: dönem borcu | ortak hesap | vade | ihtiyaç kredisi | ödeme planı | gecikme faizi | hesap kesim tarihi | anapara
+B1: harcama itirazı | kurumsal bankacılık | ticari hesap | toplu ödeme | onay yetkisi | yetkili kullanıcı | tedarikçi ödemesi | tahsilat

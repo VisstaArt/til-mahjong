@@ -4,7 +4,7 @@
     "title": "Как действовать в экстренной ситуации",
     "source": "razgovornik",
     "count": 13,
-    "sizeKB": 2.0
+    "sizeKB": 2
   },
   {
     "id": "kak-pomenyat-dengi",
@@ -200,7 +200,7 @@
     "title": "Семья",
     "source": "til",
     "count": 87,
-    "sizeKB": 21.0
+    "sizeKB": 21
   },
   {
     "id": "moy-den",
@@ -228,6 +228,34 @@
     "title": "Мнения",
     "source": "til",
     "count": 56,
-    "sizeKB": 15.0
+    "sizeKB": 15
+  },
+  {
+    "id": "bank-atm",
+    "title": "Банкомат · снять и внести деньги",
+    "source": "til",
+    "count": 39,
+    "sizeKB": 6.8
+  },
+  {
+    "id": "bank-mobile",
+    "title": "Мобильный банк · счета и переводы",
+    "source": "til",
+    "count": 37,
+    "sizeKB": 6.8
+  },
+  {
+    "id": "bank-help",
+    "title": "В банке · вопросы и проблемы",
+    "source": "til",
+    "count": 26,
+    "sizeKB": 4.9
+  },
+  {
+    "id": "biznes-seo",
+    "title": "SEO и продвижение · разговор с клиентом",
+    "source": "til",
+    "count": 18,
+    "sizeKB": 3.9
   }
 ]

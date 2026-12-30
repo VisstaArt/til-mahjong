@@ -1,0 +1,189 @@
+{
+  "id": "bank-help",
+  "title": "В банке · вопросы и проблемы",
+  "source": "til",
+  "phrases": [
+    {
+      "ru": "Где взять талон электронной очереди?",
+      "tr": "Nereden sıra numarası alabilirim?",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Я хочу открыть счёт.",
+      "tr": "Hesap açmak istiyorum.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Какие документы нужны?",
+      "tr": "Hangi belgeler gerekli?",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Моего паспорта достаточно?",
+      "tr": "Pasaportum yeterli mi?",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Какая комиссия?",
+      "tr": "Komisyon ne kadar?",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Моя карта не работает.",
+      "tr": "Kartım çalışmıyor.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Я потеряла карту.",
+      "tr": "Kartımı kaybettim.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Банкомат забрал мою карту.",
+      "tr": "ATM kartımı yuttu.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Банкомат не выдал деньги.",
+      "tr": "ATM para vermedi.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Деньги не пришли.",
+      "tr": "Para gelmedi.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Можете говорить помедленнее?",
+      "tr": "Daha yavaş konuşabilir misiniz?",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Можете это написать?",
+      "tr": "Bunu yazabilir misiniz?",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Я хочу открыть текущий счёт.",
+      "tr": "Vadesiz hesap açmak istiyorum.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Нужен документ, подтверждающий адрес?",
+      "tr": "Adres belgesi gerekiyor mu?",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Я хочу обновить номер телефона.",
+      "tr": "Telefon numaramı güncellemek istiyorum.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Когда придёт моя банковская карта?",
+      "tr": "Banka kartım ne zaman gelecek?",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Можно получить выписку по счёту?",
+      "tr": "Hesap özetimi alabilir miyim?",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Заблокируйте, пожалуйста, мою карту прямо сейчас.",
+      "tr": "Kartımı hemen bloke eder misiniz?",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Эту операцию совершала не я.",
+      "tr": "Bu işlemi ben yapmadım.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "С моего счёта дважды списали деньги.",
+      "tr": "Hesabımdan iki kez para çekildi.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Банкомат принял деньги, но они не поступили на счёт.",
+      "tr": "ATM paramı aldı ama para hesabıma geçmedi.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Деньги со счёта списались, но банкомат их не выдал.",
+      "tr": "Hesabımdan para düştü ama ATM parayı vermedi.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Я отправила деньги не на тот счёт.",
+      "tr": "Yanlış hesaba para gönderdim.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Как я могу оспорить операцию?",
+      "tr": "İtiraz başvurusu nasıl yapabilirim?",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Как узнать статус моего обращения?",
+      "tr": "Başvurumun durumunu öğrenebilir miyim?",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Я хочу поговорить с оператором.",
+      "tr": "Müşteri temsilcisiyle görüşmek istiyorum.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    }
+  ]
+}

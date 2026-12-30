@@ -6,18 +6,23 @@
 // Чтобы приложение работало без интернета целиком, при установке кладём в кеш не
 // только код, но и все данные (слова, фразы, диалоги, грамматику) — списки файлов
 // берём из их manifest.json, так что новые темы попадают в кеш сами.
-const CACHE_NAME = "til-mahjong-v57";
+const CACHE_NAME = "til-mahjong-v58";
 
 const IZ_ART = Array.from({ length: 35 }, (_, i) => `./assets/iznik/mini-${i}.webp`);
 for(let i=35;i<40;i++) IZ_ART.push(`./assets/iznik/mini-${i}.jpg`);
 IZ_ART.push("./assets/iznik/mini-40.jpg","./assets/iznik/mini-41.webp");
-for(let i=42;i<=55;i++) IZ_ART.push(`./assets/iznik/mini-${i}.webp`);
+for(let i=42;i<=58;i++) IZ_ART.push(`./assets/iznik/mini-${i}.webp`);
 const WORD_MANIFEST = "./assets/words/manifest.json";
 const WORD_LEVELS = "./assets/words/levels.json";
 const wordFiles = topics => [WORD_LEVELS, ...topics.map(t => `./assets/words/${t.slug}.json`)];
 const APP_SHELL = [
   "./mahjong-iznik.js",
   "./mahjong-topics.js",
+  "./bank-practice.js",
+  "./assets/phrases/bank-atm.json",
+  "./assets/phrases/bank-mobile.json",
+  "./assets/phrases/bank-help.json",
+  "./assets/phrases/biznes-seo.json",
   "./assets/iznik/topics.webp",
   "./assets/iznik/butterfly.webp",
   ...IZ_ART,
@@ -87,7 +92,7 @@ async function cacheWords(cache) {
 }
 
 self.addEventListener("message", event => {
-  if (event.data !== "iznik-status-v57" || !event.ports[0]) return;
+  if (event.data !== "iznik-status-v58" || !event.ports[0]) return;
   const reply = ok => event.ports[0].postMessage(ok);
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
@@ -113,7 +118,7 @@ async function precacheData(cache) {
     )
   );
   const missing = async (u) => !(await caches.match(u));
-  const topics = lists.flat();
+  const topics = lists.flat().filter(url => !APP_SHELL.includes(url));
   const need = await Promise.all(topics.map(missing));
   const urls = [...DATA_FILES, ...topics.filter((_, i) => need[i])];
   await Promise.allSettled(urls.map((u) => cache.add(reload(u))));

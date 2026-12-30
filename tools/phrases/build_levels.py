@@ -19,11 +19,11 @@ ORDER = ["A1", "A2", "B1", "B2"]
 # Путь тем: уровень темы и порядок внутри уровня — от самого нужного в первые дни.
 PATH = [
     ("A1", ["privetstvie", "znakomstvo", "voprositelnye-slova", "obscheprinyatye-slova", "semya", "moy-den",
-            "vremya", "restoran", "pokupki-servis", "v-gorode"]),
+            "vremya", "restoran", "pokupki-servis", "v-gorode", "bank-atm", "bank-mobile", "bank-help"]),
     ("A2", ["puteshestvie", "v-otele", "zdorove", "o-pogode", "kak-pomenyat-dengi", "na-tamozhne",
             "osmotr-dostoprimechatelnostey", "razvlecheniya-otdyh", "kak-deystvovat-v-ekstrennoy-situacii",
             "nekotorye-poleznye-nadpisi-i-vyveski"]),
-    ("B1", ["zhaloby-problemy", "rabota", "mneniya", "biznes-vstrechi-i-ofis"]),
+    ("B1", ["zhaloby-problemy", "rabota", "mneniya", "biznes-vstrechi-i-ofis", "biznes-seo"]),
     ("B2", ["biznes-peregovory", "biznes-marketing", "biznes-upravlenie-personalom", "biznes-strategiya-i-politika",
             "biznes-investicii", "biznes-buhgalteriya", "biznes-nalogi", "biznes-yurisprudenciya",
             "ustoychivye-vyrazheniya-so-slovom-allah"]),

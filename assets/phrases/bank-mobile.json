@@ -1,0 +1,266 @@
+{
+  "id": "bank-mobile",
+  "title": "Мобильный банк · счета и переводы",
+  "source": "til",
+  "phrases": [
+    {
+      "ru": "Я хочу посмотреть остаток на счёте.",
+      "tr": "Bakiyemi görmek istiyorum.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Сколько денег у меня на счёте?",
+      "tr": "Hesabımda ne kadar para var?",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Я хочу отправить деньги.",
+      "tr": "Para göndermek istiyorum.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Выберите получателя.",
+      "tr": "Alıcıyı seçin.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Введите IBAN.",
+      "tr": "IBAN girin.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Укажите назначение платежа.",
+      "tr": "Açıklama yazın.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Проверьте данные.",
+      "tr": "Bilgileri kontrol edin.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Скачать подтверждение платежа.",
+      "tr": "Dekontu indir.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Поделиться подтверждением платежа.",
+      "tr": "Dekontu paylaş.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Я забыла пароль.",
+      "tr": "Şifremi unuttum.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Я хочу оплатить счёт.",
+      "tr": "Fatura ödemek istiyorum.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Отправить код ещё раз.",
+      "tr": "Kodu tekrar gönder.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Посмотрите операции по счёту.",
+      "tr": "Hesap hareketlerinizi görüntüleyin.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Выберите счёт, на который поступят деньги.",
+      "tr": "Paranın gönderileceği hesabı seçin.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Выберите счёт, с которого спишут деньги.",
+      "tr": "Paranın çekileceği hesabı seçin.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Введите имя и фамилию получателя.",
+      "tr": "Alıcının adını ve soyadını girin.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Введите сумму перевода.",
+      "tr": "Göndermek istediğiniz tutarı girin.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Сохранить получателя?",
+      "tr": "Alıcıyı kaydetmek ister misiniz?",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Операция ожидает подтверждения.",
+      "tr": "İşleminiz onay bekliyor.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Перевод выполнен.",
+      "tr": "Para transferi gerçekleşti.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Не удалось выполнить операцию.",
+      "tr": "İşleminiz gerçekleştirilemedi.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Время сеанса истекло.",
+      "tr": "Oturum süreniz doldu.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Войдите ещё раз.",
+      "tr": "Lütfen tekrar giriş yapın.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Никому не сообщайте код подтверждения.",
+      "tr": "Doğrulama kodunu kimseyle paylaşmayın.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "До какого числа нужно заплатить?",
+      "tr": "Son ödeme tarihi ne zaman?",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Я хочу подключить автоплатёж.",
+      "tr": "Otomatik ödeme talimatı vermek istiyorum.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Сейчас у вас нет задолженности.",
+      "tr": "Güncel borcunuz bulunmamaktadır.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Я хочу разрешить покупки по карте в интернете.",
+      "tr": "Kartımı internet alışverişine açmak istiyorum.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Как изменить лимит моей карты?",
+      "tr": "Kartımın limitini nasıl değiştirebilirim?",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Я хочу сообщить о подозрительной операции.",
+      "tr": "Şüpheli bir işlem bildirmek istiyorum.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Откройте меню денежных переводов.",
+      "tr": "Para transferleri menüsünü açın.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Где мои счета?",
+      "tr": "Hesaplarım nerede?",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Перейдите в раздел платежей.",
+      "tr": "Ödemeler bölümüne girin.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "У вас нет прав на эту операцию.",
+      "tr": "İşlem yetkiniz bulunmamaktadır.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Операция отправлена на подтверждение.",
+      "tr": "İşlem onaya gönderildi.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Посмотрите операции, ожидающие подтверждения.",
+      "tr": "Onay bekleyen işlemleri görüntüleyin.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Вы превысили лимит операции.",
+      "tr": "İşlem limitini aştınız.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    }
+  ]
+}

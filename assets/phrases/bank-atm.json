@@ -1,0 +1,280 @@
+{
+  "id": "bank-atm",
+  "title": "Банкомат · снять и внести деньги",
+  "source": "til",
+  "phrases": [
+    {
+      "ru": "Вставьте карту.",
+      "tr": "Kartınızı takın.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Введите ПИН-код.",
+      "tr": "Şifrenizi girin.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Выберите операцию.",
+      "tr": "İşlem seçin.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Выберите счёт.",
+      "tr": "Hesap seçin.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Я хочу снять деньги.",
+      "tr": "Para çekmek istiyorum.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Я хочу внести деньги.",
+      "tr": "Para yatırmak istiyorum.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Введите сумму.",
+      "tr": "Tutarı girin.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Выберите другую сумму.",
+      "tr": "Başka bir tutar seçin.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Пожалуйста, подождите.",
+      "tr": "Lütfen bekleyin.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Заберите деньги.",
+      "tr": "Paranızı alın.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Заберите карту.",
+      "tr": "Kartınızı alın.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Заберите чек.",
+      "tr": "Fişinizi alın.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Операция завершена.",
+      "tr": "İşlem tamamlandı.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Вернитесь в главное меню.",
+      "tr": "Ana menüye dönün.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Мне положить деньги сюда?",
+      "tr": "Parayı buraya mı koyayım?",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Я могу здесь снять деньги?",
+      "tr": "Buradan para çekebilir miyim?",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Введите сумму, которую хотите снять.",
+      "tr": "Çekmek istediğiniz tutarı girin.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Выберите счёт для внесения денег.",
+      "tr": "Para yatıracağınız hesabı seçin.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Положите купюры в лоток.",
+      "tr": "Banknotları para haznesine yerleştirin.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Расправьте купюры и вставьте их снова.",
+      "tr": "Banknotları düzeltip tekrar yerleştirin.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Идёт пересчёт денег.",
+      "tr": "Paranız sayılıyor.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Хотите добавить ещё купюры?",
+      "tr": "Eklemek istediğiniz başka banknot var mı?",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Заберите непринятые купюры.",
+      "tr": "Kabul edilmeyen banknotları geri alın.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Проверьте внесённую сумму.",
+      "tr": "Yatırılan tutarı kontrol edin.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Сумма верна?",
+      "tr": "Tutar doğru mu?",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Подтверждаете операцию?",
+      "tr": "İşlemi onaylıyor musunuz?",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Хотите получить чек?",
+      "tr": "Bilgi fişi ister misiniz?",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Хотите выполнить ещё одну операцию?",
+      "tr": "Başka bir işlem yapmak ister misiniz?",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "За операцию будет взята комиссия.",
+      "tr": "İşlem için ücret alınacaktır.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Вы превысили дневной лимит снятия наличных.",
+      "tr": "Günlük para çekme limitinizi aştınız.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "На счёте недостаточно средств.",
+      "tr": "Bakiyeniz yetersiz.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Вы ввели неверный ПИН-код.",
+      "tr": "Şifrenizi yanlış girdiniz.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Этот банкомат сейчас не работает.",
+      "tr": "Bu ATM şu anda hizmet dışıdır.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Ваша операция отменена.",
+      "tr": "İşleminiz iptal edildi.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Не забудьте забрать карту.",
+      "tr": "Kartınızı almayı unutmayın.",
+      "tl": null,
+      "sub": null,
+      "level": "A2"
+    },
+    {
+      "ru": "Вставьте вашу карту.",
+      "tr": "Kartınızı yerleştiriniz.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Пожалуйста, наберите ПИН-код.",
+      "tr": "Lütfen şifrenizi tuşlayınız.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Пожалуйста, заберите деньги.",
+      "tr": "Lütfen paranızı alınız.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    },
+    {
+      "ru": "Пожалуйста, заберите карту.",
+      "tr": "Lütfen kartınızı alınız.",
+      "tl": null,
+      "sub": null,
+      "level": "A1"
+    }
+  ]
+}
