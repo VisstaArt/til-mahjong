@@ -356,6 +356,7 @@ const LAYER_SHIFT = 7; // px смещения на слой — создаёт �
 const textClues = new Set(["kaç","tane","renk","boya","karton","kara","hayvan","hava","hayat","leş","çevre","yaşamak","gerekmek",
   "nefes","din","hindistan","ingiltere","rusya","berrak","kötü","sert","birçok","bol bol","canlı","en","farklı","ölen","beceri","metin","yakında","ilişki","başvuru","kimisi","ticari marka"]);
 function isTextClue(word) {
+  if (typeof Iznik!=="undefined" && Iznik.hasIllustration?.(word.tr)) return false;
   return textClues.has(word.tr) || Object.prototype.hasOwnProperty.call(DIRECTION_LETTERS,word.tr) ||
     (word.theme==="Числительные" && !Object.prototype.hasOwnProperty.call(NUMBER_VALUES,word.tr)) ||
     (word.theme==="Цвета" && !Object.prototype.hasOwnProperty.call(COLOR_WORDS,word.tr));
