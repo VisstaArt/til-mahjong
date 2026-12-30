@@ -791,12 +791,16 @@ main {
   object-fit: contain;
 }
 
-/* Числительные показываются самим числом, крупно, без картинки. */
-.tile.type-image.has-number {
-  font-size: 1.4rem;
-  font-weight: 800;
-  padding: 2px;
+/* Одна строка для чисел на поле, в словаре и в карточке совпадения. */
+.iz-number {
+  display:block; white-space:nowrap; word-break:normal; overflow-wrap:normal;
+  font:700 20px/1.1 Arial,sans-serif; font-variant-numeric:tabular-nums;
+  color:#75451c; letter-spacing:0; -webkit-text-size-adjust:100%;
 }
+.iz-number.thousand {font-size:17px}
+.iz-number.million {font-size:11px}
+.match-icon .iz-number {font-size:26px}
+.match-icon .iz-number.million {font-size:13px}
 
 .tile.type-word {
   background: var(--word-bg);
@@ -1172,7 +1176,7 @@ main {
 
 @media (max-width: 640px) {
   .tile.type-word, .tile.type-image { font-size: 0.75rem; }
-  .tile.type-image.has-number { font-size: 1.15rem; }
+
 }
 
 /* Экран входа/регистрации (Supabase) */
@@ -2570,13 +2574,19 @@ body:is([data-screen="catalog"],[data-screen="category"],[data-screen="layout"])
 #screen-category .word-level-header{border-radius:12px 12px 0 0;padding:8px 10px;background:#10515a80}
 #screen-category .word-select-list-inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:0 14px;padding:0 9px}
 #screen-category .word-select-row{padding:8px 0;gap:4px;border-bottom:1px solid #86bfc62b;border-radius:0;background:none;min-width:0}
-.iz-choice {flex:1;display:flex;align-items:center;gap:10px;cursor:pointer}
+.iz-choice {min-width:0;flex:1;display:flex;align-items:center;gap:10px;cursor:pointer}
 .iz-choice input {width:18px;height:18px;flex:none;margin:0;accent-color:#efc477}
 .iz-choice .row-thumb{display:grid;place-items:center;width:48px;height:50px;border-radius:8px;background:#fff6e3;color:#966123;box-shadow:0 2px #bc8846;font:600 21px Georgia;overflow:hidden}
 .iz-choice .row-thumb img,.iz-choice .row-thumb .iz-art,.iz-choice .row-thumb .iz-trace{width:42px;height:42px;object-fit:contain;margin:auto;display:grid;place-items:center}
-.iz-choice .row-text{display:grid;gap:3px;overflow-wrap:anywhere}
+.iz-choice .row-thumb[hidden],.iz-edit button[hidden]{display:none}
+.iz-choice .row-thumb.iz-digit-thumb{width:58px}
+.iz-choice .row-text{min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}
 .iz-choice .row-text b{color:#fff0cd;font-size:16px}
 .iz-choice .row-text small{color:#c8dede;font-size:14px}
+.iz-choice.iz-text-only .row-text{
+  border-left:2px solid #ceab6e;padding:4px 0 4px 10px;min-height:50px;align-content:center
+}
+.iz-choice.iz-text-only .row-text small{color:#e0f0ef}
 .iz-choice:has(input:not(:checked)) .row-text{opacity:.6}
 #screen-category .iz-say,#screen-category .iz-stage {background:#123f47;min-height:34px;min-width:32px;border-radius:8px;color:#ffdb91;opacity:1;font-size:13px;padding:4px 7px}
 #screen-category .iz-say {color:#b5ece8;font-size:19px}
@@ -2619,6 +2629,8 @@ body:is([data-screen="catalog"],[data-screen="category"],[data-screen="layout"])
 @media(max-width:360px){
   #catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .iz-choice .row-thumb{width:36px;height:40px}
+  .iz-choice .row-thumb.iz-digit-thumb{width:50px}
+  .row-thumb .iz-number.million{font-size:10px}
   .iz-choice .row-thumb :is(.iz-art,img,.iz-trace){width:34px;height:34px}
   #screen-category .iz-stage{padding:4px}
   .iz-overline{font-size:10px}

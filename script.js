@@ -351,26 +351,46 @@ const UNIT_X = TILE_W / 2;
 const UNIT_Y = TILE_H / 2;
 const LAYER_SHIFT = 7; // px смещения на слой — создаёт эффект приподнятой стопки
 
+// У слов без наглядного образа обе стороны пары читаются целиком.
+// Правило приоритетнее старых иконок, уже сохранённых в IndexedDB.
+const textClues = new Set(["kaç","tane","renk","boya","karton","kara"]);
+function isTextClue(word) {
+  return textClues.has(word.tr) || Object.prototype.hasOwnProperty.call(DIRECTION_LETTERS,word.tr) ||
+    (word.theme==="Числительные" && !Object.prototype.hasOwnProperty.call(NUMBER_VALUES,word.tr)) ||
+    (word.theme==="Цвета" && !Object.prototype.hasOwnProperty.call(COLOR_WORDS,word.tr));
+}
+
+function numberClue(el, word) {
+  if (!Object.prototype.hasOwnProperty.call(NUMBER_VALUES,word.tr)) return false;
+  const value = NUMBER_VALUES[word.tr];
+  // Узкий неразрывный пробел внутри разрядов, в том числе для bin.
+  const digits = value.replace(/ /g,"");
+  const label = /^\d+$/.test(digits)
+    ? digits.replace(/\B(?=(\d{3})+(?!\d))/g,"\u202f") : value;
+  const size = digits.length >= 7 ? "million" : digits.length >= 4 ? "thousand" : "short";
+  addPart(el,"span","iz-number "+size,label);
+  return true;
+}
+
 function renderIcon(container, tile) {
   container.innerHTML = "";
   container.classList.remove("svg-icon");
   container.style.background = "";
-  if (typeof Iznik!=="undefined" && Iznik.art(container,tile,true)){
-    container.style.display="";
-    return;
-  }
+  // Карточка совпадения уже содержит обе полные подписи.
+  container.style.display = "none";
+  if (isTextClue(tile)) return;
+  container.style.display = "";
+  if (numberClue(container,tile)) return;
   if (COLOR_WORDS[tile.tr]) {
-    container.style.display = "";
     container.style.background = COLOR_WORDS[tile.tr];
     return;
   }
+  if (typeof Iznik!=="undefined" && Iznik.art(container,tile,true)) return;
   const src = tile.icon;
   if (!src) {
     container.style.display = "none";
     return;
   }
-  container.style.display = "";
-  container.style.background = "";
   if (src.startsWith("data:image/svg+xml") || src.endsWith(".svg")) {
     container.classList.add("svg-icon");
   }
@@ -380,46 +400,38 @@ function renderIcon(container, tile) {
   container.appendChild(img);
 }
 
-// Лицо игровой плитки со стороны "картинки": если для слова есть иллюстрация — показываем
-// её, как и раньше (понятные существительные/глаголы учатся по образу); если иллюстрации
-// нет — показываем русское слово текстом на светло-зелёном фоне. Так словам, которые трудно
-// нарисовать однозначно (служебные слова, абстрактные понятия), не нужна картинка вовсе —
-// они всегда учатся прямым переводом.
 function renderTileFace(el, tile) {
   el.innerHTML = "";
   el.style.background = "";
-  el.classList.remove("has-icon", "has-number", "svg-icon");
+  el.classList.remove("has-icon", "svg-icon");
+  const translation = () => {
+    el.classList.remove("has-icon", "svg-icon");
+    el.innerHTML = "";
+    if (typeof Iznik!=="undefined") Iznik.label(el,tile.ru,"ru");
+    else el.textContent=tile.ru;
+  };
+  if (isTextClue(tile)) return translation();
+  if (numberClue(el,tile)) return;
   if (COLOR_WORDS[tile.tr]) {
     el.classList.add("has-icon");
     el.style.background = COLOR_WORDS[tile.tr];
     return;
   }
-  if (NUMBER_VALUES[tile.tr]) {
-    el.classList.add("has-number");
-    el.textContent = NUMBER_VALUES[tile.tr];
-    return;
-  }
-  if (DIRECTION_LETTERS[tile.tr]) {
-    el.classList.add("has-number");
-    el.textContent = DIRECTION_LETTERS[tile.tr];
-    return;
-  }
   if (typeof Iznik!=="undefined" && Iznik.art(el, tile)) return;
   const src = tile.icon;
-  if (src) {
-    el.classList.add("has-icon");
-    if (src.startsWith("data:image/svg+xml") || src.endsWith(".svg")) {
-      el.classList.add("svg-icon");
-    }
-    const img = document.createElement("img");
-    img.src = src;
-    img.alt = tile.tr;
-    el.appendChild(img);
-    return;
+  if (!src) return translation();
+  el.classList.add("has-icon");
+  if (src.startsWith("data:image/svg+xml") || src.endsWith(".svg")) {
+    el.classList.add("svg-icon");
   }
-  el.classList.remove("has-icon");
-  if (typeof Iznik!=="undefined") Iznik.label(el,tile.ru,"ru");
-  else el.textContent=tile.ru;
+  const img = document.createElement("img");
+  img.onerror=()=>{
+    translation();
+    if (typeof Iznik!=="undefined") Iznik.fit(el);
+  };
+  img.src = src;
+  img.alt = tile.tr;
+  el.appendChild(img);
 }
 
 // Значок категории в уголке плитки — помогает увидеть, что два слова из одной
@@ -1063,17 +1075,25 @@ function buildWordRow(w,onChange){
     onChange();
   });
   const thumb=addPart(choice,'span','row-thumb');
+  const textOnly=()=>{
+    thumb.hidden=true;
+    choice.classList.add("iz-text-only");
+  };
   const showIcon=()=>{
     thumb.innerHTML="";
-    if(typeof Iznik!=="undefined" && Iznik.art(thumb,w,true))return;
+    thumb.hidden=false;
+    thumb.style.background="";
+    choice.classList.remove("iz-text-only");
+    if(isTextClue(w))return textOnly();
+    if(numberClue(thumb,w)){
+      thumb.classList.add("iz-digit-thumb");
+      return;
+    }
     if(COLOR_WORDS[w.tr]){thumb.style.background=COLOR_WORDS[w.tr];return}
-    const symbol=NUMBER_VALUES[w.tr]||DIRECTION_LETTERS[w.tr];
-    if(symbol){thumb.textContent=symbol;return}
-    if(w.icon){
-      const img=addPart(thumb,'img','');
-      img.alt="";img.loading="lazy";img.src=w.icon;
-      img.onerror=()=>{thumb.textContent=w.tr[0].toLocaleUpperCase("tr")};
-    } else thumb.textContent=w.tr[0].toLocaleUpperCase('tr');
+    if(typeof Iznik!=="undefined" && Iznik.art(thumb,w,true))return;
+    if(!w.icon)return textOnly();
+    const img=addPart(thumb,'img','');
+    img.alt="";img.loading="lazy";img.onerror=textOnly;img.src=w.icon;
   };
   showIcon();
   const text=addPart(choice,'span','row-text');
@@ -1098,6 +1118,7 @@ function buildWordRow(w,onChange){
     more.setAttribute('aria-label','Действия со словом '+w.tr);
     const actions=addPart(menu,'div','');
     const redo=addPart(actions,'button','','Перерисовать');
+    redo.hidden=isTextClue(w)||!!NUMBER_VALUES[w.tr]||!!COLOR_WORDS[w.tr];
     redo.addEventListener('click',async()=>{
       redo.disabled=true;
       try{
