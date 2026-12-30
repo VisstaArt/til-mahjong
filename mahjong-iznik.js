@@ -25,7 +25,17 @@ const Iznik = (() => {
     'akik ametist kehribar mücevher oniks opal safir topaz turkuaz yakut yeşim zirkon zümrüt gümüş bakır bronz bilezik broş iğne_(mücevher) kravat_iğnesi kesme_cam kol_düğmesi nişan_yüzüğü alyans_yüzük gümüş_çatal_bıçak_kaşık kristal zincir tespih mücevher_kutusu pandantif çatal_bıçak_takımı çalar_saat cep_saati kol_saati kol_saati_kayışı dijital_saat amerikan_futbolu badminton basketbol beyzbol bilardo boks bowling buz_hokeyi curling dama dambil dart eldiven forma futbol golf ip jetski kano kask kayak kaydırak kondisyon_bisikleti koşu_bandı madalya masa_tenisi mat paten',
     'kapatmak konuşmak binmek öğrenmek söylemek sohbet_etmek sormak açıklamak kapanmak açılmak girmek çıkmak inmek kalkmak yatmak dinlenmek almak koymak toplamak tutmak göstermek görmek işitmek not_almak giyinmek giymek banyo_yapmak kurulanmak yıkanmak çamaşır_yıkamak silmek fırçalamak kahvaltı_yapmak yemek tatmak kaynatmak fırınlamak sotelemek ezmek ısıtmak araba_park_etmek durmak dönmek geç_kalmak gitmek gelmek seyahat_etmek uçmak satın_almak satmak ödemek para_çekmek para_yatırmak paket_yapmak oynamak spor_yapmak kızmak şaşırmak üzülmek yorulmak hayal_etmek susamak tanışmak yardım_etmek',
     'alçalmak anlatmak araştırmak artmak arıtmak azalmak ağrımak başarmak başlamak beslenmek beğenmek bitirmek buluşmak büyümek cevap_vermek cıvıldamak davet_etmek denemek değiştirmek dilemek dosyalamak dönüş_yapmak düzeltmek eğlenmek eşleştirmek gezinmek hazırlamak hesaplamak hızlanmak incelemek indirmek işaretlemek karşılaştırmak kaşımak kirletmek kokmak kopyalamak korumak ovmak paylaşmak planlamak saklamak sarmak sergilemek seyretmek sinyal_vermek süslemek sıralamak tartışmak tedavi_etmek teşekkür_etmek vurmak yalamak yansımak yavaşlamak yazdırmak yüklemek yükselmek çağırmak çevirmek öpmek ötmek ısınmak karşılamak',
-    'soyunmak bekletmek borçlanmak boşanmak bırakmak dağılmak demek değişmek dinmek dolaşmak doğmak düzenlemek ezberlemek genişlemek gevelemek gezmek geçmek hareket_etmek hatırlatmak heyecanlanmak hoşlanmak ilerlemek izin_vermek kabul_etmek karar_vermek katılmak kaybolmak kırılmak merak_etmek pişman_olmak rahatlamak söz_vermek tamamlamak tekrar_etmek temas_etmek varmak yaklaşmak yalan_söylemek yolculuk_yapmak yolda_kalmak çalmak çıkarmak önlemek öpüşmek övmek özür_dilemek şaka_yapmak bitmek destek_olmak eksilmek yolda_olmak araba_kiralamak sakatlanmak vücut_geliştirmek yarışmak alışveriş_yapmak bulmak evlenmek getirmek götürmek kavga_etmek seçmek vermek çözmek'
+    'soyunmak bekletmek borçlanmak boşanmak bırakmak dağılmak demek değişmek dinmek dolaşmak doğmak düzenlemek ezberlemek genişlemek gevelemek gezmek geçmek hareket_etmek hatırlatmak heyecanlanmak hoşlanmak ilerlemek izin_vermek kabul_etmek karar_vermek katılmak kaybolmak kırılmak merak_etmek pişman_olmak rahatlamak söz_vermek tamamlamak tekrar_etmek temas_etmek varmak yaklaşmak yalan_söylemek yolculuk_yapmak yolda_kalmak çalmak çıkarmak önlemek öpüşmek övmek özür_dilemek şaka_yapmak bitmek destek_olmak eksilmek yolda_olmak araba_kiralamak sakatlanmak vücut_geliştirmek yarışmak alışveriş_yapmak bulmak evlenmek getirmek götürmek kavga_etmek seçmek vermek çözmek',
+    "adliye alışveriş_merkezi anaokulu atlıkarınca atölye bahçe bank belediye bilet_gişesi bulvar cami deniz_feneri dönme_dolap dönme_salıncak galeri hız_treni itfaiye kafe konser_salonu köy kütüphane liman lunapark müze okul otel otoban park pazaryeri posta restoran sinema sokak spor_salonu stadyum tarihi_yer tiyatro tuvalet çarpışan_araba çay_bahçesi üniversite şehir bisiklet_yolu bekleme_odası kule botanik_bahçesi bağ saray ticaret_merkezi fabrika şato bina hayvanat_bahçesi kaynak_(su) kale manastır opera_binası abide geçit mağara meydan harabe parlamento_binası büyükelçilik",
+    "alışveriş alışveriş_listesi asansör banka_kartı bankamatik banknot bozuk_para cüzdan deneme_kabini fatura fiyat_etiketi fiş kasa kredi_kartı market mağaza nakit poşet satıcı sepet tasarruf yemek_katı yürüyen_merdiven şarküteri antikacı_dükkanı bakkal_dükkanı halıcı hediye_dükkanı ayakkabı_mağazası manav gözlükçü kuaför_(dükkan) çamaşırhane balıkçı_dükkanı spor_mağazası eskici_dükkanı seyahat_acentesi fotoğraf_dükkanı kuru_temizleyici sanat_galerisi çiçekçi_dükkanı kuyumcu_dükkanı cadı antika_eşya arkeoloji bit_pazarı jeoloji çömlekçilik anıt madeni_para el_sanatı heykeltıraşlık ağ eser konser kostüm senaryo sergi sertifika okunabilir_yazabilir_cd amplifikatör kaset_(fotoğraf) objektif_kapağı fotoğraf_çantası",
+    "aktris aktör avukat aşçı balıkçı bankacı barmen cankurtaran dansçı __ danışman diş_hekimi doktor emlakçı florist fırıncı garson gazeteci grafik_tasarımcı güvenlik_görevlisi hademe hemşire hâkim itfaiyeci kaptan kuaför kuyumcu kütüphaneci marangoz mimar mühendis pilot polis postacı rehber sanatçı tamirci terzi veteriner yazılımcı çiftçi öğretmen şarkıcı şoför kasiyer manken denizci müzisyen hamal berber yazar işçi heykeltıraş arkeolog bilim_adamı fotoğrafçı resepsiyon_görevlisi oda_temizlikçisi santral_memuru kadın_garson kapıcı çocuk_doktoru göz_doktoru sekreter",
+    "at_yarışı atletizm biatlon binicilik buz_pateni dalış dağcılık dövüş_sporu eskrim esneme güreş halter hentbol hokey jimnastik kayaklı_koşu koşu kriket kürek kısa_kulvar kızak meditasyon motosiklet_sporu okçuluk oyun_parkı piknik piyon raket rugby rüzgar_sörfü salıncak satranç snowboard sopa su_kayağı su_kaydırağı su_topu su_şişesi sörf tahterevalli tavla tenis top trambolin tırmanma_duvarı vezir voleybol yapboz yelkencilik yoga yüzme yüzme_havuzu zar şah şampiyon şezlong futbol_oynamak adım antrenman dönüş faul kart_oyunu penaltı zıplama",
+    "alın ayak ayak_parmağı ağız bacak baş başparmak boyun burun dil dirsek diz diş dudak el el_bileği göz kakül kulak omuz parmak saç topuk tırnak yastık çene diş_eti kemik akciğer yanak ambulans ameliyathane ateş aşı baş_ağrısı baş_dönmesi burun_akıntısı eczane hastane ilaç ilk_yardım kan mide reçete röntgen tahlil tansiyon termometre ultrason öksürük şırınga biberon vitamin dezenfektan böcek_ilacı bebek_maması tentürdiyot göz_damlası burun_damlası kulak_damlası plaster kağıt_mendil böcek_sokması astım",
+    "aç aşk bağışlamak empati endişeli gergin güven hayal_kırıklığı hayran heyecanlı ilgi iyilik kalp kızgın mutlu mutlu_olmak neşe neşeli rahat seçim stresli tok uykulu yardım yorgun üzgün üzüntü şaşkın başarı dayanışma mutluluk tehlike abi abla anlaşmak anne arkadaş arkadaşlık baba büyükanne büyükbaba erkek evli insan kadın kardeş kaybetmek komşu kız nesil partner sülale torun unutmak çocuk aile karı koca oğul topluluk alkış ad akraba sevgili",
+    "acı __ aktif akıllı __ ağır bayat boş bulanık büyük ciddi cömert dalgalı dar dağınık derin __ dolu donmuş ekşi ela_göz ihtiyar esnek geniş genç gözlüklü gözlüksüz gürültülü güzel güçlü hafif ham hasta hızlı ince kalın kapalı kirli kocaman kumral_saç kuru küçük kısa lezzetli meraklı nemli olgun pahalı pırıl_pırıl rengarenk serin sessiz sulu süslü taze temiz uzun yakışıklı yavaş yaşlı yumuşak yüksek zengin ıslak",
+    "akşam gece sabah öğle doğum_günü yılbaşı tatil zaman dakika gün tarih en_kısa_zamanda resmî_tatil yıl aile_bireyi birbirlerine gecikme gümrük rezervasyon uçuş birinci_mevki varış turist_mevki ruhsat motorin fren_hidrolik_yağı ısıtmalı sıcak_sulu çıkış giriş otopark indirim değişim şifre maç oryantiring softbol desen coğrafya davetiye fen_bilgisi masal matematik sayfa sınav ödev dilbilgisi_kitabı adres_defteri baca kaynak çok_sesli_müzik telemetre flaş kitap_(oyuncak) lcd_ekran e-posta çalışan acil_durum poliklinik yorgunluk grip sağlık ağırlık çiğ",
+    "ana_yemek ara_sıcak başlangıç dilim garnitür kaymak meze tahıl yağ yiyecek haşlama buğulama __ izgara tavada_kızarmış fırında mesaj koyun_kızartma kuzu_kızartma koyun_haşlama oje_çıkarıcı işkembe __ irmik_çorbası sıcak_alkollü_içki kahve_kafeinsiz kereviz_çorbası yılan_balığı_çorbası fasulye_çorbası beslenme muhasebeci psikolog borsa sözleşme ithalat yatırım enflasyon ipotek üretim mal anlaşma imza yatırımcı hedef_kitle reklam pazar_payı strateji büyüme yönetim_kurulu işe_alım terfi ekip vergi_beyannamesi muhasebe envanter denetçi paslanmaz_çelik mp3 hızlı_film dijital_kamera_yazıcısı deklanşör filtre_(fotoğraf) pozometre renkli_film",
+    "eczacı avcı iş_insanı iş_yeri katip maaş müdür müteahhit pazarlamacı tercüman çevirmen asker dekoratör ev_hanımı noter kameraman emekli __ şair reklamcı papaz sigortacı iş_adamı,_iş_kadını teknisyen komi dahiliyeci jinekolog stajyer yönetici mahalle taahhütlü ekspres alüminyum civa demir kalay krom maden nikel platin çelik çinko caz klasik_müzik orkestra_müziği pop_müzik kapak_(fotoğraf) geniş_açılı_objektif ccd_sensor su_geçirmez_saat kuvars_saat patiska gabardin poplin pamuklu mum_boya balkonlu banyolu duşlu iki_kişilik_yataklı telefonlu televizyonlu düzenli eski"
   ];
   const pictures = new Map();
   sheets.forEach((line, sheet) => line.split(' ').forEach((key, cell) => {
@@ -37,81 +47,63 @@ const Iznik = (() => {
     pictures.set(alias,pictures.get(original));
   }
   for(const [alias,original] of [
- [
-  "bant",
-  "seloteyp"
- ],
- [
-  "kalemtraş",
-  "kalemtıraş"
- ],
- [
-  "kurşun kalem",
-  "kalem"
- ],
- [
-  "not defteri",
-  "bloknot"
- ],
- [
-  "rimel",
-  "maskara"
- ],
- [
-  "yüz pudrası",
-  "pudra"
- ],
- [
-  "far",
-  "göz farı"
- ],
- [
-  "nemlendirici krem",
-  "nemlendirici"
- ],
- [
-  "laptop",
-  "dizüstü bilgisayar"
- ],
- [
-  "firuze",
-  "turkuaz"
- ],
- [
-  "uzatma kordonu",
-  "uzatma kablosu"
- ],
- [
-  "koyun eti",
-  "kuzu eti"
- ],
- [
-  "bonfile",
-  "biftek"
- ],
- [
-  "sığır eti",
-  "dana eti"
- ],
- [
-  "sığır",
-  "dana eti"
- ],
- [
-  "yolculuk etmek",
-  "yolculuk yapmak"
- ],
- [
-  "şakalamak",
-  "şaka yapmak"
- ],
- [
-  "yardım almak",
-  "yardım etmek"
- ]
-]){
-    pictures.set(alias,pictures.get(original));
-  }
+    ["bant", "seloteyp"],
+    ["kalemtraş", "kalemtıraş"],
+    ["kurşun kalem", "kalem"],
+    ["not defteri", "bloknot"],
+    ["rimel", "maskara"],
+    ["yüz pudrası", "pudra"],
+    ["far", "göz farı"],
+    ["nemlendirici krem", "nemlendirici"],
+    ["laptop", "dizüstü bilgisayar"],
+    ["firuze", "turkuaz"],
+    ["uzatma kordonu", "uzatma kablosu"],
+    ["koyun eti", "kuzu eti"],
+    ["bonfile", "biftek"],
+    ["sığır eti", "dana eti"],
+    ["sığır", "dana eti"],
+    ["yolculuk etmek", "yolculuk yapmak"],
+    ["şakalamak", "şaka yapmak"],
+    ["yardım almak", "yardım etmek"]
+  ])pictures.set(alias,pictures.get(original));
+  for(const [alias,original] of [
+    ["sevgi","aşk"],
+    ["postane","posta"],
+    ["vezne","bilet gişesi"],
+    ["borsa (yer)","borsa"],
+    ["alışveriş bölgesi","alışveriş merkezi"],
+    ["hızla","hızlı"],
+    ["bilek","el bileği"],
+    ["kafa","baş"],
+    ["baş, kafa","baş"],
+    ["nine","büyükanne"],
+    ["dvd (okunabilir yazabilir)","okunabilir yazabilir cd"],
+    ["akıl","akıllı"],
+    ["ağabey","abi"],
+    ["sevinç","neşe"],
+    ["oyuncu","aktör"],
+    ["programcı","yazılımcı"],
+    ["banka memuru","bankacı"],
+    ["çiçekçi","florist"],
+    ["kasap","şarküteri"],
+    ["ticaret merkezi (avm)","alışveriş merkezi"],
+    ["dükkan","mağaza"],
+    ["çarşı","pazaryeri"],
+    ["kütüphane (yer)","kütüphane"],
+    ["çağlayan","şelale"],
+    ["çayır","kır"],
+    ["deniz (yer)","deniz"],
+    ["park (yer)","park"],
+    ["liman (yer)","liman"],
+    ["pazar (yer)","pazaryeri"],
+    ["ilkokul","okul"],
+    ["lise","okul"],
+    ["ortaokul","okul"],
+    ["seyahat","seyahat etmek"],
+    ["vejetaryen","salata"],
+    ["çabuk","hızlı"],
+    ["eğlenceli","neşeli"]
+  ])pictures.set(alias,pictures.get(original));
   const lower = s => s.trim().normalize('NFC').toLocaleLowerCase('tr-TR');
   // Проверенные формы. Не срезаем -lar и -ler у произвольных слов (например fular).
   const forms = new Map([
@@ -144,6 +136,16 @@ const Iznik = (() => {
   const corrections = new Map([['yemek','еда / есть'],['kavun','дыня'],['yiyecek','еда'],['tadım','дегустация'],
     ['kivi','киви'],['beyaz lahana','белокочанная капуста'],['çay','чай'],['saat','часы, час']]);
   const fixes={
+    'ayak':['нога','стопа'],'el':['рука','кисть руки'],
+    'abla':['сестра','старшая сестра'],'ocak':['январь / плита, очаг','январь'],
+    'serin':['холодный','прохладный'],'eklem':['связка (сустав)','сустав'],
+    'pazardan önce':['к воскресенью','до воскресенья'],
+    'şarküteri':['мясной магазин','гастроном'],'market':['рынок','продуктовый магазин'],
+    'gözleme':['блины','лепёшка с начинкой'],'mantı':['равиоли','манты'],
+    'haşlama':['варенное на медленном огне / тушеное мясо с овощами','отварное блюдо'],
+    'buğulama':['варенное на пару','приготовленное на пару'],'tavada kızarmış':['жаренное на сковороде','жареное на сковороде'],
+    'ızgara':['жаренное на решетке (гриль)','гриль'],
+    'kek':['пирог','кекс'],'kaymak':['крем / скользить','каймак, густые сливки'],
     'binmek':['садиться','садиться в транспорт'],'söylemek':['говорить','сказать'],
     'demek':['сказать','сказать, значить'],'giymek':['одевать','надевать'],'durmak':['останавливать','останавливаться'],
     'anlatmak':['рассказывать, объяснять','рассказывать'],'yazdırmak':['печать','распечатывать'],
@@ -256,6 +258,44 @@ const Iznik = (() => {
     'bilezik broş zincir bilardo bowling uçmak öpmek'
   ).split(' '));
   const shortCaption=new Map(Object.entries({
+    'bekletmek':'выдерживать','bırakmak':'оставлять','vücut geliştirmek':'качать мышцы',
+    'ezberlemek':'заучивать','dönüş yapmak':'поворачивать',
+    'şaka yapmak':'шутить','rahat':'удобный','hayran':'поклонник','dönüş':'поворот',
+    'halter':'штанга','jimnastik':'гимнастика','eldiven':'перчатки','yumuşatıcı':'кондиционер',
+    'aseton':'ацетон','oje çıkarıcı':'смывка лака','saç kremi':'кондиционер','takma tırnak':'накладные ногти',
+    'banka memuru':'сотрудник банка',
+    'berber':'барбер','santral memuru':'телефонист','resepsiyon görevlisi':'администратор',
+    'iş adamı, iş kadını':'бизнесмен',
+    'market':'магазин','seyahat acentesi':'турагентство','sanat galerisi':'галерея',
+    'bisiklet yolu':'велодорожка','vezne':'касса','parlamento binası':'парламент','lise':'лицей',
+    'alışveriş bölgesi':'торговая зона','paket servis':'еда навынос','buğulama':'на пару',
+    'tavada kızarmış':'на сковороде','ızgara':'гриль','kıymalı börek':'пирог с фаршем',
+    'kuzu kızartma':'ягнятина','pekmez':'пекмез','kadın göbeği tatlısı':'пончики',
+    'gazlı içecek':'газировка','yakışıklı':'красивый','ihtiyar':'пожилой',
+    'pastel boya':'пастель','mücevher':'украшение','mücevher kutusu':'шкатулка',
+    'lcd ekran':'ЖК-экран','sigorta (elektrik)':'предохранитель','pil şarj aleti':'зарядка',
+    'okunabilir yazabilir cd':'компакт-диск','dvd (okunabilir yazabilir)':'DVD-диск',
+    'portatif televizyon':'телевизор','kapak (fotoğraf)':'затвор','dijital kamera yazıcısı':'фотопринтер',
+    'klasik müzik':'классика','kostüm':'костюм','eser':'экспонат','düzeltme bandı':'корректор',
+    'klips':'зажим','raptiye':'кнопка','dosya':'файл','klasör':'папка','mahalle':'квартал',
+    'tahlil':'анализ','tansiyon':'давление','biberon':'бутылочка','terfi':'повышение',
+    'dezenfektan':'антисептик','vergi beyannamesi':'декларация','sıcak sulu':'с горячей водой',
+    'ocak':'январь','dolu':'град','ayak':'стопа','el':'кисть руки',
+    'merkez':'центр','kenar':'сторона','açı':'угол','şekil':'фигура','hacim':'объём',
+    'güvenlik görevlisi':'охранник','şoför':'водитель','balıkçı':'рыбак','hademe':'уборщик',
+    'kumral saç':'русые волосы','yaşlı':'пожилой','kaymak':'сливки','acı':'острый',
+    'akciğer':'лёгкое','şah':'король','vezir':'ферзь','piyon':'пешка','ateş':'жар',
+    'sopa':'клюшка','yılbaşı':'Новый год','buçuk':'половина','çeyrek':'четверть',
+    'yüz pudrası':'пудра','yüzük':'кольцо','mesaj':'сообщение','sıralamak':'упорядочивать',
+    'bilet gişesi':'билетная касса','dövüş sporu':'единоборство',
+    'şarküteri':'гастроном','öğle':'полдень','şırınga':'шприц','hava':'воздух',
+    'düzenlemek':'организовать','hesaplamak':'вычислять','incelemek':'изучать','indirmek':'выгружать',
+    'ezmek':'толочь','beğenmek':'одобрять','eşleştirmek':'сопоставлять','temas etmek':'касаться',
+    'önlemek':'предотвращать','kirletmek':'пачкать','silmek':'вытирать',
+    'yıkanmak':'мыться','artmak':'возрастать','deniz (yer)':'море','deniz feneri':'маяк',
+    'kırmızı (şarap)':'красное вино','beyaz (şarap)':'белое вино','köpüklü (şarap)':'игристое вино',
+    'patiska':'полотно','vantilatör kayışı':'ремень','diş eti':'десна','küre':'сфера',
+    'dizüstü bilgisayar':'ноутбук','gözlükçü':'оптика','kol düğmesi':'запонки','tadına bakmak':'пробовать',
     binmek:'садиться',inmek:'высаживаться',yemek:'есть',yatmak:'ложиться',ağrımak:'болеть',
     söylemek:'сказать',susamak:'хотеть пить',sarmak:'оборачивать',tatmak:'пробовать',
     seyretmek:'смотреть',sürmek:'водить',doğramak:'нарезать',söndürmek:'тушить',yakmak:'зажигать',
@@ -265,9 +305,121 @@ const Iznik = (() => {
     pişirmek:'готовить',soymak:'чистить',sıra:'парта',bilet:'билет',defter:'тетрадь',sınıf:'класс',
     düzleştirici:'утюжок',maskara:'тушь',rimel:'тушь','göz farı':'тени','saç kurutma makinesi':'фен'
   }));
+  // Точные чертежи остаются чёткими при любом масштабе игрового поля.
+  const arrowTurns=new Map(Object.entries({
+    yukarı:-90,aşağı:90,sola:180,sağa:0,düz:-90,ön:-90,arka:90,sol:180,sağ:0
+  }));
+  const markers = new Set(["alt","üst","burada","iç","içeri","dışarı","uzak","yakın","üstüne","üzerine","yan"]);
+  function direction(k){
+    if(arrowTurns.has(k)){
+      const angle=arrowTurns.get(k);
+      return '<g transform="rotate('+angle+' 27 27)"><path d="M5 21H29V10L49 27L29 44V33H5Z" fill="#136969" stroke="#bb872a" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 24H34L33 19L43 27" fill="none" stroke="#a3e7d9" stroke-width="2"/></g>';
+    }
+    if(!markers.has(k))return;
+    const bar='<rect x="6" y="23" width="42" height="8" rx="3" fill="#165e6b" stroke="#bb872a" stroke-width="2"/>';
+    if(k==="burada")return '<path d="M27 48C-6 12 18 4 27 4S60 12 27 48Z" fill="#bd3442" stroke="#a37b2a" stroke-width="2"/><circle cx="27" cy="20" r="7" fill="#fff5d1"/>';
+    if(k==="uzak"||k==="yakın")return jewel(9,27,7)+jewel(k==="uzak"?45:26,27,7);
+    if(k==="üst"||k==="üzerine"||k==="alt")return bar+jewel(27,k==="alt"?41:13,7);
+    const outline='<rect x="5" y="6" width="32" height="42" rx="4" fill="none" stroke="#126062" stroke-width="3"/>';
+    if(k==="yan"||k==="iç")return outline+jewel(k==="yan"?46:21,27,6);
+    return outline+'<path d="M17 27H50M40 18L50 27L40 36" fill="none" stroke="#ad3042" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="rotate('+(k==="içeri"?180:0)+' 33 27)"/>';
+  }
+  const diagramKeys=new Set(["daire","kare","dikdörtgen","üçgen","beşgen","altıgen","sekizgen","oval","eşkenar dörtgen","yamuk","paralelkenar","küp","küre","silindir","koni","piramit","prizma","çizgi","çember","şekil","geometri","merkez","alan","hacim","doğru parçası","açı","dik açı","kenar","köşegen","çap","yarıçap","simetri","paralel","eksen","dik"]);
+  const monthKeys="ocak şubat mart nisan mayıs haziran temmuz ağustos eylül ekim kasım aralık".split(" ");
+  const dayKeys="pazartesi salı çarşamba perşembe cuma cumartesi pazar".split(" ");
+  let drawingIndex=0;
+  function diagram(k){
+    const arrow=direction(k);
+    if(arrow)return {svg:'<svg viewBox="0 0 54 54" aria-hidden="true">'+arrow+'</svg>',caption:true};
+    if(!diagramKeys.has(k) && !monthKeys.includes(k) && !dayKeys.includes(k) &&
+       !['hafta','hafta içi','hafta sonu','bugün','dün','yarın','buçuk','çeyrek','takvim','pusula'].includes(k))return;
+    const id="gem"+(++drawingIndex),gold="#aa7124",teal="#14586a",red="#b52f37",pale="#e8f3ee";
+    const fill="url(#"+id+")";
+    const path=(d,c="none",edge=teal,w=1.6)=>'<path d="'+d+'" fill="'+c+'" stroke="'+edge+'" stroke-width="'+w+'"/>';
+    const oval=(x,y,rx,ry=rx,c=fill,edge=gold)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'" stroke="'+edge+'" stroke-width="1.6"/>';
+    const line=d=>path(d,"none",red,3.4);
+    const dot=(x,y)=>oval(x,y,2.8,2.8,red,"#fff7dc");
+    const box="M7 9H47V45H7Z",frame=path(box,pale),ring=oval(27,27,20,20,pale,teal);
+    const poly=(n)=>path(Array.from({length:n},(_,i)=>{
+      const a=2*Math.PI*i/n-Math.PI/2+(n%2?0:Math.PI/n);
+      return (i?"L":"M")+(27+22*Math.cos(a)).toFixed(2)+" "+(27+22*Math.sin(a)).toFixed(2);
+    }).join("")+"Z",fill,gold);
+    let figure, caption=false;
+    switch(k){
+      case "daire": figure=oval(27,27,20);break;
+      case "kare": figure=path("M8 8H46V46H8Z",fill,gold);break;
+      case "dikdörtgen": figure=path("M4 14H50V40H4Z",fill,gold);break;
+      case "üçgen": figure=path("M27 5L50 45H4Z",fill,gold);break;
+      case "beşgen": figure=poly(5);break;
+      case "altıgen": figure=poly(6);break;
+      case "sekizgen": figure=poly(8);break;
+      case "oval": figure=oval(27,27,23,14);break;
+      case "eşkenar dörtgen": figure=path("M27 3L44 27L27 51L10 27Z",fill,gold);break;
+      case "yamuk": figure=path("M15 11H39L50 43H4Z",fill,gold);break;
+      case "paralelkenar": figure=path("M17 12H51L37 42H3Z",fill,gold);break;
+      case "küp":
+      case "hacim":
+        figure=path("M27 4L47 14V38L27 50L7 38V14Z",fill,gold)+path("M7 14L27 25L47 14L27 4Z","#8cd8c5",gold)+path("M27 25V50L47 38V14Z",teal,gold);
+        if(k==="hacim"){caption=true;figure+=path("M17 20V44M37 20V44M7 26L27 38L47 26M17 9L37 20M17 20L37 9","none","#ffe3ac",1)}
+        break;
+      case "küre": figure=oval(27,27,21)+oval(20,16,6,4,"#effff4","none")+path("M7 30Q27 43 47 30","none","#93dacf",1);break;
+      case "silindir": figure=path("M10 12V42C10 52 44 52 44 42V12Z",fill,gold)+oval(27,12,17,7,"#74d1c6");break;
+      case "koni": figure=path("M27 4L8 42Q27 55 46 42Z",fill,gold)+oval(27,42,19,6,teal);break;
+      case "piramit": figure=path("M27 4L4 38L31 49L50 37Z",fill,gold)+path("M27 4L31 49L50 37Z",teal,gold);break;
+      case "prizma": figure=path("M4 44L17 17L39 6L51 32L30 44Z",fill,gold)+path("M17 17L30 44L51 32L39 6Z",teal,gold);break;
+      case "çizgi":figure=path("M4 39L50 15","none",teal,3);break;
+      case "çember":figure=oval(27,27,20,20,"none",teal);break;
+      case "şekil":figure=oval(18,19,13)+path("M24 20H48V44H24Z","#f3bd58",gold)+path("M16 25L28 48H4Z",red,gold);caption=true;break;
+      case "geometri":figure=path("M6 46V8L46 46ZM14 38V27L25 38Z","#f5ce7c",gold)+path("M19 41L34 9L49 41M23 30Q34 36 45 30","none",teal,3)+dot(34,9);caption=true;break;
+      case "merkez":figure=ring+dot(27,27);caption=true;break;
+      case "alan":figure=frame+path("M17 9V45M27 9V45M37 9V45M7 18H47M7 27H47M7 36H47","none",teal,1);caption=true;break;
+      case "doğru parçası":figure=path("M8 37L46 17","none",teal,3)+dot(8,37)+dot(46,17);caption=true;break;
+      case "açı":figure=path("M45 9L6 43H50","none",teal,3)+line("M20 31Q25 36 25 43");break;
+      case "dik açı":figure=path("M8 6V46H49","none",teal,3)+line("M8 34H20V46");break;
+      case "kenar":figure=frame+line("M7 45H47");caption=true;break;
+      case "köşegen":figure=frame+line("M7 9L47 45");break;
+      case "çap":figure=ring+line("M7 27H47")+dot(27,27);break;
+      case "yarıçap":figure=ring+line("M27 27L43 15")+dot(27,27);break;
+      case "simetri":figure=path("M22 14L6 27L22 40ZM32 14L48 27L32 40Z",fill,gold)+line("M27 5V49");caption=true;break;
+      case "paralel":figure=path("M5 28L41 9M13 45L49 26","none",teal,3);break;
+      case "eksen":figure=oval(27,27,15,19,"none",teal)+line("M27 3V51");caption=true;break;
+      case "dik":figure=path("M5 31H49","none",teal,3)+line("M24 5V49")+path("M24 22H33V31");break;
+      case "buçuk":
+      case "çeyrek":figure=ring+path(k==="buçuk"?"M27 7A20 20 0 0 1 27 47Z":"M27 27V7A20 20 0 0 1 47 27Z",fill)+dot(27,27);caption=true;break;
+      case "pusula":figure=ring+oval(27,27,16,16,"none",gold)+path("M36 10L31 30L23 25Z",red,red)+path("M18 44L23 25L31 30Z",teal)+dot(27,27);break;
+      default:{
+        const m=monthKeys.indexOf(k),weekday=dayKeys.indexOf(k);
+        caption=true;
+        figure=path("M5 10H49V48H5Z","#fffaf0",gold)+path("M5 10H49V20H5Z",fill,teal)+path("M15 6V14M39 6V14","none",gold,4);
+        if(m>=0){
+          figure+='<text x="27" y="42" font-family="Arial,sans-serif" font-size="23" font-weight="bold" text-anchor="middle" fill="'+teal+'">'+String(m+1).padStart(2,"0")+'</text>';
+        }else{
+          const rel=["dün","bugün","yarın"].indexOf(k);
+          for(let j=0;j<21;j++){
+            const d=j%7,x=9+d*6,y=26+Math.floor(j/7)*8;
+            const on=(rel>=0?j===9+rel:weekday>=0?d===weekday:k==="hafta sonu"?d>4:k==="hafta içi"?d<5:k==="hafta"?j>=7&&j<14:false);
+            figure+=oval(x,y,on?2.6:1.8,on?2.6:1.8,on?red:"#a2bfbd","none");
+          }
+          if(rel>=0)figure+=path("M24 39H30","none",teal,2);
+        }
+      }
+    }
+    const svg='<svg viewBox="0 0 54 54" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><defs><radialGradient id="'+id+'" cx="32%" cy="22%" r="80%"><stop stop-color="#86ddce"/><stop offset=".5" stop-color="#19817f"/><stop offset="1" stop-color="#103e56"/></radialGradient></defs>'+figure+'</svg>';
+    return {svg,caption};
+  }
   function art(el,tile,large=false,onMissing){
     const k=lower(tile.tr),pic=pictures.get(k);
     if(tile.icon && custom.has(k))return false;
+    const drawing=diagram(k);
+    if(drawing){
+      const a=node(el,"iz-art");
+      a.innerHTML=drawing.svg;
+      if(!large && drawing.caption){
+        a.classList.add("iz-art-captioned");
+        label(el,shortCaption.get(k)||tile.ru,"ru");
+      }
+      return true;
+    }
     if(pic && !(k==='domuz' && !/свинья|порос/.test(tile.ru))){
       const {sheet,cell}=pic;
       const cuts={
@@ -355,11 +507,11 @@ const Iznik = (() => {
       const text=el.querySelector('.iz-label');
       if(!text)continue;
       const picture=el.querySelector('.iz-art-captioned');
-      const max=picture?26:el.querySelector('.iz-trace')?41:60;
+      const max=picture?29:el.querySelector('.iz-trace')?41:60;
       const word=text.textContent.replace(/\u00ad/g,"");
       if(text.textContent!==word)text.textContent=word;
       text.style.overflowWrap="normal";
-      text.style.fontSize=(max===26?13:16)+"px";
+      text.style.fontSize=(picture?14:16)+"px";
       labels.push({text,max,word,picture});
     }
     const overflows=({text,max})=>text.scrollHeight>max||text.scrollWidth>54;
@@ -372,9 +524,9 @@ const Iznik = (() => {
       for(const item of labels){
         const {text,picture}=item;
         const size=parseFloat(text.style.fontSize);
-        if(size<=11 && picture && item.max===26){
+        if(size<=12 && picture && item.max===29){
           picture.classList.add("iz-compact");
-          item.max=38;
+          item.max=41;
         }else if(size<=10 && text.style.overflowWrap!=="anywhere"){
           text.style.overflowWrap="anywhere";
         }else if(size>6){
@@ -408,7 +560,7 @@ const Iznik = (() => {
       el.textContent=data===true ? "✓ Маджонг доступен без интернета" : "Для загрузки слов и картинок нужен интернет";
       channel.port1.close();
     };
-    sw.controller?.postMessage("iznik-status-v47",[channel.port2]);
+    sw.controller?.postMessage("iznik-status-v48",[channel.port2]);
   }
   return {deck,art,label,fit,fitAll,checkOffline,preferCustom};
 })();

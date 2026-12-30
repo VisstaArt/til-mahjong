@@ -353,7 +353,8 @@ const LAYER_SHIFT = 7; // px смещения на слой — создаёт �
 
 // У слов без наглядного образа обе стороны пары читаются целиком.
 // Правило приоритетнее старых иконок, уже сохранённых в IndexedDB.
-const textClues = new Set(["kaç","tane","renk","boya","karton","kara","hayvan","hava","hayat","leş","çevre","yaşamak","gerekmek"]);
+const textClues = new Set(["kaç","tane","renk","boya","karton","kara","hayvan","hava","hayat","leş","çevre","yaşamak","gerekmek",
+  "nefes","din","hindistan","ingiltere","rusya","berrak","kötü","sert","birçok","bol bol","canlı","en","farklı","ölen","beceri","metin","yakında","ilişki","başvuru","kimisi","ticari marka"]);
 function isTextClue(word) {
   return textClues.has(word.tr) || Object.prototype.hasOwnProperty.call(DIRECTION_LETTERS,word.tr) ||
     (word.theme==="Числительные" && !Object.prototype.hasOwnProperty.call(NUMBER_VALUES,word.tr)) ||
