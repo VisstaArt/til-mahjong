@@ -367,14 +367,18 @@ function numberClue(el, word) {
   const digits = value.replace(/ /g,"");
   const label = /^\d+$/.test(digits)
     ? digits.replace(/\B(?=(\d{3})+(?!\d))/g,"\u202f") : value;
-  const size = digits.length >= 7 ? "million" : digits.length >= 4 ? "thousand" : "short";
+  const size = /-/.test(digits) ? "ordinal" : digits.length >= 7 ? "million" :
+    digits.length >= 4 ? "thousand" : digits.length === 3 ? "hundred" :
+    digits.length === 2 ? "double" : "single";
+  el.classList.add("iz-numeral");
   addPart(el,"span","iz-number "+size,label);
+  addPart(el,"span","iz-flourish").setAttribute("aria-hidden","true");
   return true;
 }
 
 function renderIcon(container, tile) {
   container.innerHTML = "";
-  container.classList.remove("svg-icon");
+  container.classList.remove("svg-icon","iz-numeral");
   container.style.background = "";
   // При отсутствии картинки сам перевод оформляется как костяшка.
   const useText=()=>{
@@ -384,7 +388,11 @@ function renderIcon(container, tile) {
   container.classList.remove("iz-no-art");
   container.style.display="";
   if (isTextClue(tile)) return useText();
-  if (numberClue(container,tile)) return;
+  if (NUMBER_VALUES[tile.tr]) {
+    const miniature=addPart(container,"span","tile type-image iz-preview");
+    renderClueTile(miniature,tile);
+    return;
+  }
   if (COLOR_WORDS[tile.tr]) {
     container.style.background = COLOR_WORDS[tile.tr];
     return;
@@ -405,7 +413,7 @@ function renderIcon(container, tile) {
 function renderTileFace(el, tile) {
   el.innerHTML = "";
   el.style.background = "";
-  el.classList.remove("has-icon", "svg-icon");
+  el.classList.remove("has-icon", "svg-icon", "iz-numeral");
   const translation = () => {
     el.classList.remove("has-icon", "svg-icon");
     el.innerHTML = "";
@@ -427,13 +435,22 @@ function renderTileFace(el, tile) {
     el.classList.add("svg-icon");
   }
   const img = document.createElement("img");
+  if(el.classList.contains('iz-preview'))img.loading='lazy';
   img.onerror=()=>{
+    if(el.children[0]!==img)return;
     translation();
+    renderCategoryBadge(el,tile);
     if (typeof Iznik!=="undefined") Iznik.fit(el);
   };
   img.src = src;
   img.alt = tile.tr;
   el.appendChild(img);
+}
+
+// В каталоге и на поле отрисовываем одну и ту же лицевую сторону кости.
+function renderClueTile(el,tile) {
+  renderTileFace(el,tile);
+  if(!el.classList.contains("iz-numeral"))renderCategoryBadge(el,tile);
 }
 
 // Значок категории в уголке плитки — помогает увидеть, что два слова из одной
@@ -565,18 +582,18 @@ function render() {
     el.setAttribute("aria-label", tile.type==="image"?tile.ru:tile.tr);
     el.style.zIndex = tile.z * 1000 + tile.y * 10 + tile.x + 1;
     if (tile.type === "image") {
-      renderTileFace(el, tile);
+      renderClueTile(el, tile);
     } else {
       if (typeof Iznik!=="undefined") Iznik.label(el,tile.tr,"tr");
       else el.textContent = tile.tr;
+      renderCategoryBadge(el, tile);
     }
-    renderCategoryBadge(el, tile);
     if (tile.matched) el.classList.add("matched");
     el.addEventListener("click", () => onTileClick(tile.id));
     boardEl.appendChild(el);
   });
 
-  if (typeof Iznik!=="undefined") boardEl.querySelectorAll(".tile").forEach(Iznik.fit);
+  if (typeof Iznik!=="undefined") Iznik.fitAll(boardEl.querySelectorAll(".tile"));
   refreshFreeStates();
   fitBoardToViewport();
 }
@@ -701,8 +718,14 @@ function replayMahjongWord(text, manual=false) {
 function showMatchPopup(tile) {
   renderIcon(popupEl.querySelector(".match-icon"), tile);
   popupEl.querySelector(".match-tr").textContent = tile.tr;
-  popupEl.querySelector(".match-ru").textContent = tile.ru;
+  const ru=popupEl.querySelector(".match-ru");
+  ru.textContent=tile.ru;
   popupEl.classList.remove("hidden");
+  if(popupEl.querySelector(".match-icon").classList.contains("iz-no-art") && typeof Iznik!=="undefined"){
+    ru.textContent="";
+    Iznik.label(ru,tile.ru,"ru");
+    Iznik.fit(ru);
+  }
   currentMatchWord = tile.tr;
   matchTimeout();
 }
@@ -1076,36 +1099,12 @@ function buildWordRow(w,onChange){
     saveExcludedWords(excludedWords);
     onChange();
   });
-  const thumb=addPart(choice,'span','row-thumb');
-  const textOnly=()=>{
-    thumb.replaceChildren();
-    const caption=addPart(thumb,"span","iz-thumb-caption",w.ru);
-    caption.lang="ru";
-    const longest=Math.max(...w.ru.split(/[\s-]+/).map(part=>part.length));
-    thumb.classList.toggle("iz-long-caption",longest>6 || w.ru.length>14);
-    choice.classList.add("iz-text-only");
-  };
+  const thumb=addPart(choice,'span','tile type-image iz-preview');
+  thumb.setAttribute("aria-hidden","true");
+  checkbox.setAttribute("aria-label",w.tr+" — "+w.ru);
   const showIcon=()=>{
-    thumb.innerHTML="";
-    thumb.classList.remove("iz-long-caption","iz-digit-thumb");
-    thumb.style.display="";
-    thumb.style.background="";
-    choice.classList.remove("iz-text-only");
-    if(isTextClue(w))return textOnly();
-    if(numberClue(thumb,w)){
-      thumb.classList.add("iz-digit-thumb");
-      return;
-    }
-    if(COLOR_WORDS[w.tr]){thumb.style.background=COLOR_WORDS[w.tr];return}
-    if(typeof Iznik!=="undefined" && Iznik.art(thumb,w,true,textOnly)){
-      if(thumb.querySelector(".iz-trace"))textOnly();
-      return;
-    }
-    if(!w.icon)return textOnly();
-    const img=addPart(thumb,'img','');
-    img.alt="";img.loading="lazy";
-    img.onerror=()=>{if(thumb.children[0]===img)textOnly()};
-    img.src=w.icon;
+    renderClueTile(thumb,w);
+    if(thumb.isConnected && typeof Iznik!=="undefined") Iznik.fit(thumb);
   };
   showIcon();
   const text=addPart(choice,'span','row-text');
@@ -1389,6 +1388,7 @@ function renderCategoryWordList() {
     subset.forEach(w=>list.appendChild(buildWordRow(w,update)));
     update();
   }
+  if(typeof Iznik!=="undefined") Iznik.fitAll(categoryWordListEl.querySelectorAll(".iz-preview"));
   refreshTopicCount();
 }
 function toggleTopicWords(words,enabled){

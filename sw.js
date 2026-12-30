@@ -6,7 +6,7 @@
 // Чтобы приложение работало без интернета целиком, при установке кладём в кеш не
 // только код, но и все данные (слова, фразы, диалоги, грамматику) — списки файлов
 // берём из их manifest.json, так что новые темы попадают в кеш сами.
-const CACHE_NAME = "til-mahjong-v44";
+const CACHE_NAME = "til-mahjong-v45";
 
 const IZ_ART = Array.from({ length: 14 }, (_, i) => `./assets/iznik/mini-${i}.webp`);
 const WORD_MANIFEST = "./assets/words/manifest.json";
@@ -77,7 +77,7 @@ async function cacheWords(cache) {
 }
 
 self.addEventListener("message", event => {
-  if (event.data !== "iznik-status-v44" || !event.ports[0]) return;
+  if (event.data !== "iznik-status-v45" || !event.ports[0]) return;
   const reply = ok => event.ports[0].postMessage(ok);
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);

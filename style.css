@@ -572,15 +572,6 @@ button.secondary.small { padding: 6px 12px; font-size: 0.82rem; }
   min-width: 150px;
 }
 
-.word-select-row .row-thumb {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: var(--image-bg);
-  flex-shrink: 0;
-}
-
 .word-select-row .row-text {
   flex: 1;
 }
@@ -792,15 +783,33 @@ main {
 }
 
 /* Одна строка для чисел на поле, в словаре и в карточке совпадения. */
+/* Золотое тиснение и симметричная филигрань на числовых костях. */
 .iz-number {
-  display:block; white-space:nowrap; word-break:normal; overflow-wrap:normal;
-  font:700 20px/1.1 Arial,sans-serif; font-variant-numeric:tabular-nums;
-  color:#75451c; letter-spacing:0; -webkit-text-size-adjust:100%;
+  display:block;white-space:nowrap;line-height:1;word-break:normal;overflow-wrap:normal;
+  font:700 34px/1 Georgia,"Times New Roman",serif;
+  font-variant-numeric:lining-nums tabular-nums;
+  color:#925413;letter-spacing:-.025em;-webkit-text-size-adjust:100%;
 }
-.iz-number.thousand {font-size:17px}
-.iz-number.million {font-size:11px}
-.match-icon .iz-number {font-size:26px}
-.match-icon .iz-number.million {font-size:13px}
+.iz-number.double{font-size:30px}
+.iz-number.hundred{font-size:26px}
+.iz-number.ordinal{font-size:21px}
+.iz-number.thousand{font-size:20px}
+.iz-number.million{font:750 11.5px/1 Arial,sans-serif;letter-spacing:-.03em}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+  .iz-number {
+    background:linear-gradient(168deg,#66390e 10%,#b67514 33%,#e6b748 44%,#a2630d 59%,#794211 79%,#bb8329);
+    background-clip:text;-webkit-background-clip:text;color:transparent;
+    -webkit-text-stroke:.38px #8d5718;
+    filter:drop-shadow(0 1px 0 #fffefa);
+  }
+  .iz-number.million,.iz-number.thousand{
+    background-image:linear-gradient(#77420d,#ac6c0c 42%,#703607 90%);
+    -webkit-text-stroke:0
+  }
+}
+@media (forced-colors:active){
+  .iz-number {color:CanvasText;-webkit-text-stroke:0;filter:none}
+}
 
 .tile.type-word {
   background: var(--word-bg);
@@ -2435,27 +2444,36 @@ body[data-screen="game"] {background:#061d2a}
   background-image:radial-gradient(ellipse at 47% 39%,#0b595a,#061d2a 105%);
   border:1px solid #b89351;border-radius:17px;box-shadow:inset 0 0 0 4px #01121a88,inset 0 0 0 5px #d2b07155,inset 0 0 55px #03141fc2
 }
+/* Два зеркальных росчерка оставляют центр свободным даже для 1 000 000. */
+.tile.iz-numeral {
+  --scroll:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 12'%3E%3Cg fill='none' stroke='%23bb812b' stroke-width='.9' stroke-linecap='round'%3E%3Cpath d='M1 9Q5 1 13 6Q18 9 20 5M45 9Q41 1 33 6Q28 9 26 5M6 8Q9 5 13 9M40 8Q37 5 33 9'/%3E%3C/g%3E%3Cpath d='M23 0L26 5L23 10L20 5Z' fill='%23a76c1d'/%3E%3Cpath d='M23 1L25 5H21Z' fill='%23ffdb6f'/%3E%3C/svg%3E");
+}
+.tile.iz-numeral::after,.tile.iz-numeral .iz-flourish {
+  content:"";position:absolute;left:7px;top:8px;width:46px;height:12px;
+  pointer-events:none;background:var(--scroll) center/contain no-repeat;
+}
+.tile.iz-numeral .iz-flourish{top:auto;bottom:8px;transform:rotate(180deg)}
 #screen-game .board {padding:0;background:transparent;border:0;box-shadow:none}
-#screen-game .tile {
-  width:60px;height:80px;overflow:hidden;padding:0;border:0;border-radius:8px;
+:is(#screen-game,#screen-category,#match-popup) .tile {
+  width:60px;height:80px;flex:none;overflow:hidden;padding:0;border:0;border-radius:8px;
   color:#123746;background:linear-gradient(128deg,#fffcf1,#fff8e9 53%,#f4dfb8);
   box-shadow:0 1px #cfaf79,0 2px #a88149,0 3px #77552d,0 5px 6px #02141eb5;
   flex-direction:column;touch-action:manipulation;-webkit-tap-highlight-color:transparent
 }
-#screen-game .tile.type-word {background:linear-gradient(145deg,#fffff6,#fbf2dc 60%,#efe0c4)}
-#screen-game .tile::before {content:"";position:absolute;inset:3px;border:1px solid #caa5648f;box-shadow:0 0 0 1px #fff8;border-radius:5px;pointer-events:none}
-#screen-game .tile.blocked {filter:brightness(.70) saturate(.63)}
-#screen-game .tile.selected,#screen-game .tile.hint {outline:2px solid #ffdc71;outline-offset:0;box-shadow:0 2px 0 #e5a34e,0 0 14px 4px #efb94a;filter:brightness(1.08)}
-#screen-game .tile.mismatch {outline:3px solid #ee795b}
-#screen-game .tile-badge {font-size:9px;right:5px;top:4px;opacity:.8}
-#screen-game .tile.has-icon img {width:52px;height:56px;object-fit:contain;border-radius:6px}
-#screen-game .tile.svg-icon img {width:50px;height:50px}
+:is(#screen-game,#screen-category,#match-popup) .tile.type-word {background:linear-gradient(145deg,#fffff6,#fbf2dc 60%,#efe0c4)}
+:is(#screen-game,#screen-category,#match-popup) .tile::before {content:"";position:absolute;inset:3px;border:1px solid #caa5648f;box-shadow:0 0 0 1px #fff8;border-radius:5px;pointer-events:none}
+:is(#screen-game,#screen-category,#match-popup) .tile.blocked {filter:brightness(.70) saturate(.63)}
+:is(#screen-game,#screen-category,#match-popup) .tile.selected,:is(#screen-game,#screen-category,#match-popup) .tile.hint {outline:2px solid #ffdc71;outline-offset:0;box-shadow:0 2px 0 #e5a34e,0 0 14px 4px #efb94a;filter:brightness(1.08)}
+:is(#screen-game,#screen-category,#match-popup) .tile.mismatch {outline:3px solid #ee795b}
+:is(#screen-game,#screen-category,#match-popup) .tile-badge {font-size:9px;right:5px;top:4px;opacity:.8}
+:is(#screen-game,#screen-category,#match-popup) .tile.has-icon img {width:52px;height:56px;object-fit:contain;border-radius:6px}
+:is(#screen-game,#screen-category,#match-popup) .tile.svg-icon img {width:50px;height:50px}
 .iz-art {display:block;clip-path:inset(1.5%);width:52px;height:52px;flex:none;background-repeat:no-repeat;mix-blend-mode:multiply}
-.iz-label {display:block;width:54px;text-align:center;line-height:1.08;letter-spacing:-.3px;overflow-wrap:normal;hyphens:none;word-break:normal}
-#screen-game .type-image .iz-label {color:#703d27}
+.iz-label {display:block;flex:none;width:54px;text-align:center;line-height:1.08;letter-spacing:-.3px;overflow-wrap:normal;hyphens:none;word-break:normal}
+:is(#screen-game,#screen-category,#match-popup) .type-image .iz-label {color:#703d27}
 .iz-trace {display:block;width:43px;line-height:0;margin-bottom:1px}
-#screen-game .iz-art-captioned{width:34px;height:34px;margin-top:5px;margin-bottom:2px}
-#screen-game .iz-art-captioned + .iz-label{font-weight:650;line-height:1.03}
+:is(#screen-game,#screen-category,#match-popup) .iz-art-captioned{width:34px;height:34px;margin-top:5px;margin-bottom:2px}
+:is(#screen-game,#screen-category,#match-popup) .iz-art-captioned + .iz-label{font-weight:650;line-height:1.03}
 .iz-art svg,.iz-trace svg {width:100%;height:auto}
 body[data-screen="game"] #match-popup {z-index:10010;background:#041a232e}
 body[data-screen="game"] .match-card {
@@ -2578,33 +2596,19 @@ body:is([data-screen="catalog"],[data-screen="category"],[data-screen="layout"])
 #screen-category .word-select-row{padding:8px 0;gap:4px;border-bottom:1px solid #86bfc62b;border-radius:0;background:none;min-width:0}
 .iz-choice {min-width:0;flex:1;display:flex;align-items:center;gap:10px;cursor:pointer}
 .iz-choice input {width:18px;height:18px;flex:none;margin:0;accent-color:#efc477}
-.iz-choice .row-thumb{display:grid;place-items:center;width:48px;height:50px;border-radius:8px;background:#fff6e3;color:#966123;box-shadow:0 2px #bc8846;font:600 21px Georgia;overflow:hidden}
-.iz-choice .row-thumb img,.iz-choice .row-thumb .iz-art,.iz-choice .row-thumb .iz-trace{width:42px;height:42px;object-fit:contain;margin:auto;display:grid;place-items:center}
-.iz-choice .row-thumb[hidden],.iz-edit button[hidden]{display:none}
-.iz-choice .row-thumb.iz-digit-thumb{width:58px}
+.tile.iz-preview{position:relative;pointer-events:none}
+.iz-edit button[hidden]{display:none}
 .iz-choice .row-text{min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}
 .iz-choice .row-text b{color:#fff0cd;font-size:16px}
 .iz-choice .row-text small{color:#c8dede;font-size:14px}
-/* Если иллюстрации нет, перевод занимает её место на костяшке. */
-.iz-choice.iz-text-only .row-thumb,
+.iz-choice:has(.iz-label) .row-text small{display:none}
+.iz-choice:has(input:not(:checked)) :is(.row-text,.iz-preview){opacity:.65}
 body[data-screen="game"] .match-card .match-icon.iz-no-art ~ .match-ru{
-  position:relative;background:linear-gradient(135deg,#fffdf4,#fff6df 68%,#f3dfbb);
-  color:#703d27;border:1px solid #f8e4be;border-radius:8px;
-  box-shadow:inset 0 0 0 2px #fff9eb,inset 0 0 0 3px #d5b985a8,0 2px #bd8d51,0 3px #79522e;
-  text-align:center;opacity:1
-}
-.iz-choice.iz-text-only .row-thumb{
-  width:66px;min-height:56px;height:auto;padding:8px 5px;overflow:visible;
-  font:650 13px/1.16 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-  letter-spacing:-.25px;grid-template-columns:minmax(0,1fr)
-}
-.iz-choice.iz-text-only .row-thumb.iz-long-caption{width:82px;font-size:12px}
-.iz-thumb-caption{max-width:100%;hyphens:auto;overflow-wrap:anywhere;text-wrap:wrap}
-.iz-choice.iz-text-only .row-text small{display:none}
-.iz-choice:has(input:not(:checked)) :is(.row-text,.row-thumb){opacity:.65}
-body[data-screen="game"] .match-card .match-icon.iz-no-art ~ .match-ru{
-  width:fit-content;min-width:86px;min-height:58px;display:grid;align-items:center;
-  max-width:100%;margin:10px auto 5px;padding:10px 14px;font-weight:650
+  display:grid;place-items:center;position:relative;
+  margin:12px auto 6px;padding:0 3px;width:60px;height:80px;
+  background:linear-gradient(128deg,#fffcf1,#fff8e9 53%,#f4dfb8);
+  border-radius:8px;box-shadow:inset 0 0 0 3px #fff8e9,inset 0 0 0 4px #d8b983,0 3px #a57536;
+  color:#703d27;opacity:1;font-weight:600;
 }
 #screen-category .iz-say,#screen-category .iz-stage {background:#123f47;min-height:34px;min-width:32px;border-radius:8px;color:#ffdb91;opacity:1;font-size:13px;padding:4px 7px}
 #screen-category .iz-say {color:#b5ece8;font-size:19px}
@@ -2646,10 +2650,6 @@ body[data-screen="game"] .match-card .match-icon.iz-no-art ~ .match-ru{
 }
 @media(max-width:360px){
   #catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .iz-choice .row-thumb{width:36px;height:40px}
-  .iz-choice .row-thumb.iz-digit-thumb{width:50px}
-  .row-thumb .iz-number.million{font-size:10px}
-  .iz-choice .row-thumb :is(.iz-art,img,.iz-trace){width:34px;height:34px}
   #screen-category .iz-stage{padding:4px}
   .iz-overline{font-size:10px}
 }

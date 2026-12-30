@@ -190,16 +190,29 @@ const Iznik = (() => {
     span.textContent=word;span.lang=lang;
     span.style.fontSize=Math.max(9,Math.min(lang==='tr'?15:13,90/Math.max(...word.split(/\s+/).map(w=>w.length)),300/word.length))+'px';
   }
-  function fit(el){
-    const label=el.querySelector('.iz-label');
-    if(!label)return;
-    const max=el.querySelector('.iz-art-captioned')?27:el.querySelector('.iz-trace')?43:62;
-    let size=parseFloat(label.style.fontSize);
-    while(size>7.5&&(label.scrollHeight>max||label.scrollWidth>54)){
-      size=Math.max(7.5,size-.5);label.style.fontSize=size+'px'
+  // Сначала измеряем весь набор, потом меняем только размер надписей.
+  // Ширина и высота одинаковы в списке и на игровом поле до масштабирования.
+  function fitAll(elements){
+    let labels=[];
+    for(const el of elements){
+      const text=el.querySelector('.iz-label');
+      if(!text)continue;
+      const max=el.querySelector('.iz-art-captioned')?26:el.querySelector('.iz-trace')?41:60;
+      labels.push({text,max});
     }
-    if(label.scrollWidth>54) label.style.overflowWrap="anywhere";
+    for(let step=0;step<18 && labels.length;step++){
+      labels=labels.filter(({text,max})=>text.scrollHeight>max||text.scrollWidth>54);
+      for(const {text} of labels){
+        const size=parseFloat(text.style.fontSize);
+        if(size>8)text.style.fontSize=Math.max(8,size-.5)+'px';
+        else if(text.style.overflowWrap!=="anywhere"){
+          text.style.overflowWrap="anywhere";
+          text.style.hyphens="auto";
+        } else if(size>6.5) text.style.fontSize=(size-.5)+'px';
+      }
+    }
   }
+  function fit(el){fitAll([el])}
   let statusPort;
   function checkOffline(){
     const el=document.getElementById("iz-ready");
@@ -224,7 +237,7 @@ const Iznik = (() => {
       el.textContent=data===true ? "✓ Маджонг доступен без интернета" : "Для загрузки слов и картинок нужен интернет";
       channel.port1.close();
     };
-    sw.controller?.postMessage("iznik-status-v44",[channel.port2]);
+    sw.controller?.postMessage("iznik-status-v45",[channel.port2]);
   }
-  return {deck,art,label,fit,checkOffline,preferCustom};
+  return {deck,art,label,fit,fitAll,checkOffline,preferCustom};
 })();
