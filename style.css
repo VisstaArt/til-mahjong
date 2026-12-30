@@ -2225,24 +2225,6 @@ body[data-screen="game"] .today-banner, body[data-screen="layout"] .today-banner
 /* Игры со словами (wordgames.js) */
 body[data-screen="word-game"] #screen-word-game { display: flex; }
 body[data-screen="word-game"] .topbar { display: none; }
-.wg-strip { flex-direction: column; align-items: stretch; }
-.wg-buttons { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-.wg-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 10px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text);
-  text-align: left;
-  cursor: pointer;
-}
-.wg-card b { font-size: 0.95rem; }
-.wg-card small { font-size: 0.75rem; opacity: 0.7; line-height: 1.3; }
-.wg-card-emoji { font-size: 1.5rem; }
 #wg-hint-btn.hidden { display: none; }
 .wg-lives { text-align: center; font-size: 1.1rem; letter-spacing: 2px; min-height: 1.4em; }
 .wg-lives .dim { opacity: 0.35; }
@@ -2506,9 +2488,96 @@ body:is([data-screen="catalog"],[data-screen="category"],[data-screen="layout"])
 #word-level-buttons .level-btn.active,.iz-chip[aria-pressed="true"],.iz-dock button:not(.secondary),#layout-play-btn{
   background:linear-gradient(#ffe5a8,#edc379);color:#183439;border:1px solid #ffdb98;box-shadow:0 2px #926737;font-weight:700
 }
-#screen-catalog .wg-strip {margin:0;padding:0 0 8px;border:0;border-bottom:1px solid var(--iz-edge);background:none}
-#screen-catalog summary{cursor:pointer;text-align:left;color:var(--iz-blue)}
-#screen-catalog .wg-buttons{margin-top:8px}
+/* Обложки игр. Единый лист 1254 × 1254 до сжатия, внутри каждой сцены оставлен отступ от шва. */
+#screen-catalog .wg-strip {margin:0;padding:0 0 9px;border:0;border-bottom:1px solid var(--iz-edge)}
+#screen-catalog .wg-strip summary {
+  display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;list-style:none;
+  color:#fff4da;font:normal clamp(21px,4.9vw,25px)/1.1 Georgia,"Times New Roman",serif;
+  padding:2px 4px 2px 0;touch-action:manipulation
+}
+.wg-strip summary::-webkit-details-marker {display:none}
+.wg-strip summary::after,.wg-start::after {
+  content:"";display:block;width:8px;height:8px;flex:none;margin-right:3px;
+  border:solid currentColor;border-width:0 2px 2px 0;color:var(--gold);transform:rotate(45deg) translate(-2px,-2px)
+}
+.wg-strip[open] summary::after {transform:rotate(225deg) translate(-2px,-2px)}
+.wg-rule {flex:1;height:1px;background:linear-gradient(90deg,#eec1708c,#ebc87926);position:relative}
+.wg-rule::before {content:"";position:absolute;top:-2px;left:0;width:5px;height:5px;transform:rotate(45deg);background:#efd592}
+.wg-peek {display:flex;padding-left:8px}
+.wg-strip[open] .wg-peek {display:none}
+.wg-peek i,.wg-art {background-image:url("assets/iznik/game-covers.webp");background-repeat:no-repeat}
+.wg-peek i {width:35px;aspect-ratio:1;border-radius:50%;margin-left:-8px;border:1px solid #ddc07f;
+  box-shadow:0 0 0 2px #063039;background-color:#062532;background-size:310%;background-position:13% 43.8%}
+.wg-peek i:nth-child(2){background-position:82% 43.8%}
+.wg-peek i:last-child{background-position:87% 95%}
+#screen-catalog .wg-buttons {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,2vw,15px);margin:6px 0 5px}
+#screen-catalog .wg-card {
+  position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  overflow:hidden;border:1px solid #bea063b5;border-radius:clamp(14px,3.2vw,20px);padding:0 0 12px;gap:0;
+  font-family:inherit;text-align:center;color:#fff4da;background:linear-gradient(170deg,#15474d,#03202b);
+  box-shadow:0 5px 10px #0019224d,inset 0 -3px 6px #00131b57;appearance:none
+}
+#screen-catalog .wg-card::before {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:inherit;
+  box-shadow:inset 0 0 0 3px #001d282e,inset 0 0 0 4px #fadd921c
+}
+.wg-art {
+  display:block;width:100%;aspect-ratio:1.52;flex:none;position:relative;z-index:-1;
+  background-size:202.25% 311%;background-position:.51% 43.8%;
+  mask-image:linear-gradient(#000 72%,#000b 89%,transparent);-webkit-mask-image:linear-gradient(#000 72%,#000b 89%,transparent)
+}
+.wg-cover-search .wg-art {background-position:99.5% 43.8%}
+:is(.wg-cover-cross,.wg-cover-listen) .wg-art {background-size:202.25% 269%;background-position:.51% 99.5%}
+.wg-cover-listen .wg-art {background-position:99.5% 99.5%}
+.wg-name,.wg-desc {padding:0 5px;text-wrap:balance;overflow-wrap:anywhere}
+.wg-name {font:500 clamp(18px,4.75vw,24px)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.02em;text-shadow:0 2px 6px #001821}
+.wg-desc {font-size:clamp(12px,2.9vw,14px);line-height:1.25;margin-top:5px;color:#bee0da}
+.wg-record {position:absolute;left:8px;top:8px;background:#011b26dc;color:#ffe5aa;padding:3px 7px;border-radius:9px;font-size:11px;font-weight:600;border:1px solid #ebce7e59}
+#screen-catalog .wg-cover-mahjong {
+  grid-column:1/-1;align-items:flex-start;text-align:left;justify-content:center;
+  padding:13px 50% 13px clamp(17px,4vw,42px);min-height:clamp(122px,29vw,246px);
+  border-color:#e6bf73bf;background:#022731
+}
+.wg-cover-mahjong .wg-art {
+  position:absolute;inset:0;aspect-ratio:auto;height:100%;background-size:101% 344%;background-position:center .25%;
+  mask-image:linear-gradient(90deg,#0004,black 60%);-webkit-mask-image:linear-gradient(90deg,#0004,black 60%)
+}
+.wg-cover-mahjong .wg-name {font-size:clamp(26px,6.6vw,44px);padding:0}
+.wg-cover-mahjong .wg-desc {font-size:clamp(13px,3.2vw,17px);padding:0;color:#e4f3ee}
+.wg-start {display:flex;align-items:center;gap:8px;font-weight:650;color:var(--gold);font-size:clamp(13px,3vw,16px);margin-top:clamp(11px,3vw,22px)}
+.wg-start::after {width:6px;height:6px;transform:rotate(-45deg)}
+#screen-catalog .wg-strip :is(button,summary):focus-visible {outline:2px solid #ffe8a4;outline-offset:2px}
+@media (max-width:365px){
+  .wg-name {font-size:16px}
+  .wg-desc {font-size:11.5px}
+  .wg-peek i {width:31px}
+  .wg-strip .wg-rule {display:none}
+  .wg-strip summary {justify-content:space-between}
+  .wg-peek {margin-left:auto}
+  #screen-catalog .wg-cover-mahjong {padding-left:14px;min-height:108px}
+}
+@media (min-width:720px){
+  #screen-catalog .wg-buttons {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .wg-name {font-size:clamp(18px,2.4vw,23px)}
+  .wg-desc {font-size:clamp(12px,1.48vw,14px)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .wg-strip summary::after {transition:transform .25s}
+  .wg-art {transition:scale .55s ease,filter .4s ease}
+  .wg-card::after {content:"";position:absolute;pointer-events:none;inset:0;
+    background:linear-gradient(112deg,transparent 38%,#fff5c926 49%,transparent 60%);
+    transform:translateX(-100%)}
+  .wg-strip[open] .wg-card::after {animation:wg-glint 1.2s ease-in-out both}
+  .wg-strip .wg-card:nth-child(2)::after {animation-delay:.12s}
+  .wg-strip .wg-card:nth-child(3)::after {animation-delay:.21s}
+  .wg-strip .wg-card:nth-child(4)::after {animation-delay:.30s}
+  .wg-strip .wg-card:nth-child(5)::after {animation-delay:.39s}
+  @keyframes wg-glint {to{transform:translateX(100%)}}
+  @media(hover:hover){
+    #screen-catalog .wg-card:hover {border-color:#ffe2a0;transform:translateY(-2px)}
+    .wg-card:hover .wg-art {scale:1.045;filter:brightness(1.13)}
+  }
+}
 #topic-search,#word-search,#iz-cap{color:#fff8e6;background:#031f29ad;border:1px solid var(--iz-edge);border-radius:10px;font-size:16px;padding:11px 14px;width:100%;min-height:42px}
 #topic-search::placeholder,#word-search::placeholder{color:#a7c8c9}
 #iz-cap{width:auto;padding:6px 9px;font-size:14px;min-height:36px}
@@ -2636,9 +2705,6 @@ body[data-screen="game"] .match-card .match-icon.iz-no-art ~ .match-ru{
   background:#19464e;color:#fff5d8;border:1px solid #9fcdc337
 }
 #wg-card-extra button {cursor:pointer}
-#screen-catalog .wg-card {border:1px solid #ebcc8744;background:linear-gradient(135deg,#184952,#0b313b);color:#fff6df;gap:5px}
-#screen-catalog .wg-card small {color:#d2e7e3;opacity:1}
-#screen-catalog .wg-card:active {border-color:#eaca81}
 #screen-word-game button:focus-visible {outline:3px solid #ffcc72;outline-offset:2px}
 
 /* Дождь. Оба ряда целиком в поле даже в начале и в конце пути. */

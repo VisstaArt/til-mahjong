@@ -11,10 +11,10 @@ let wgToken = 0;
 let wgRaf = 0;
 
 const WORD_GAMES = [
-  { id: "rain", emoji: "🌧", title: "Слова падают", hint: "в своём темпе или за 10 секунд", min: 6 },
-  { id: "search", emoji: "🔎", title: "Найди слова", hint: "по прямой и по диагонали", min: 6 },
-  { id: "cross", emoji: "✏️", title: "Кроссворд", hint: "впиши слова по подсказкам", min: 6 },
-  { id: "listen", emoji: "👂", title: "Слушай и найди", hint: "с повтором и замедлением", min: 6 },
+  { id: "rain", emoji: "🌧", title: "Слова падают", hint: "Поймай нужное слово", min: 6 },
+  { id: "search", emoji: "🔎", title: "Найди слова", hint: "Соедини буквы", min: 6 },
+  { id: "cross", emoji: "✏️", title: "Кроссворд", hint: "Впиши ответы", min: 6 },
+  { id: "listen", emoji: "👂", title: "Слушай и найди", hint: "Выбери перевод", min: 6 },
 ];
 
 // --- общее ---
@@ -1086,22 +1086,32 @@ function listenEnd(g) {
 function renderWordGamesStrip() {
   const el = document.getElementById("wg-buttons");
   if (!el) return;
-  el.innerHTML = "";
-  const mahjong = document.createElement("button");
-  mahjong.type = "button";
-  mahjong.className = "wg-card";
-  mahjong.innerHTML = '<span class="wg-card-emoji">🀄</span><b>Маджонг</b><small>пары: слово и картинка</small>';
-  mahjong.addEventListener("click", () => document.getElementById("catalog-next-btn").click());
-  el.appendChild(mahjong);
-  WORD_GAMES.forEach((game) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "wg-card";
-    const best = wgBest(game.id);
-    b.innerHTML = `<span class="wg-card-emoji">${game.emoji}</span><b>${game.title}</b><small>${game.hint}${best ? ` · рекорд ${best}` : ""}</small>`;
-    b.addEventListener("click", () => startWordGame(game.id));
-    el.appendChild(b);
-  });
+  el.replaceChildren();
+  const games = [{ id: "mahjong", title: "Маджонг", hint: "Найди все пары" }, ...WORD_GAMES];
+  for (const { id, title, hint } of games) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "wg-card wg-cover-" + id;
+    const part = (tag, cls, label = "") => {
+      const node = document.createElement(tag);
+      node.className = cls;
+      node.textContent = label;
+      button.appendChild(node);
+      return node;
+    };
+    part("span", "wg-art").setAttribute("aria-hidden", "true");
+    part("b", "wg-name", title);
+    part("small", "wg-desc", hint);
+    if (id === "mahjong") {
+      part("span", "wg-start", "К раскладу");
+      button.addEventListener("click", () => document.getElementById("catalog-next-btn").click());
+    } else {
+      const best = wgBest(id);
+      if (best) part("span", "wg-record", "Рекорд " + best);
+      button.addEventListener("click", () => startWordGame(id));
+    }
+    el.appendChild(button);
+  }
 }
 
 function initWordGames() {
