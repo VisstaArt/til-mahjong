@@ -480,15 +480,41 @@ function refreshFreeStates() {
   });
 }
 
-let boardNaturalW = 0;
-let boardNaturalH = 0;
+// У пирамиды и черепахи бывает отдельная группа справа. В узком окне
+// ставим её ниже, сохраняя игровые x/y/z, доступность и места снятых плиток.
+let boardViews = [];
+let currentBoardView = null;
+function boardLayouts(items) {
+  const points = items.map(t => ({
+    x: t.x * UNIT_X + t.z * LAYER_SHIFT, y: t.y * UNIT_Y - t.z * LAYER_SHIFT
+  }));
+  function bounds(group) {
+    const xs = group.map(p => p.x), ys = group.map(p => p.y);
+    const x = Math.min(...xs), y = Math.min(...ys);
+    return { x, y, w: Math.max(...xs) - x + TILE_W, h: Math.max(...ys) - y + TILE_H };
+  }
+  const columns = [...new Set(points.map(p => p.x))].sort((a,b) => a-b);
+  const split = columns.find((x,i) => i && x-columns[i-1] > TILE_W * 1.5);
+  const first = bounds(points.filter(p => split === undefined || p.x < split));
+  const second = split === undefined ? null : bounds(points.filter(p => p.x >= split));
+  function arrange(vertical) {
+    const gap = 14;
+    const w = !second ? first.w : vertical ? Math.max(first.w,second.w) : first.w+gap+second.w;
+    const h = !second ? first.h : vertical ? first.h+gap+second.h : Math.max(first.h,second.h);
+    const coords = points.map(p => {
+      const right = second && p.x >= split;
+      const box = right ? second : first;
+      const dx = vertical ? (w-box.w)/2 : right ? first.w+gap : 0;
+      const dy = vertical ? (right ? first.h+gap : 0) : (h-box.h)/2;
+      return [p.x-box.x+dx+2, p.y-box.y+dy];
+    });
+    return {w, h, coords};
+  }
+  return second ? [arrange(false), arrange(true)] : [arrange(false)];
+}
 
-// Поле строится в реальных px под координаты пирамиды (см. mahjong-layout.js) и может
-// оказаться крупнее экрана телефона при большом числе плиток — масштабируем весь board
-// целиком через transform, а board-frame занимает ровно видимый (уменьшенный) размер,
-// чтобы страница не расползалась вбок/вниз и не требовала скролла.
 function fitBoardToViewport() {
-  if (!boardNaturalW || !boardNaturalH) return;
+  if (!boardViews.length) return;
   const mainEl = boardFrameEl.parentElement;
   const mainStyle = getComputedStyle(mainEl);
   const mainRect = mainEl.getBoundingClientRect();
@@ -499,10 +525,22 @@ function fitBoardToViewport() {
   const maxW = mainEl.clientWidth - padLeft - padRight;
   const maxH = Math.min(mainEl.clientHeight || Infinity, window.innerHeight - mainRect.top) - padTop - padBottom - 4;
   if (maxW <= 0 || maxH <= 0) return;
-  const scale = Math.min(1.9, maxW / boardNaturalW, maxH / boardNaturalH);
+  const zoom = v => Math.min(1.9, maxW / v.w, maxH / v.h);
+  const view = boardViews.reduce((best,v) => zoom(v) > zoom(best) ? v : best);
+  if (currentBoardView !== view) {
+    currentBoardView = view;
+    boardEl.style.width = view.w + "px";
+    boardEl.style.height = view.h + "px";
+    view.coords.forEach(([x, y], i) => {
+      const el = boardEl.children[i];
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+    });
+  }
+  const scale = zoom(view);
   boardEl.style.transform = `scale(${scale})`;
-  boardFrameEl.style.width = `${boardNaturalW * scale}px`;
-  boardFrameEl.style.height = `${boardNaturalH * scale}px`;
+  boardFrameEl.style.width = `${view.w * scale}px`;
+  boardFrameEl.style.height = `${view.h * scale}px`;
 }
 
 window.addEventListener("resize", fitBoardToViewport);
@@ -528,14 +566,8 @@ function setScreen(name) {
 
 function render() {
   boardEl.innerHTML = "";
-  const left = Math.min(...tiles.map(t=>t.x*UNIT_X+t.z*LAYER_SHIFT));
-  const top = Math.min(...tiles.map(t=>t.y*UNIT_Y-t.z*LAYER_SHIFT));
-  const naturalW = Math.max(...tiles.map(t=>t.x*UNIT_X+t.z*LAYER_SHIFT))-left+TILE_W;
-  const naturalH = Math.max(...tiles.map(t=>t.y*UNIT_Y-t.z*LAYER_SHIFT))-top+TILE_H;
-  boardEl.style.width = `${naturalW}px`;
-  boardEl.style.height = `${naturalH}px`;
-  boardNaturalW = naturalW;
-  boardNaturalH = naturalH;
+  boardViews = boardLayouts(tiles);
+  currentBoardView = null;
 
   tiles.forEach((tile) => {
     const el = document.createElement("div");
@@ -543,8 +575,6 @@ function render() {
     el.dataset.id = tile.id;
     el.title = `${tile.tr} — ${tile.ru}`;
     el.setAttribute("aria-label", tile.type==="image"?tile.ru:tile.tr);
-    el.style.left = `${tile.x * UNIT_X + tile.z * LAYER_SHIFT - left + 2}px`;
-    el.style.top = `${tile.y * UNIT_Y - tile.z * LAYER_SHIFT - top}px`;
     el.style.zIndex = tile.z * 1000 + tile.y * 10 + tile.x + 1;
     if (tile.type === "image") {
       renderTileFace(el, tile);

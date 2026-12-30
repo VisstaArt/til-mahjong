@@ -2476,3 +2476,12 @@ body[data-screen="game"] #replay-btn {background:#0b464e;color:#fff4d5;min-heigh
  #screen-game .controls {justify-content:center;gap:4px}
  #screen-game .game-bar .controls button {font-size:12px;padding:5px 6px}
 }
+
+@media (orientation:portrait) and (max-width:700px) {
+  body[data-screen="game"] #screen-game .rotate-hint {display:none}
+  #screen-game .game-bar {flex-direction:column;gap:5px}
+  #screen-game .game-bar .controls {width:100%;display:grid;grid-template-columns:auto 1fr 1fr 1fr 1fr}
+  #screen-game .game-bar .controls button {padding:4px 1px;font-size:clamp(9px,2.7vw,12px);line-height:1.25;min-height:40px;overflow-wrap:anywhere}
+  #screen-game .game-bar .controls #mute-btn {min-width:34px;font-size:15px}
+  #screen-game main {padding:9px 6px}
+}
