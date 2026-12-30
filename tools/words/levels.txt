@@ -280,6 +280,11 @@ B1: ateş böceği | bit | ipek böceği | pire | tahta kurusu | yusufçuk
 A2: tırtıl | eşek arısı | hamam böceği | kene
 B1: güve | bombus arısı | peygamberdevesi | ağustos böceği | cırcır böceği | tarantula
 B2: geyik böceği | mayıs böceği | yaprak biti
+A2: bal arısı | bal peteği | örümcek ağı | karınca yuvası
+B1: kraliçe arı | marangoz arısı | orman karıncası | gergedan böceği | patates böceği | kabuk böceği | bok böceği | termit | kulağakaçan | danaburnu
+B1: gümüş böceği | yeşil kokarca | kırlangıçkuyruk | lahana kelebeği | kral kelebeği | gece kelebeği | ipek kozası | larva | pupa | meyve sineği
+B1: at sineği
+B2: teke böceği
 
 [kitchen] default=A2
 A1: bardak | bulaşık makinesi | buzdolabı | bıçak | fincan | fırın | kase | kaşık | kupa | lavabo
@@ -347,6 +352,17 @@ A2: ayçiçeği | biberiye | diken | fesleğen | kaktüs | karanfil | kök | lav
 A2: papatya | zambak | çam ağacı
 B1: gövde | meşe | sarmaşık | sukulent | söğüt | tomurcuk | çiçek yaprağı | çınar
 B2: akçaağaç | huş ağacı
+A2: ladin | servi | kavak | akasya | mimoza | elma ağacı | armut ağacı | kiraz ağacı | erik ağacı | kayısı ağacı
+A2: zeytin ağacı | limon ağacı | portakal ağacı | incir ağacı | leylak | yasemin | karahindiba | ısırgan otu | yonca | şakayık
+A2: nergis | sümbül | gerbera | begonya | gelincik çiçeği | kardelen | lotus | aloe vera | sardunya | bambu
+A2: fidan | filiz | kozalak
+B1: köknar | sedir ağacı | ardıç | ıhlamur ağacı | kayın | dişbudak | karaağaç | okaliptüs | defne ağacı | at kestanesi
+B1: ceviz ağacı | ortanca | zakkum | begonvil | açelya | kamelya | şimşir | alıç | kuşburnu | mürver
+B1: hanımeli | funda | forsitya | kadıntuzluğu | sinir otu | kuzukulağı | adaçayı | melisa | tarhun | civanperçemi
+B1: süsen | glayöl | kasımpatı | yıldız çiçeği | petunya | peygamber çiçeği | inci çiçeği | unutmabeni | hercai menekşe | çuha çiçeği
+B1: kadife çiçeği | çan çiçeği | çiğdem | nilüfer | anemon | frezya | aslanağzı | devetabanı | paşa kılıcı | kauçuk bitkisi
+B1: benjamin çiçeği | barış çiçeği | flamingo çiçeği | kurdele çiçeği | para çiçeği | aşk merdiveni | siklamen | yılbaşı çiçeği | Afrika menekşesi | difenbahya
+B1: eğrelti otu | saz | sarı kantaron | kamış | meşe palamudu
 
 [professions] default=A2
 A1: avukat | aşçı | bankacı | berber | diş hekimi | doktor | eczacı | emekli | ev hanımı | fotoğrafçı
