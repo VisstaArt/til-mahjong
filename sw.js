@@ -6,7 +6,7 @@
 // Чтобы приложение работало без интернета целиком, при установке кладём в кеш не
 // только код, но и все данные (слова, фразы, диалоги, грамматику) — списки файлов
 // берём из их manifest.json, так что новые темы попадают в кеш сами.
-const CACHE_NAME = "til-mahjong-v60";
+const CACHE_NAME = "til-mahjong-v61";
 
 const IZ_ART = Array.from({ length: 35 }, (_, i) => `./assets/iznik/mini-${i}.webp`);
 for(let i=35;i<40;i++) IZ_ART.push(`./assets/iznik/mini-${i}.jpg`);
@@ -16,6 +16,8 @@ const WORD_MANIFEST = "./assets/words/manifest.json";
 const WORD_LEVELS = "./assets/words/levels.json";
 const wordFiles = topics => [WORD_LEVELS, ...topics.map(t => `./assets/words/${t.slug}.json`)];
 const APP_SHELL = [
+  "./adventure/play/menu.css", "./adventure/play/menu.js",
+  "./adventure/play/covers.webp", "./adventure/play/v1/games.json",
   "./mahjong-iznik.js",
   "./mahjong-topics.js",
   "./bank-practice.js",
@@ -93,7 +95,7 @@ async function cacheWords(cache) {
 }
 
 self.addEventListener("message", event => {
-  if (event.data !== "iznik-status-v60" || !event.ports[0]) return;
+  if (event.data !== "iznik-status-v61" || !event.ports[0]) return;
   const reply = ok => event.ports[0].postMessage(ok);
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
@@ -176,6 +178,8 @@ self.addEventListener("fetch", (event) => {
   // Запросы к Supabase/OpenAI — мимо кеша: прогресс из облака нельзя подсовывать
   // старой копией (офлайн она перезаписала бы то, что сыграно на телефоне).
   if (!own && url.href !== SUPABASE_JS) return;
+  // Большие страницы сохраняет меню только после успешного запуска.
+  if (own && url.href.startsWith(new URL("./adventure/play/v1/", self.location.href).href) && url.pathname.endsWith(".html")) return;
 
   // Все миниатюры уже установлены. Для них не нужен повторный запрос на каждый ход.
   if (own && ["./assets/iznik/", "./assets/pwa/"].some(dir =>

@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Тил Маджонг" />
 <link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="adventure/play/menu.css" />
 </head>
 <body data-screen="auth">
   <header class="topbar">
@@ -22,12 +23,34 @@
       <button id="mode-dialogues-btn" class="mode-btn" type="button">🎭 Диалоги</button>
       <button id="mode-grammar-btn" class="mode-btn" type="button">🧩 Грамматика</button>
     </div>
-    <button id="today-banner" class="today-banner" type="button">📅 Занятие дня</button>
+    <div class="trip-links">
+      <button id="today-banner" class="today-banner" type="button">📅 Занятие дня</button>
+      <button id="trip-open" type="button" aria-haspopup="dialog" aria-controls="trip-dialog">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="16" cy="16" r="12"/><path d="M16 1v6m0 18v6M1 16h6m18 0h6M22.4 9.6l-4 8.8-8.8 4 4-8.8Z"/><path fill="currentColor" d="M22.4 9.6l-4 8.8-4.8-4.8Z"/></svg>
+        Приключения
+      </button>
+    </div>
     <div id="account-box" class="account-box hidden">
       <span id="account-email"></span>
       <button id="account-logout-btn" class="secondary small">Выйти</button>
     </div>
   </header>
+  <dialog id="trip-dialog" aria-labelledby="trip-title">
+    <div class="trip-bar">
+      <button id="trip-back" type="button" autofocus>← Назад</button>
+      <h2 id="trip-title">Приключения</h2>
+      <button id="trip-all" type="button" hidden>Все игры</button>
+    </div>
+    <div id="trip-menu">
+      <div id="trip-grid"></div>
+      <p>Открой игру с интернетом один раз. Отметка «Без сети» появится, когда игра сохранится на устройстве.</p>
+    </div>
+    <div id="trip-stage" hidden></div>
+    <div id="trip-notice" hidden>
+      <p id="trip-status" role="status"></p>
+      <button id="trip-retry" type="button" hidden>Повторить</button>
+    </div>
+  </dialog>
 
   <!-- ЭКРАН 0: вход/регистрация — показывается, пока не подтверждена сессия Supabase.
        Блокирует доступ к остальным экранам (см. window.authReady в supabase-sync.js). -->
@@ -506,5 +529,6 @@
   <script src="today.js"></script>
   <script src="placement.js"></script>
   <script src="wordgames.js"></script>
+  <script src="adventure/play/menu.js"></script>
 </body>
 </html>

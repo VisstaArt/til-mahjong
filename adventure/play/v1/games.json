@@ -1,0 +1,6 @@
+[
+  {"id":"galata","title":"Шахматы · Коты Галаты","url":"chess.html","skill":"Существительные и глаголы"},
+  {"id":"maze","title":"Лабиринт","url":"puzzles.html#maze","skill":"Порядок слов во фразе"},
+  {"id":"detective","title":"Детектив","url":"puzzles.html#detective","skill":"Понимание речи и чтение"},
+  {"id":"cistern","title":"Завал","url":"cistern.html","skill":"Понимание ситуации и выбор реплики"}
+]
