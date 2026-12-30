@@ -6,16 +6,29 @@ const Iznik = (() => {
     'ananas avokado elma hindistan_cevizi karpuz kivi mandalina mango muz portakal vişne yaban_mersini şeftali ahududu böğürtlen erik feijoa incir kavun kayısı trabzon_hurması acı_biber balkabağı brokoli domates',
     'fasulye havuç mantar patates patlıcan salatalık sarımsak soğan şalgam bamya beyaz_lahana bezelye tatlı_biber dereotu enginar kabak karnabahar kereviz kuşkonmaz kırmızı_lahana marul pancar pırasa turp ıspanak',
     'diş_fırçalamak ütülemek bisiklet_sürmek şarkı_söylemek dinlemek doğramak rendelemek karıştırmak soymak sıkmak koklamak sarılmak beslemek yemek_yemek temizlemek oturmak itmek taşımak sıçramak sörf_yapmak çamaşır_asmak çizmek bağırmak uyanmak basketbol_oynamak',
-    'fil aslan ayı köpek tavşan kaplan zebra zürafa panda maymun inek keçi koyun kurt domuz balina yunus balık ahtapot kaplumbağa kurbağa yılan ördek horoz güvercin'
+    'fil aslan ayı köpek tavşan kaplan zebra zürafa panda maymun inek keçi koyun kurt domuz balina yunus balık ahtapot kaplumbağa kurbağa yılan ördek horoz güvercin',
+    'akrep antilop boğa bufalo dana deniz_salyangozu deniz_yıldızı denizanası denizatı devekuşu evcil_hayvan fok gergedan geyik goril kobay hamster hindi hipopotam istiridye karaca kaz kedi_yavrusu kertenkele kirpi koç kunduz köpek_balığı kılıç_balığı leopar leylek mercan midye mors mürekkep_balığı penguen porsuk rakun salyangoz sincap sürü sırtlan sıçan tavuk timsah ton_balığı vatoz vaşak yaban_domuzu yengeç çakal çita şempanze yaban_ördeği yaban_tavşanı keklik bıldırcın sülün kuzu ardıç_kuşu ağaçkakan baykuşcuk bülbül doğan',
+    'kanarya karga serçe tukan şahin kuş ateş_böceği bit böcek ipek_böceği karınca pire sinek sivrisinek tahta_kurusu uğur_böceği yusufçuk çekirge örümcek akçaağaç biberiye bitki diken fesleğen gövde huş_ağacı karanfil kök menekşe meşe nane orkide papatya sarmaşık sukulent söğüt tomurcuk zambak çam_ağacı çiçek çiçek_yaprağı çınar biber lahana roka yeşil_biber havuç_salatası domates_salatası çalı_fasulye mercimek taze_fasulye sakız_kabağı kapuska semizotu patates_salatası rezene ada ay ağaç bulut buz dal dalga damla',
+    'atkı atlet ayakkabı bere bileklik bluz bot boxer ceket cep düğme elbise etek eşofman fermuar fular gömlek gözlük hırka kaban kazak kemer kolye kot kravat kapüşon küpe maske mont pelerin sandalet saç_bandı spor_ayakkabı sweatshirt sırt_çantası takım_elbise tayt taç terlik tişört tunik yağmurluk yüzük çizme çorap önlük şapka şort el_çantası sabahlık düz_ayakkabı topuklu_ayakkabı gece_elbisesi uzun_çorap yelek kasket külotlu_çorap tayyör mayo anorak gecelik pijama erkek_mayosu toka',
+    'metro motosiklet otobüs taksi tramvay köprü tünel valiz havalimanı benzin_istasyonu vapur araba_vapuru cankurtaran_yeleği cankurtaran_sandalı trafik_ışığı direksiyon yaya_geçidi lastik akü buji emniyet_kemeri kalkış iniş __ aramak atmak bağlamak açmak beklemek boyamak dokunmak doldurmak duymak duş_almak düşmek fısıldamak bakmak gülümsemek imzalamak izlemek haşlamak kesmek kazanmak korkmak kırmak kızartmak okşamak onarmak pişirmek servis_etmek sevinmek susmak söndürmek sürmek süzmek tadına_bakmak tıraş_olmak utanmak yakalamak yakmak yalanmak yıkamak çalışmak çırpmak',
+    'sardalya __ karides ıstakoz'
   ];
   const pictures = new Map();
   sheets.forEach((line, sheet) => line.split(' ').forEach((key, cell) => {
-    pictures.set(key.replace(/_/g,' '), {sheet, cell});
+    if(key!=='__') pictures.set(key.replace(/_/g,' '), {sheet, cell});
   }));
+  pictures.set('kukumav',pictures.get('baykuşcuk'));
+  pictures.set('frambuaz',pictures.get('ahududu'));
   const lower = s => s.trim().normalize('NFC').toLocaleLowerCase('tr-TR');
   // Проверенные формы. Не срезаем -lar и -ler у произвольных слов (например fular).
   const forms = new Map([
-    ['guinea pig','kobay','морская свинка'],['filler','fil','слон'],['elbiseyi','elbise','платье'],['diş etleri','diş eti','десна'],
+    ['ayakkabı düz ökçeli','düz ayakkabı','туфли без каблука'],
+    ['ökçeli','topuklu ayakkabı','туфли на каблуке'],['sutyen','sütyen','бюстгальтер'],
+    ['deri (materyal)','deri','кожа'],['süet (materyal)','süet','замша'],['kauçuk (materyal)','kauçuk','резина'],
+    ['kumaş (materyal)','kumaş','ткань'],['kot, blucin','kot','джинсы'],['manto, palto','palto','пальто'],
+    ['istakoz','ıstakoz','омар'],['baykuşcuk','kukumav','сыч'],
+    ['ovmek','ovmak','растирать'],['ısınılmak','ısınmak','греться'],['flat','rezene','фенхель'],
+    ['gölgen','gölge','тень'],['guinea pig','kobay','морская свинка'],['filler','fil','слон'],['elbiseyi','elbise','платье'],['diş etleri','diş eti','десна'],
     ['çarpışan arabalar','çarpışan araba','машинка на автодроме'],
     ['botanik bahçeleri','botanik bahçesi','ботанический сад'],['madeni paralar','madeni para','монета'],
     ['el sanatları','el sanatı','ремесло'],['makyaj fırçaları','makyaj fırçası','кисть для макияжа'],
@@ -34,15 +47,26 @@ const Iznik = (() => {
   // Фразы и устойчивые термины с внутренним множественным числом не упрощаем механически.
   const skip = new Set(['güzel sanatlar','deniz ürünleri kokteyli','lütfen zili çalınız','çekiniz','itiniz',
     'hoş bulduk','hoş geldin','yüzünde','ona','benim','karşısındaki',
-    'üzümsü','persimmon','flat','giriş serbest (bedava)','köpek var','içilmez','yer yok','yalnızca yetkili personel girişi']);
+    'üzümsü','persimmon','giriş serbest (bedava)','köpek var','içilmez','yer yok','yalnızca yetkili personel girişi']);
   const corrections = new Map([['yemek','еда / есть'],['kavun','дыня'],['yiyecek','еда'],['tadım','дегустация'],
     ['kivi','киви'],['beyaz lahana','белокочанная капуста'],['çay','чай'],['saat','часы, час']]);
+  const fixes={
+    'leylek':['журавль','аист'],'sürü':['сарая','стадо'],'yengeç':['рак','краб'],
+    'sıçan':['крыса, мышь','крыса'],'mürekkep balığı':['кальмар','каракатица'],
+    'ardıç kuşu':['сойка','дрозд'],'şahin':['сокол','канюк'],'kızmak':['злить','сердиться'],
+    'yalanmak':['обманывать','облизываться'],'kapuska':['капуста','тушёная капуста'],
+    'pamuklu':['хлопок','хлопчатобумажный'],'karides':['креветки','креветка'],
+    'fincan tabağı':['соусница','блюдце'],'apartman':['квартира','многоквартирный дом'],
+    'ceket':['куртка','пиджак'],'kupa':['чашка','кружка'],'kazanmak':['выигрывать','выигрывать'],
+    'fular':['палантин','шейный платок'],'patiska':['батист','хлопчатобумажное полотно'],
+  };
   function deck(source, all=source) {
     const known=new Map(all.map(w=>[lower(w.tr),w])), chosen=new Map();
     for(const w of source){
       const key=lower(w.tr);
       if(skip.has(key))continue;
       let base=forms.get(key);
+      if(key==="kubbe" && w.ru==="капюшон") base={tr:"kapüşon",ru:w.ru};
       if(key==="domuz" && w.ru==="свинина") base={tr:"domuz eti",ru:"свинина"};
       if(!base && w.pos==='noun' && /(?:lar|ler)$/.test(key)){
         const one=known.get(key.slice(0,-3));
@@ -53,6 +77,7 @@ const Iznik = (() => {
       const canonical=known.get(id);
       const word=base ? {...w,...base,icon:canonical?.icon||null} : {...w};
       if(corrections.has(id)&&['едая','дыни','еду','пробовать','чай / речка','час, часы'].includes(word.ru))word.ru=corrections.get(id);
+      if(fixes[id]?.[0]===word.ru)word.ru=fixes[id][1];
       if(id==='okumak')word.tr=id;
       // Статистика остаётся у записи, из которой игрок выбрал слово.
       word.progressKey=w.tr;
@@ -93,12 +118,25 @@ const Iznik = (() => {
     }
     return sheetsReady.get(url);
   }
+  const custom=new Set();
+  try { for(const k of JSON.parse(localStorage.getItem("iz-custom")||"[]"))custom.add(k) } catch {}
+  function preferCustom(tr){
+    custom.add(lower(tr));
+    localStorage.setItem("iz-custom",JSON.stringify([...custom]));
+  }
   function art(el,tile,large=false){
     const k=lower(tile.tr),pic=pictures.get(k);
+    if(tile.icon && custom.has(k))return false;
     if(pic && !(k==='domuz' && !/свинья|порос/.test(tile.ru))){
       const {sheet,cell}=pic;
-      const cut=[[0,251,497,735,982,1254],[0,251,504,738,989,1248],null,null,[0,262,520,762,1007,1254]][sheet]||[0,1,2,3,4,5];
-      const row=Math.floor(cell/5),height=cut[row+1]-cut[row];
+      const cuts={
+        0:[0,251,497,735,982,1254],1:[0,251,504,738,989,1248],4:[0,262,520,762,1007,1254],
+        6:[0,158,318,487,648,804,955,1104,1254],7:[0,164,333,496,655,810,960,1103,1254],
+        8:[0,158,324,491,644,804,955,1104,1254],9:[0,164,334,500,667,820,967,1110,1254]
+      };
+      const side=sheet===10?2:sheet>=6?8:5;
+      const cut=cuts[sheet]||[0,1,2,3,4,5];
+      const row=Math.floor(cell/side), height=cut[row+1]-cut[row];
       const a=node(el,'iz-art');
       const url='assets/iznik/mini-'+sheet+'.webp';
       a.style.backgroundImage='url("'+url+'")';
@@ -108,8 +146,8 @@ const Iznik = (() => {
         if(large) el.style.display="none";
         else {label(el,tile.ru,'ru');fit(el)}
       });
-      a.style.backgroundSize='500% '+100*cut[5]/height+'%';
-      a.style.backgroundPosition=(cell%5)*25+'% '+100*cut[row]/(cut[5]-height)+'%';
+      a.style.backgroundSize=side*100+'% '+100*cut[side]/height+'%';
+      a.style.backgroundPosition=(cell%side)*100/(side-1)+'% '+100*cut[row]/(cut[side]-height)+'%';
       return true;
     }
     if(Object.prototype.hasOwnProperty.call(poses,k)){
@@ -163,7 +201,7 @@ const Iznik = (() => {
       el.textContent=data===true ? "✓ Маджонг доступен без интернета" : "Для загрузки слов и картинок нужен интернет";
       channel.port1.close();
     };
-    sw.controller?.postMessage("iznik-status",[channel.port2]);
+    sw.controller?.postMessage("iznik-status-v39",[channel.port2]);
   }
-  return {deck,art,label,fit,checkOffline};
+  return {deck,art,label,fit,checkOffline,preferCustom};
 })();

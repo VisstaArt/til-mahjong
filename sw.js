@@ -6,13 +6,16 @@
 // Чтобы приложение работало без интернета целиком, при установке кладём в кеш не
 // только код, но и все данные (слова, фразы, диалоги, грамматику) — списки файлов
 // берём из их manifest.json, так что новые темы попадают в кеш сами.
-const CACHE_NAME = "til-mahjong-v38";
+const CACHE_NAME = "til-mahjong-v39";
 
-const IZ_ART = Array.from({ length: 6 }, (_, i) => `./assets/iznik/mini-${i}.webp`);
+const IZ_ART = Array.from({ length: 11 }, (_, i) => `./assets/iznik/mini-${i}.webp`);
 const WORD_MANIFEST = "./assets/words/manifest.json";
 const wordFiles = topics => ["./assets/words/levels.json", ...topics.map(t => `./assets/words/${t.slug}.json`)];
 const APP_SHELL = [
   "./mahjong-iznik.js",
+  "./mahjong-topics.js",
+  "./assets/iznik/topics.webp",
+  "./assets/iznik/butterfly.webp",
   ...IZ_ART,
   "./",
   "./index.html",
@@ -30,9 +33,9 @@ const APP_SHELL = [
   "./placement.js",
   "./wordgames.js",
   "./manifest.json",
-  "./assets/pwa/icon-192-v2.png",
-  "./assets/pwa/icon-512-v2.png",
-  "./assets/pwa/apple-touch-icon-v2.png",
+  "./assets/pwa/til-192.png",
+  "./assets/pwa/til-512.webp",
+  "./assets/pwa/til-180.png",
 ];
 
 // Библиотека входа/синхронизации — с CDN. Без неё офлайн не открылся бы экран игры.
@@ -74,7 +77,7 @@ async function cacheWords(cache) {
 }
 
 self.addEventListener("message", event => {
-  if (event.data !== "iznik-status" || !event.ports[0]) return;
+  if (event.data !== "iznik-status-v39" || !event.ports[0]) return;
   const reply = ok => event.ports[0].postMessage(ok);
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
@@ -159,7 +162,8 @@ self.addEventListener("fetch", (event) => {
   if (!own && url.href !== SUPABASE_JS) return;
 
   // Все миниатюры уже установлены. Для них не нужен повторный запрос на каждый ход.
-  if (own && IZ_ART.some(path => new URL(path, self.location.href).pathname === url.pathname)) {
+  if (own && ["./assets/iznik/", "./assets/pwa/"].some(dir =>
+    url.pathname.startsWith(new URL(dir, self.location.href).pathname))) {
     event.respondWith(caches.open(CACHE_NAME).then(async cache => {
       const saved = await cache.match(event.request, { ignoreSearch: true });
       if (saved) return saved;

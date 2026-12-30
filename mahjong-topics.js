@@ -1,0 +1,420 @@
+// Названия из словаря служат ключами. Порядок слов в JSON не важен.
+const MahjongTopics = (() => {
+  const groups = {
+  "fruits": {
+    "Ягоды": "ahududu|böğürtlen|frambuaz|yaban mersini|çilek|üzüm|üzümsü|bektaşı üzümü|dut|frenk üzümü",
+    "Садовые фрукты": "armut|elma|erik|incir|kayısı|nar|persimmon|trabzon hurması|vişne|şeftali|ayva|kiraz",
+    "Цитрусовые": "limon|mandalina|portakal",
+    "Тропические фрукты": "ananas|avokado|feijoa|hindistan cevizi|kivi|mango|muz",
+    "Арбуз и дыня": "karpuz|kavun"
+  },
+  "vegetables": {
+    "Корнеплоды и клубни": "havuç|kereviz|pancar|patates|turp|şalgam",
+    "Капуста": "beyaz lahana|brokoli|karnabahar|kırmızı lahana|lahana",
+    "Листья и зелень": "dereotu|flat|marul|roka|ıspanak|ispanak|semizotu",
+    "Перец и помидоры": "acı biber|biber|domates|tatlı biber|yeşil biber",
+    "Тыквы и огурцы": "balkabağı|kabak|salatalık|sakız kabağı",
+    "Бобовые": "bezelye|fasulye|çalı fasulye|mercimek|taze fasulye",
+    "Лук и чеснок": "pırasa|sarımsak|soğan",
+    "Овощные блюда": "havuç salatası|domates salatası|kapuska|patates salatası",
+    "Овощи и грибы": "bamya|enginar|kuşkonmaz|mantar|patlıcan"
+  },
+  "animals": {
+    "Домашние питомцы": "evcil hayvan|guinea pig|hamster|kedi|kedi yavrusu|köpek|tavşan",
+    "На ферме": "boğa|dana|koyun|koç|sürü|at|inek|keçi|kuzu",
+    "Дикие животные леса": "geyik|karaca|kirpi|kunduz|porsuk|rakun|sincap|sıçan|vaşak|yaban domuzu|yaban tavşanı|ayı|kurt|tilki",
+    "Саванна и джунгли": "antilop|bufalo|fil|gergedan|goril|hipopotam|kaplan|leopar|maymun|panda|sırtlan|zebra|zürafa|çakal|çita|şempanze|aslan",
+    "Рыбы": "balık|denizatı|köpek balığı|kılıç balığı|ton balığı|vatoz|sardalya",
+    "Морские млекопитающие": "balina|fok|mors|yunus",
+    "Морские беспозвоночные": "ahtapot|deniz salyangozu|deniz yıldızı|denizanası|istiridye|mercan|midye|mürekkep balığı|yengeç|karides|istakoz",
+    "Рептилии и амфибии": "kaplumbağa|kertenkele|kurbağa|timsah|yılan",
+    "Домашние птицы": "hindi|horoz|kaz|tavuk|ördek",
+    "Дикие птицы": "devekuşu|güvercin|leylek|penguen|yaban ördeği|keklik|bıldırcın|sülün",
+    "Мир животных": "akrep|salyangoz|hayvan"
+  },
+  "birds": {
+    "Певчие и лесные птицы": "ardıç kuşu|ağaçkakan|bülbül|kanarya|karga|serçe|kuş",
+    "Хищные птицы и совы": "baykuş|baykuşcuk|doğan|kartal|şahin",
+    "Птицы у воды": "flamingo|martı|kaz|leylek|penguen|ördek|yaban ördeği",
+    "Экзотические птицы": "papağan|tukan|devekuşu",
+    "Домашние птицы": "güvercin|hindi|horoz|kaz|tavuk|ördek",
+    "Полевые птицы": "keklik|bıldırcın|sülün"
+  },
+  "insects": {
+    "В саду и на лугу": "arı|ateş böceği|böcek|karınca|uğur böceği|yusufçuk|çekirge",
+    "Бабочки и шелкопряды": "ipek böceği|kelebek",
+    "Мухи и паразиты": "bit|pire|sinek|sivrisinek|tahta kurusu",
+    "Паукообразные": "örümcek|akrep"
+  },
+  "plants": {
+    "Деревья": "akçaağaç|huş ağacı|meşe|söğüt|çam ağacı|çınar|ağaç|palmiye",
+    "Цветы": "ayçiçeği|gül|karanfil|lale|menekşe|orkide|papatya|zambak|çiçek",
+    "Ароматные травы": "biberiye|fesleğen|lavanta|nane|dereotu|roka",
+    "Комнатные растения": "kaktüs|sarmaşık|sukulent",
+    "Строение растения": "bitki|diken|gövde|kök|tomurcuk|çiçek yaprağı|dal|tohum|yaprak"
+  },
+  "colors": {
+    "Основные цвета": "beyaz|kırmızı|mavi|mor|pembe|sarı|siyah|turuncu|yeşil",
+    "Оттенки": "açık mavi|gri|kahverengi|koyu yeşil|bej|turkuvaz|portakal rengi|açık mor|kara",
+    "Золото и серебро": "altın|altın rengi|gümüş rengi",
+    "Рисование": "boya|karton|renk"
+  },
+  "numbers": {
+    "От нуля до десяти": "altı|beş|bir|dokuz|dört|iki|on|sekiz|sıfır|yedi|üç",
+    "Десятки и большие числа": "altmış|bin|doksan|elli|kırk|milyon|otuz|seksen|yetmiş|yirmi|yüz",
+    "Порядковые числа": "altıncı|beşinci|birinci|dokuzuncu|dördüncü|ikinci|onuncu|sekizinci|yedinci|üçüncü",
+    "Количество и сравнение": "bir çok|biraz|bütün|daha az|daha fazla|fazla|kaç|kaçıncı|sırada olmak|biri",
+    "Меры и упаковки": "bir tutam|gram|litre|paket|tane"
+  },
+  "clothing": {
+    "Повседневная одежда": "atlet|bluz|etek|gömlek|hırka|kazak|kot|kıyafet|pantalon|pantolon|sweatshirt|tişört|tunik|şort|kot, blucin|yelek",
+    "Платья и костюмы": "elbise|elbiseyi|takım|takım elbise|gece elbisesi|tayyör|erkek elbisesi",
+    "Верхняя одежда": "ceket|kaban|mont|pelerin|yağmurluk|anorak|manto, palto|spor ceket",
+    "Спорт и пляж": "eşofman|tayt|bone|mayo|erkek mayosu",
+    "Обувь": "ayakkabı|bot|sandalet|spor ayakkabı|terlik|çizme|tenis ayakkabısı|ayakkabı düz ökçeli|ökçeli|kösele tabanlı|kauçuk tabanlı",
+    "Бельё и одежда для дома": "boxer|fanila|iç çamaşırı|külot|sütyen|çarşaf|önlük|erkek külotu|sabahlık|sutyen|bayan külotu|korse|gecelik|pijama",
+    "Носки и колготки": "çorap|çorap (kadın)|uzun çorap|külotlu çorap|erkek çorabı",
+    "Шарфы и головные уборы": "atkı|bere|fular|kubbe|saç bandı|şapka|kasket",
+    "Украшения": "bileklik|kolye|küpe|taç|yüzük",
+    "Сумки и аксессуары": "gözlük|kemer|kravat|maske|sırt çantası|çanta|el çantası",
+    "Ткани и материалы": "deri|ipek|kadife|keten|pamuk|yün|süet (materyal)|deri (materyal)|kauçuk (materyal)|kumaş (materyal)|patiska|fitilli kadife|gabardin|blucin kumaşı|süet|dantel|havlu kumaş|poplin|saten|pamuklu|şifon",
+    "Детали и примерка": "cep|düğme|fermuar|giyinmek|numara|soyunmak|toka"
+  },
+  "verbs": {
+    "Действия с предметами": "almak|atmak|açmak|açılmak|bağlamak|bırakmak|dokunmak|doldurmak|itmek|kapanmak|kapatmak|kesmek|koymak|kullanmak|kırmak|paket yapmak|saklamak|sarmak|taşımak|toplamak|tutmak|vurmak|yakalamak|yapmak|çevirmek|çıkarmak|vermek|getirmek|götürmek",
+    "Чувства и эмоции": "ağlamak|beğenmek|gülümsemek|hayal etmek|heyecanlanmak|hoşlanmak|korkmak|kırılmak|kızmak|merak etmek|meraklanmak|nefret etmek|pişman olmak|rahatlamak|sevinmek|utanmak|özlemek|üzülmek|şaşırmak|bağışlamak|gülmek|hissetmek|kayıtsız kalmak|mutlu olmak|sevmek|güvenmek|istemek",
+    "Движение": "alçalmak|dolaşmak|durmak|dönmek|düşmek|gelmek|gezinmek|gezmek|geçmek|girmek|gitmek|hareket etmek|hızlanmak|ilerlemek|koşmak|sıçramak|uçmak|yaklaşmak|yavaşlamak|yükselmek|yürümek|çıkmak",
+    "Мысли и память": "alışmak|anlamak|araştırmak|belirlemek|bilmek|denemek|dilemek|düşünmek|ezberlemek|hatırlatmak|inanmak|incelemek|karar vermek|karşılaştırmak|planlamak|hatırlamak|unutmak|seçmek|çözmek|bulmak",
+    "Органы чувств": "bakmak|dinlemek|duymak|görmek|görünmek|izlemek|işitmek|koklamak|kokmak|seyretmek|tadına bakmak|tatmak|temas etmek",
+    "Разговор и вопросы": "anlatmak|aramak|açıklamak|bahsetmek|bağırmak|cevap vermek|demek|demiş|eleştirmek|fısıldamak|gevelemek|göstermek|konuşmak|sohbet etmek|sormak|susmak|söylemek|tartışmak|yalan söylemek|çağırmak",
+    "Общение и отношения": "boşanmak|buluşmak|davet etmek|davranmak|dürüst olmak|izin vermek|kabul etmek|katılmak|okşamak|paylaşmak|sarılmak|söz vermek|takdir etmek|tanışmak|teşekkür etmek|öpmek|öpüşmek|övmek|özür dilemek|şaka yapmak|şakalamak|şakalar yapmak|şükretmek|destek olmak|karşılamak|yardım etmek|anlaşmak|evlenmek|kavga etmek|yardım almak",
+    "Утро и уход за собой": "banyo yapmak|dinlenmek|diş fırçalamak|duş almak|giymek|kalkmak|kaşımak|kurulanmak|oturmak|tıraş olmak|uyanmak|uyumak|yatmak|yıkanmak|giyinmek|soyunmak",
+    "Домашние дела": "arıtmak|boyamak|düzenlemek|fırçalamak|kirletmek|onarmak|ovmek|silmek|söndürmek|süslemek|temizlemek|yakmak|yıkamak|çamaşır asmak|çamaşır yıkamak|ütülemek",
+    "На кухне": "bekletmek|doğramak|ezmek|fırınlamak|hazırlamak|haşlamak|karıştırmak|kaynatmak|kızartmak|pişirmek|rendelemek|sotelemek|soymak|süzmek|sıkmak|çırpmak|ısıtmak|çay demlemek",
+    "Еда и питьё": "beslemek|beslenmek|kahvaltı yapmak|servis etmek|susamak|yalamak|yalanmak|yemek|içmek|yemek yemek",
+    "Учёба и работа": "dosyalamak|düzeltmek|eşleştirmek|hesaplamak|imzalamak|işaretlemek|kopyalamak|not almak|okumak|sergilemek|sıralamak|tekrar etmek|yazdırmak|yazmak|çalışmak|çizmek|öğrenmek|Okumak",
+    "В дороге": "araba park etmek|binmek|dönüş yapmak|geç kalmak|indirmek|inmek|kalmak|kaybolmak|seyahat etmek|sinyal vermek|sürmek|varmak|yolculuk yapmak|yolda kalmak|yüklemek|Yolculuk etmek|araba kiralamak|yolda olmak",
+    "Покупки и деньги": "borçlanmak|para yatırmak|para çekmek|satmak|satın almak|ödemek|alışveriş yapmak",
+    "Спорт и увлечения": "dans etmek|eğlenmek|kazanmak|oynamak|spor yapmak|sörf yapmak|yüzmek|şarkı söylemek|basketbol oynamak|bisiklet sürmek|vücut geliştirmek|yarışmak|Futbol oynamak|kaybetmek",
+    "Здоровье и жизнь": "ağrımak|doğmak|rahatsız olmak|tedavi etmek|yorulmak|ölmek|ısınılmak|yaşamak|sakatlanmak",
+    "Природа и животные": "cıvıldamak|dinmek|yansımak|ötmek|donmak|yağmak",
+    "Изменения": "artmak|azalmak|büyümek|dağılmak|değişmek|değiştirmek|genişlemek|eksilmek",
+    "Цели и результат": "başarmak|başlamak|beklemek|bitirmek|korumak|olmak|sağlamak|tamamlamak|önlemek|bitmek|gerekmek",
+    "Конфликты и опасность": "saldırmak|çalmak|öldürmek",
+    "Кулинарные термины": "süzme|tadım"
+  },
+  "directions": {
+    "Стороны света": "batı|doğu|güney|güneybatı|güneydoğu|kuzey|kuzeybatı|kuzeydoğu|pusula",
+    "Направление движения": "arka|aşağı|düz|dışarı|içeri|sağ|sağa|sol|sola|yolda olmak|yukarı|yön|ön",
+    "Положение предметов": "alt|altında|arasında|iç|içinde|karşı|karşısında|karşısındaki|peşinde|yan|yanında|yüzünde|üst|üstünde|üzerine|dışında",
+    "Где и куда": "burada|nerede|nereden|nereye|orada|oraya|uzak|yer",
+    "Предлоги": "hakkında|yerine"
+  },
+  "nature": {
+    "Небо и свет": "ay|bulut|gök|gökkuşağı|gökyüzü|gölgen|güneş|yıldız|ışık",
+    "Погода": "bulutlu|buz|damla|donmak|gök gürültüsü|güneşli|hava|kar|karlı|rüzgar|rüzgarlı|sağanak yağmur|sis|sisli|soğuk|yağmak|yağmur|yağmurlu|şimşek|don",
+    "Стихия и катаклизмы": "deprem|fırtına|gayzer|heyelan|hortum|kasırga|kuraklık|sel|yanardağ",
+    "Времена года": "güz|ilkbahar|kış|mevsim|sonbahar|yaz",
+    "Море и побережье": "ada|dalga|deniz|kum|okyanus|plaj|sahil",
+    "Реки и озёра": "nehir|ırmak|şelale|göl",
+    "Ландшафт": "dağ|ormanlık|tarla|toprak|vadi|çöl|kır|orman",
+    "Растительный мир": "ağaç|dal|palmiye|tohum|yaprak|zeytinlik|çalı|çim|çimen|ot",
+    "Природа и жизнь": "doğa|hayat|leş|çevre"
+  },
+  "home": {
+    "Дом и комнаты": "apartman|balkon|duvar|dış kapı|ev|kapı|koridor|merdiven|oda|oturma odası|pencere|tavan|yatak odası|zemin|çatı",
+    "Мебель": "kanepe|komodin|masa|sandalye|sehpa|yatak|yatak başlığı",
+    "Интерьер и техника": "abajur|halı|kapak|kilim|klima|lamba|perde|tablo|vazo|ütü",
+    "Постель и текстиль": "battaniye|nevresim|yastık kılıfı|yatak takımı|yatak örtüsü|yorgan|şilte",
+    "Удобства в номере": "Balkonlu|Banyolu|Denize bakan|Duşlu|Isıtmalı|İki kişilik yataklı|İki yataklı|Sıcak sulu|Telefonlu|Televizyonlu"
+  },
+  "kitchen": {
+    "Посуда": "bardak|kase|kupa|sahan|tabak|tava|tencere|termos|şişe|sürahi|yarım şişe|fincan tabağı|fincan",
+    "Столовые приборы": "bıçak|kaşık|çatal|kürdan",
+    "Кухонная техника": "blender|bulaşık makinesi|buzdolabı|davlumbaz|dondurucu|fırın|mikrodalga|mutfak tartısı|su ısıtıcısı",
+    "Инструменты повара": "folyo|fırın eldiveni|fırın tepsisi|kepçe|kesme tahtası|kevgir|rende|saklama kabı|spatula|süzgeç|tahta|çırpıcı|ölçü kabı",
+    "Сервировка": "masa örtüsü|peçete|peçetelik|runner|kül tablası",
+    "Обустройство кухни": "lavabo|mutfak|raf|tezgâh|çekmece",
+    "Продукты": "hardal|sarmısak|küçük ekmek"
+  },
+  "bathroom": {
+    "Ванная и сантехника": "ayna|banyo|duş|duş perdesi|duşakabin|küvet|musluk|paspas|rezervuar|tartı|çöp kovası",
+    "Личный уход": "bornoz|diş macunu|havlu|sabun|sünger|tuvalet kağıdı|tıraş bıçağı|şampuan|diş fırçası|aseton|manikür takımı (pilo)",
+    "Стирка": "deterjan|leke çıkarıcı|yumuşatıcı|çamaşır makinesi|çamaşır sepeti"
+  },
+  "professions": {
+    "Медицина": "diş hekimi|doktor|eczacı|hemşire|veteriner|psikolog|çocuk doktoru|dahiliyeci|göz doktoru|jinekolog",
+    "Образование и наука": "kütüphaneci|tercüman|çevirmen|öğretmen|arkeolog|bilim adamı",
+    "Культура и медиа": "aktris|aktör|dansçı|gazeteci|grafik tasarımcı|oyuncu|sanatçı|şarkıcı|dekoratör|manken|müzisyen|kameraman|yazar|şair|heykeltıraş|fotoğrafçı",
+    "Закон и безопасность": "avukat|cankurtaran|güvenlik görevlisi|hâkim|itfaiyeci|polis|asker|noter|politikacı|papaz",
+    "Торговля и бизнес": "bankacı|danışman|emlakçı|iş insanı|katip|muhasebeci|müdür|pazarlamacı|kasiyer|reklamcı|sigortacı|banka memuru|iş adamı, iş kadını",
+    "Техника и строительство": "marangoz|mimar|mühendis|müteahhit|tamirci|yazılımcı|programcı|işçi|teknisyen",
+    "Ремесло и услуги": "florist|hademe|kuaför|kuyumcu|terzi|berber|çiçekçi|santral memuru|kapıcı",
+    "Транспорт и путешествия": "kaptan|pilot|postacı|rehber|şoför|denizci|hamal",
+    "Кафе и отель": "aşçı|barmen|fırıncı|garson|şef|resepsiyon görevlisi|oda temizlikçisi|kadın garson|komi",
+    "Сельское хозяйство и промыслы": "avcı|balıkçı|çiftçi",
+    "Работа и занятость": "deneyim|iş yeri|maaş|yetenek|çalışma saati|ev hanımı|emekli"
+  },
+  "transport": {
+    "Личный транспорт": "araba|bisiklet|motosiklet",
+    "Городской транспорт": "metro|otobüs|taksi|tramvay|durak|otobüs durağı",
+    "Поезда и станции": "istasyon|tren|birinci mevki|turist mevki",
+    "Самолёты и аэропорт": "biniş kartı|havalimanı|iniş|kalkış|uçak|uçuş",
+    "Водный транспорт": "tekne|Araba vapuru|Vapur|Cankurtaran sandalı|Deniz otobüsü|gemi",
+    "На борту": "kamara|Güverte|Cankurtaran yeleği",
+    "Дорога и вождение": "araba kiralamak|benzin istasyonu|direksiyon|fren|hız|kaza|köprü|park yeri|trafik|tünel|yakıt|yol|şerit",
+    "Багаж и документы": "bagaj|gümrük|rezervasyon|seyahat sigortası|valiz|vize",
+    "Рейсы и прибытие": "gecikme|gidiş|varış"
+  },
+  "sports": {
+    "Игры с мячом": "amerikan futbolu|basketbol|basketbol oynamak|beyzbol|futbol|hentbol|kriket|rugby|softbol|voleybol|Futbol oynamak",
+    "Ракетки и точность": "badminton|bilardo|bowling|dart|golf|masa tenisi|okçuluk|tenis",
+    "Зимний спорт": "biatlon|buz hokeyi|buz pateni|curling|hokey|kayak|kayaklı koşu|kısa kulvar|kızak|snowboard",
+    "На воде": "dalış|jetski|kano|kürek|rüzgar sörfü|su kayağı|su kaydırağı|su topu|sörf|yelkencilik|yüzme|yüzme havuzu|yüzme yarışması",
+    "Единоборства": "boks|dövüş sporları|eskrim|güreş",
+    "Бег и активный отдых": "at yarışı|atletizm|binicilik|bisiklet sürmek|dağcılık|koşu|motosiklet sporu|oryantiring|paten|triatlon|tırmanma duvarı|yürüyüş",
+    "Фитнес и зал": "antrenman|dambil|esneme|halter|jimnastik|kondisyon bisikleti|koşu bandı|meditasyon|soğuma|tekrar|vücut geliştirmek|yoga|üyelik|ısınma",
+    "Тело и движение": "adım|denge|dinlenme|duruş|dönüş|esneklik|hareket|ifade|koordinasyon|nefes|ritim|sakatlanmak|senkron|tempo|zıplama",
+    "Инвентарь и форма": "alet|eldiven|forma|ip|kask|koruyucu|mat|raket|sopa|su şişesi|top",
+    "Соревнования и счёт": "beraberlik|faul|madalya|maç|mağlubiyet|ofsayt|penaltı|rekor|set|skor|uzatma|yarışmak|şampiyon",
+    "Настольные игры": "dama|kart oyunu|piyon|satranç|tavla|vezir|yapboz|zar|şah",
+    "На площадке": "kaydırak|oyun parkı|piknik|salıncak|tahterevalli|trambolin|şezlong"
+  },
+  "emotions": {
+    "Радость и любовь": "aşk|gülmek|hayran|heyecan|heyecanlı|mutlu|mutlu olmak|neşe|neşeli|rahat|sevinç|sevmek|mutluluk|sevgi",
+    "Тревога и грусть": "endişeli|gergin|hayal kırıklığı|kızgın|stresli|üzgün|üzüntü|tehlike",
+    "Самочувствие": "aç|tok|uykulu|yorgun",
+    "Поддержка и доверие": "bağışlamak|dürüstlük|empati|güven|iyilik|yardım|dayanışma",
+    "Чувства и реакции": "duygu|hissetmek|ilgi|kalp|kayıtsız kalmak|seçim|tepki|var|zarar|şaşkın|başarı"
+  },
+  "shopping": {
+    "В магазине": "alışveriş|alışveriş listesi|alışveriş yapmak|deneme kabini|kasa|poşet|satıcı|sepet",
+    "Магазины и услуги": "market|mağaza|şarküteri|antikacı dükkanı|bakkal dükkanı|halıcı|hediye dükkanı|kasap|ayakkabı mağazası|manav|gözlükçü|kuaför (dükkan)|postane|çamaşırhane|balıkçı dükkanı|spor mağazası|eskici dükkanı|ticaret merkezi (avm)|seyahat acentesi|fotoğraf dükkanı|kuru temizleyici|sanat galerisi|çiçekçi dükkanı|kuyumcu dükkanı",
+    "В торговом центре": "asansör|danışma|giriş|otopark|yemek katı|yürüyen merdiven|çıkış",
+    "Цена и товар": "fiyat|fiyat etiketi|indirim|kalite|marka|model|pazarlık|stok|tanıtım",
+    "Деньги и бюджет": "banknot|borç|bozuk para|bütçe|cüzdan|gelir|gider|kâr|nakit|para|tasarruf",
+    "Банк и карты": "bakiye|banka kartı|bankamatik|faiz|havale|kredi|kredi kartı|taksit|transfer|şifre",
+    "Платежи и возврат": "değişim|fatura|fiş|hizmet ücreti|iade|iptal|işlem|onay|ödeme"
+  },
+  "city": {
+    "Улицы и адреса": "adres|bulvar|harita|köy|sokak|şehir|Bisiklet yolu|Tek yollu cadde|bina|geçit|meydan",
+    "Транспорт": "bilet gişesi|deniz feneri|durak|gemi|liman|otoban|otobüs durağı|sefer|vezne|Varış (Geliş)|Gidiş (Hareket)|Bekleme odası|liman (yer)",
+    "Городские службы": "adliye|belediye|itfaiye|posta|tuvalet|parlamento binası|Büyükelçilik|Konsolosluk",
+    "Учёба и наука": "anaokulu|ilkokul|kütüphane|lise|okul|ortaokul|üniversite|arkeoloji|kütüphane (yer)|botanik (bitkibilim)|jeoloji|tıp (yer)",
+    "Отели и кафе": "kafe|otel|restoran|çay bahçesi",
+    "Рынки и торговля": "alışveriş merkezi|dükkan|pazaryeri|çarşı|borsa (yer)|bit pazarı|ticaret merkezi|alışveriş bölgesi|pazar (yer)",
+    "Парки и развлечения": "atlıkarınca|bahçe|bank|dönme dolap|dönme salıncak|hız treni|lunapark|oyun|park|spor salonu|stadyum|çarpışan arabalar|botanik bahçeleri|hayvanat bahçesi|park (yer)",
+    "История и архитектура": "cami|tarihi yer|antika eşya|kule|saray|ev (yer)|şato|tarih (yer)|kale|anıt|manastır|abide|harabe|din",
+    "Культура и искусство": "atölye|galeri|konser salonu|müze|sinema|tiyatro|çömlekçilik|güzel sanatlar|sanat (yer)|müzik (yer)|madeni paralar|opera binası|el sanatları|heykeltıraşlık",
+    "Таблички и объявления": "Giriş serbest (bedava)|Köpek var|İçilmez|Meşgul|Lütfen zili çalınız|Çekiniz|İtiniz|Rezerve|Yer yok|Yalnızca Yetkili Personel Girişi",
+    "Окрестности": "bağ|çağlayan|fabrika|kaynak (su)|çayır|deniz (yer)|mağara"
+  },
+  "shapes": {
+    "Плоские фигуры": "daire|kare|dikdörtgen|üçgen|beşgen|altıgen|sekizgen|oval|eşkenar dörtgen|yamuk|paralelkenar|çember",
+    "Объёмные фигуры": "küp|küre|silindir|koni|piramit|prizma",
+    "Линии и углы": "çizgi|doğru parçası|açı|dik açı|paralel|dik",
+    "Части фигуры": "merkez|kenar|köşegen|çap|yarıçap|eksen",
+    "Свойства и измерения": "şekil|geometri|alan|hacim|simetri"
+  },
+  "driver": {
+    "Документы": "ehliyet|plaka|ruhsat|sigorta",
+    "Безопасность и правила": "emniyet kemeri|hız sınırı|kavşak|radar|trafik ışığı|yaya geçidi",
+    "Поломка и помощь": "arıza|çekici|akü|buji|cam silecekleri|lastik|yedek lastiği|tekerlek",
+    "Топливо и жидкости": "normal (benzin)|su (araba)|süper (benzin)|motorin|yağ (motor)|fren hidrolik yağı",
+    "Устройство автомобиля": "vites|karbüratör|vites kutusu|motor|radyatör|vantilatör kayışı"
+  },
+  "food": {
+    "В ресторане": "adisyon|afiyet olsun|ana yemek|ara sıcak|bahşiş|başlangıç|garnitür|hesap|kuver|menü|paket servis|servis ücreti|sipariş|spesiyal|yemek yemek|yiyecek|beslenme",
+    "Завтрак": "kahvaltı|yumurta|jambon ve yumurta|rafadan yumurta|katı yumurta|kabuksuz haşlanmış yumurta|haşlanmış yumurtalar|omlet|mantarlı omlet|yeşillikli omlet|peynirli omlet|ispanaklı omlet|rafadan yumurtalar|tavada kızarmış yumurtalar|katı yumurtalar",
+    "Молочные продукты": "beyaz peynir|kaymak|kaşar peyniri|krema|lor peyniri|peynir|süt|tereyağı|tulum peyniri|yoğurt",
+    "Крупы и бобовые": "arpa|bulgur|buğday|kinoa|kırmızı mercimek|makarna|mısır|nohut|pirinç|tahıl|un|yeşil mercimek|yulaf|çavdar",
+    "Орехи и семена": "antep fıstığı|badem|ceviz|fındık|kabuk|kaju|kestane|makademya|pekan cevizi|yer fıstığı|çekirdek",
+    "Травы и специи": "baharat|karabiber|kekik|kimyon|kişniş|köri|maydanoz|pazı|reyhan|safran|sumak|tarçın|taze soğan|toz biber|tuz|yenibahar|zencefil|zerdeçal|kırmızı biber",
+    "Масла и соусы": "ayçiçek yağı|sirke|sos|susam yağı|tahin|yağ|zeytinyağı",
+    "Мясо и птица": "biftek|dana eti|domuz|et|hindi eti|jambon|kuzu eti|kıyma|pirzola|salam|sosis|sucuk|sığır|koyun eti|bonfile|sığır eti|dana pirzolalar|ciğer|böbrekler|fileto|dil (yemek)|tuzlanmış domuz eti|beyin|işkembe",
+    "Рыба и морепродукты": "balık fileto|deniz ürünleri|karides|ançüez|havyar|deniz ürünleri kokteyli|kılıç balığı füme|som balığı füme|yılan balığı füme|pavurya|istakoz|sardalya",
+    "Салаты и закуски": "meze|salata|zeytin|turşu|yeşil zeytinler|patlıcan salatası|beyin salatası|meyve salatası",
+    "Супы": "çorba|bezelye çorbası|patates çorbası|tavuk suyu|soğan çorbası|sebze çorbası|pirinç çorbası|mısır çorbası|irmik çorbası|mercimek çorbası|havuç çorbası|kereviz çorbası|peynir çorbası|un çorbası|yılan balığı çorbası|fasulye çorbası|domates çorbası",
+    "Горячие блюда": "hamburger|kebap|köfte|patates püresi|pilav|tandır|tavuk şiş|tas kebap|koyun kızartma|kuzu kızartma|sığır eti kızartma|koyun haşlama",
+    "Способы готовки": "haşlama|buğulama|izgara|tavada kızarmış|fırında",
+    "Хлеб и тесто": "börek|dilim|ekmek|yeşillikli börek|patatesli börek|mantı|kıymalı börek|gözleme",
+    "Фрукты и ягоды": "ayva|kavun (meyve)|bektaşı üzümü|dut|kiraz|frenk üzümü",
+    "Сладости": "bal|bitter çikolata|kek|pasta|pekmez|reçel|tatlı|şeker|marmelat|kahveli pasta|krem karamel|bademli kurabiye|dondurma|fındıklı pasta|kadın göbeği tatlısı|muhallebi|erikli pasta|sufle|pеynir pastası|turta|baharatlı pasta|elmalı pasta|meyveli turta|krem şokola",
+    "Чай и кофе": "bitki çayı|kahve|çay|çay demlemek|buzlu çay|sütlü kakao|kahve kafeinsiz|çay limonlu|sütlü (çay)",
+    "Вода и напитки": "ayran|enerji içeceği|gazlı içecek|içecek|içmek|maden suyu|meyve suyu|smoothie|soda|su|tonik|ısırgan suyu|greyfurt suyu|komposto|şurupla karıştırılmış süt|portakal suyu|limonata|elma suyu|koyu sütlü",
+    "Вино и другие напитки": "bira|şampanya|şarap|alkol|konyak|vermut|beyaz (şarap)|köpüklü (şarap)|kırmızı (şarap)|oda ısısında|hafif (içki)|soğutulmuş|tatlı (içki)|sek|viski|votka|cin-tonik|sıcak alkollü içki|likör|porto|rom|elma şarabı|ispanyol şarabı"
+  },
+  "countries": {
+    "Страны": "almanya|avustralya|brezilya|fransa|güney kore|hindistan|ingiltere|italya|japonya|kanada|meksika|rusya|türkiye|çin",
+    "Национальности": "alman|avustralyalı|brezilyalı|fransız|hindistanlı|hintli|ingiliz|italyan|japon|kanadalı|koreli|meksikalı|mısırlı|portekizli|rus|sırp|türk|yunan|çinli|Amerikalı|İngiliz|İspanyol|İtalyan|Yunanlı",
+    "Языки": "almanca|fransızca|hintçe|ispanyolca|italyanca|japonca|korece|portekizce|rusça|çince",
+    "География и путешествия": "bayrak|milliyet|seyahat|uzakdoğu|ülke"
+  },
+  "adjectives": {
+    "Размер и форма": "alçak|ağır|büyük|dar|derin|düşük|eğri|geniş|hafif|ince|kalın|kocaman|küçük|kısa|sivri|sığ|uzun|uzunca|yuvarlak|yüksek",
+    "Внешность и возраст": "ela göz|eski moda|genç|gözlüklü|gözlüksüz|güzel|güzel olmak|karizmatik|kumral saç|kısa boy|modern|sevimli|süslü|yakışıklı|yaşlı|zarif|zayıf|çirkin|şirin|şişman|ihtiyar",
+    "Характер и поведение": "aktif|akıllı|aptal|başarılı|cesur|ciddi|cimri|cömert|dikkatli|dikkatsiz|duygusal|dürüst|gerçekçi|hassas|kaba|kibirli|korkak|meraklı|mütevazı|nazik|sabırlı|sabırsız|sakin|saygılı|saygısız|sayın|sorumlu|sorumsuz|tembel|yalancı",
+    "Чувства и желания": "eğlenceli|hoş|ilgili|ilgisiz|istekli|isteksiz|komik|sinirli|umutlu|umutsuz|yalnız|zavallı|şanslı|şanssız",
+    "Состояние и здоровье": "ailesiz|cansız|güçlü|güçsüz|halsiz|hasta|rahatsız|meşgul|canlı|ölen",
+    "Вкус и аромат": "acı|acısız|baharatlı|doyurucu|ekşi|kokulu|kokusuz|lezzetli|lezzetsiz|sulu|tuzlu",
+    "Продукты и готовка": "bayat|donmuş|fırınlanmış|ham|haşlanmış|kızarmış|olgun|organik|pişmiş|sızma|taze|vejetaryen|yağlı|çiğ|ızgara",
+    "Цвет и свет": "berrak|bulanık|parlak|pırıl pırıl|rengarenk|soluk|karanlık",
+    "Поверхность и свойства": "dalgalı|doğal|esnek|katı|kuru|nemli|pürüzlü|pürüzsüz|sert|yapay|yumuşak|ıslak",
+    "Температура и звук": "gürültülü|serin|sessiz|sıcak",
+    "Пространство и порядок": "açık|dağınık|düzenli|kapalı|karma|kirli|temiz|tertemiz|arkadaki (diş)|aşağıdaki (diş)|öndeki (diş)|yukarıdaki (diş)|yakın",
+    "Количество и степень": "az|bol|boş|dolu|eksik|oldukça|pek çok|yetersiz|çok|birçok|bol bol",
+    "Сходство и сравнение": "aynı|benzer|böyle|daha|farklılık|gibi|şekilde|daha iyi/daha kötü|en|farklı",
+    "Время и скорость": "erken|eski|geç|hızlı|nadir|yavaş|yeni|çabuk|hızla",
+    "Цена и достаток": "fakir|pahalı|ucuz|zengin",
+    "Оценка и качество": "doğru|faydalı|gerekli|gereksiz|iyi|kolay|kötü|olumlu|olumsuz|uygun|verimli|yanlış|zararlı|zor|zorlu|önemli",
+    "Впечатления": "eşsiz|garip|nadide|sade|özel|ünlü|görkemli|etkileyici|şaşırtıcı|ilginç|tuhaf|müthiş",
+    "Условия и ограничения": "gerçek|gerçekten|güvenli|hayalî|imkânsız|mümkün|sahte|serbest|tehlikeli|yasak|özgür",
+    "Общие характеристики": "genel|kıtasal|milli|normal"
+  },
+  "body": {
+    "Голова и лицо": "alın|ağız|baş|burun|dil|diş|dudak|göz|kafa|kakül|kulak|saç|çene|şakak|baş, kafa|diş etleri|yanak",
+    "Руки и кисти": "başparmak|dirsek|el|el bileği|kol|parmak|tırnak|bilek",
+    "Ноги": "ayak|ayak parmağı|bacak|diz|topuk|diz kapağı",
+    "Туловище": "bel|boyun|göğüs|kalça|karın|omuz|sırt|cinsel organ|meme",
+    "Внутренние органы и кости": "damar|bağırsak|kemik|akciğer|bademcik|eklem",
+    "Тело и измерения": "ağırlık|beden|boy|kilo|vücut|yastık"
+  },
+  "school": {
+    "Школьные предметы": "beden eğitimi|coğrafya|fen bilgisi|hayat bilgisi|ingilizce|matematik|müzik|türkçe",
+    "Школа и учёба": "beceri|ders|eğitim|fakülte|kantin|kitaplık|konferans salonu|kurs|laboratuvar|meslek|mezuniyet|sınıf|sınıf defteri|sıra",
+    "Письменные принадлежности": "cetvel|defter|kalem|kalem kutusu|kalemlik|kalemtıraş|kağıt|keçeli kalem|kırtasiye|okul çantası|silgi|tahta kalemi|tebeşir|yapıştırıcı|karbon kağıdı|seloteyp|tükenmez kalem|adres defteri|dolmakalem|bloknot|oyun kağıdı|kopya kağıdı",
+    "Материалы художника": "akrilik boya|eskiz defteri|palet|pastel boya|sulu boya|tuval|yağlı boya|şövale|boya kutusu|mum boya",
+    "Виды искусства": "desen|eskiz|heykel|kolaj|manzara|natürmort|portre|resim",
+    "Книги и тексты": "ana fikir|başlık|boşluk|bölüm|cümle|günlük|harf|kelime|kitap|masal|metin|nokta|satır|sayfa|soru işareti|virgül|özet|ünlem işareti|dilbilgisi kitabı",
+    "Письма и открытки": "davetiye|mektup zarfı|kartpostal|mektup kağıdı",
+    "Задания и экзамены": "amaç|cevap|değerlendirme|görev|not|seçenek|sonuç|soru|sınav|talimat|ödev|örnek",
+    "Анализ и обсуждение": "benzerlik|bilgi|detay|durum|etki|fark|fikir|görüş|kanıt|tahmin|öneri"
+  },
+  "calendar": {
+    "Дни недели": "cuma|cumartesi|hafta|hafta içi|hafta sonu|pazar|pazartesi|perşembe|salı|çarşamba",
+    "Месяцы": "aralık|ağustos|ekim|eylül|haziran|kasım|mart|mayıs|nisan|ocak|temmuz|şubat",
+    "Время суток": "akşam|gece|sabah|öğle|Bu akşam",
+    "Часы и минуты": "buçuk|dakika|geçiyor|saat|zaman|çeyrek",
+    "Календарь и праздники": "doğum günü|doğum tarihi|gün|noel baba|resmî tatil|takvim|tarih|tatil|yaş|yıl|yılbaşı",
+    "Вчера, сегодня, завтра": "bugün|dün|gelecek|geçen|yakında|yarın|şimdi|Pazardan önce",
+    "Частота и длительность": "artık|bazen|bir süre|daima|genellikle|hâlâ|nadiren|çoktan|çoğu zaman",
+    "Порядок событий": "birden|hemen|ilk önce|o sırada|son|sonra|önce|En kısa zamanda",
+    "Уточнения": "aslında|ayrıca|belki|muhtemelen|yaklaşık"
+  },
+  "family": {
+    "Близкие родственники": "abi|abla|anne|ağabey|baba|büyükanne|büyükbaba|kardeş|kız|nine|torun|çocuk|Ailem|Çocuklarım|Kızım|Oğlum|aile|aile bireyi",
+    "Родня и поколения": "akraba|amca|dayı|hala|kan bağı|kuzen|nesil|soy|sülale|yenge",
+    "Брак и супруги": "bekar|damat|dul|evlenmek|evli|gelin|kayınbirader|kayınpeder|kayınvalide|medeni hali|partner|sevgili|Karım|Kocam|Eşim",
+    "Друзья и отношения": "anlaşmak|arkadaş|arkadaşlık|güvenmek|kavga etmek|komşu|yardım almak|Arkadaşım|birbirlerine|ilişki|topluluk",
+    "Человек и личные данные": "ad|doğum yeri|erkek|göçmen|insan|kadın|soyadı",
+    "Действия в быту": "bulmak|getirmek|götürmek|hatırlamak|istemek|kaybetmek|seçmek|unutmak|vermek|çözmek"
+  },
+  "objects": {
+    "Камни и самоцветы": "akik|ametist|elmas|inci|kehribar|oniks|opal|safir|taş|topaz|turkuaz|yakut|yeşim|zirkon|zümrüt|firuze",
+    "Металлы и материалы": "alüminyum|bakır|bronz|civa|demir|gümüş|kalay|krom|maden|nikel|platin|çelik|çinko|kesme cam|paslanmaz çelik|gümüş çatal bıçak kaşık|kristal|mine|altın kaplama|gümüş kaplama|fildişi|çatal bıçak takımı",
+    "Украшения": "mücevher|bilezik|broş|iğne (mücevher)|kravat iğnesi|kol düğmesi|nişan yüzüğü|alyans yüzük|zincir|tespih|mücevher kutusu|pandantif",
+    "Часы": "çalar saat|su geçirmez saat|cep saati|kuvars saat|kol saati|kol saati kayışı|dijital saat",
+    "Техника и связь": "bilgisayar|cep telefonu|kulaklık|laptop|mesaj|telefon|telefon numarası|lcd ekran|hafıza kartı|32 MB hafıza|USB kablo",
+    "Электрика": "ampul|sigorta (elektrik)|adaptör|uzatma kordonu|pil|pil şarj aleti",
+    "Звук и видео": "ses|video kaseti|okunabilir yazabilir CD|boş kaset|DVD (okunabilir yazabilir)|MP3|video (cihaz)|hoparlör|oto radyosu|teyp|portatif televizyon|radyo|amplifikatör",
+    "Фотография": "hızlı film|telemetre|kapak (fotoğraf)|kaset (fotoğraf)|objektif kapağı|objektif|gün ışığı tipi (film)|yapay ışık tipi (film)|dijital kamera yazıcısı|deklanşör|poz sayıcı|filtre (fotoğraf)|flaş|pozometre|renkli film|fotoğraf çantası|geniş açılı objektif|CCD sensor",
+    "Музыка": "ıslık|şarkı|çok sesli müzik|caz|enstrumantal müzik|hafif müzik|oda müziği|klasik müzik|orkestra müziği|pop müzik|halk müziği",
+    "Театр и зрители": "alkış|bilet|dinleyici|etkinlik|final|konser|kostüm|kulis|makyaj|performans|sahne|seans|sergi|seyirci",
+    "Истории и тексты": "cadı|eser|hata|hikaye|kaynak|konu|liste|olay|paragraf|senaryo|şiir|akıl",
+    "Документы и общество": "başvuru|ceza|dava|kimlik|pasaport|sertifika|sosyal yardım|vergi|üye|şikayet",
+    "Письма и посылки": "hediye|kargo|kutu|mektup|posta kutusu|pul|torba",
+    "Игрушки": "kum havuzu|kova (oyuncak)|oyuncak araba|kitap (oyuncak)|oyuncak bebek|kürek (oyuncak)|deniz topu|boyama kitabı",
+    "В быту": "anahtar|arı kovanı|ağ|baca|fener|makas|oje|yangın|çöp kutusu|şemsiye|koyu",
+    "Табачные изделия": "uzun sigara|sigara ağızlığı|filtresiz sigara|mentolu sigara|filtreli sigara|kibrit|pipo|pipo tütünü|tütün|sigara"
+  },
+  "function-words": {
+    "Вопросы": "kaçta|kim|nasıl|ne|ne kadar|ne zaman|neden|niye|niçin|hangi",
+    "Местоимения": "ben|ben de|benim|bir şey|bu|herhangi|herkes|hiçbir şey|kendi kendine|kendisi|o|ona|şu|kimisi",
+    "Союзы и предлоги": "ama|aynı zamanda|bu yüzden|fakat|hatta|hem|ise|için|sanki|ve|çünkü",
+    "Согласие и отрицание": "değil|evet|hiç|tabii ki|tamam|yok",
+    "Уточнение смысла": "birlikte|düşünce|her yer|ne olursa olsun|sadece|özellikle",
+    "Обращения и посетители": "hoş bulduk|hoş geldin|Öğrenciler|Özürlüler"
+  },
+  "cosmetics": {
+    "Макияж лица": "allık|aydınlatıcı|bronzer|fondöten|kapatıcı|makyaj bazı|makyaj sabitleyici|pudra|yüz pudrası",
+    "Глаза и брови": "cımbız|eyeliner|göz farı|kaş jeli|kaş kalemi|maskara|rimel|göz kalemi|far",
+    "Губы": "dudak balzamı|dudak parlatıcısı|ruj",
+    "Кисти и спонжи": "fırça|makyaj fırçaları|makyaj süngeri",
+    "Уход за лицом": "göz kremi|güneş kremi|kil maskesi|micellar su|nemlendirici|peeling|retinol|serum|temizleme jeli|yüz kremi|yüz maskesi|nemlendirici krem|krem|yüz losyonu",
+    "Тело и ароматы": "ayak kremi|banyo tuzu|deodorant|duş jeli|el kremi|parfüm|vücut losyonu|vücut peelingi|vücut spreyi|vücut sütü|vücut yağı|kolonya",
+    "Бритьё и эпиляция": "epilatör|tıraş makinesi|tıraş kremi|tıraş losyonu|tıraş fırçası",
+    "Волосы и уход": "kuru şampuan|saç kremi|saç maskesi|saç serumu|saç yağı|şampuan (yağlı saç için)|şampuan (kuru saç için)",
+    "Укладка и окрашивание": "düzleştirici|köpük|maşa|saç kurutma makinesi|saç spreyi|saç tokası|tarak|saç fırçası|bigudi|saç jölesi|saç boyası|boyama (saç)|renk açma|mizanpli|fönleme|perma",
+    "Маникюр": "oje çıkarıcı|takma tırnak|törpü|tırnak kremi|tırnak makası|manikür"
+  },
+  "office": {
+    "Канцтовары": "ataç|bant|delgeç|düzeltme bandı|fosforlu kalem|kalemtraş|klips|kurşun kalem|mürekkep|not defteri|raptiye|yapışkan not|zımba",
+    "Офисная техника": "dizüstü bilgisayar|fotokopi makinesi|harici disk|hesap makinesi|kablo|tarayıcı|usb bellek|uzatma kablosu|yazıcı",
+    "Презентации и встречи": "beyaz tahta|flipchart|lazer işaretçi|pano|projeksiyon|sunum|toplantı odası",
+    "Мебель и хранение": "arşiv|askılık|dosya|dosya dolabı|klasör|koltuk",
+    "Люди и контакты": "e-posta|kartvizit|resepsiyon|sekreter|stajyer|yönetici|çalışan|Soyadı – adı|Pasaport numarası|mahalle",
+    "Почтовые отправления": "zarf|uçak postası|taahhütlü|şehir içi|adi posta|ekspres"
+  },
+  "health": {
+    "Скорая помощь": "acil durum|ambulans|dikkat|ilk yardım|kayıp|yoğun bakım",
+    "В клинике": "ameliyat|ameliyathane|aşı|eczane|geçmiş olsun|hastane|kontrol|muayene|poliklinik|tedavi|sağlık",
+    "Анализы и обследования": "idrar|kan|rapor|röntgen|tahlil|tansiyon|termometre|teşhis|ultrason",
+    "Симптомы": "alerji|ateş|ağrı|baş ağrısı|baş dönmesi|boğaz|burun akıntısı|cilt|karıncalanma|kaşıntı|kuruluk|kızarıklık|mide|mide bulantısı|yorgunluk|öksürük|uykusuzluk",
+    "Заболевания": "enfeksiyon|nezle|ishal|peklik|mide bozukluğu|apandisit|astım|zatürree|grip|sarılık|kızamık|apse|bademcik iltihabı|ülser",
+    "Лекарства": "antibiyotik|ağrı kesici|ilaç|reçete|aspirin|vitamin|boğaz pastili|göz damlası|burun damlası|kulak damlası|gargara|müshil|uyku ilacı",
+    "Аптечка и гигиена": "şırınga|yara merhemi|biberon|dezenfektan|böcek ilacı|bebek maması|tentürdiyot|plaster|prezervatif|kağıt mendil|talk pudrası",
+    "В поездке": "güneş çarpması|deniz tutması|içki mahmurluğu|güneş yanığı|yol tutması|böcek sokması|güneş yanığı (hastalık)"
+  },
+  "business": {
+    "Экономика и рынок": "borsa|ithalat|enflasyon|miktar|satın alma|tüketim|arz|satış|ürün|yüzde, faiz|değer|talep|oran|mal",
+    "Производство": "şirket|üretim|verimlilik|emek, iş gücü|maliyet",
+    "Переговоры": "sözleşme|teklif|karşı teklif|anlaşma|taviz|uzlaşma|son teklif|taraf|imza|müzakereci",
+    "Инвестиции": "hisse senedi|yatırım|ipotek|sermaye|yatırımcı|risk|getiri|portföy|durum tespiti|değerleme|fon|temettü|likidite|hissedar",
+    "Маркетинг": "hedef kitle|reklam|kampanya|pazar payı|rekabet|içerik|marka bilinirliği|müşteri sadakati|ticari marka",
+    "Стратегия": "strateji|politika (şirket)|hedef (iş)|öncelik|vizyon|büyüme|yönetim kurulu|karar (iş)|risk yönetimi",
+    "Команда": "personel|işe alım|terfi|motivasyon|geri bildirim|ekip|liderlik|iş yükü",
+    "Налоги": "vergi beyannamesi|vergi denetimi|vergi teşviki|vergi matrahı|gecikme cezası|çifte vergilendirme",
+    "Бухгалтерия": "bilanço|masraf|muhasebe|envanter|alacak|borç (mali)|nakit akışı|mali tablo|denetçi|raporlama dönemi",
+    "Договор и право": "madde (sözleşme)|fesih|zamanaşımı|hukuki görüş|mevzuat|yaptırım|gizlilik maddesi"
+  }
+};
+  const links = {"bektaşı üzümü":["крыжовник","Еда и напитки","noun"],"dut":["тутовая ягода","Еда и напитки","noun"],"frenk üzümü":["черная смородина","Еда и напитки","noun"],"ayva":["айва","Еда и напитки","noun"],"kiraz":["черешня","Еда и напитки","noun"],"sardalya":["сардина","Еда и напитки","noun"],"karides":["креветки","Еда и напитки","noun"],"istakoz":["раки / омар","Еда и напитки","noun"],"kaz":["гусь","Животные","noun"],"leylek":["журавль","Животные","noun"],"penguen":["пингвин","Животные","noun"],"ördek":["утка","Животные","noun"],"yaban ördeği":["дикая утка","Животные","noun"],"devekuşu":["страус","Животные","noun"],"güvercin":["голубь","Животные","noun"],"hindi":["индейка","Животные","noun"],"horoz":["петух","Животные","noun"],"tavuk":["курица","Животные","noun"],"keklik":["куропатка","Животные","noun"],"bıldırcın":["перепел","Животные","noun"],"sülün":["фазан","Животные","noun"],"akrep":["скорпион","Животные","noun"],"ağaç":["дерево","Природа и погода","noun"],"palmiye":["пальма","Природа и погода","noun"],"dereotu":["укроп","Овощи","noun"],"roka":["руккола","Овощи","noun"],"dal":["ветвь","Природа и погода","noun"],"tohum":["семя","Природа и погода","noun"],"yaprak":["лист","Природа и погода","noun"],"vermek":["давать","Семья и отношения","verb"],"getirmek":["приносить","Семья и отношения","verb"],"götürmek":["отвезти","Семья и отношения","verb"],"bağışlamak":["прощать","Эмоции и чувства","verb"],"gülmek":["смеяться","Эмоции и чувства","verb"],"hissetmek":["чувствовать","Эмоции и чувства","verb"],"kayıtsız kalmak":["оставаться равнодушным","Эмоции и чувства","verb"],"mutlu olmak":["быть счастливым","Эмоции и чувства","verb"],"sevmek":["любить","Эмоции и чувства","verb"],"güvenmek":["доверять","Семья и отношения","verb"],"istemek":["хотеть","Семья и отношения","verb"],"hatırlamak":["вспоминать","Семья и отношения","verb"],"unutmak":["забыть","Семья и отношения","verb"],"seçmek":["выбирать","Семья и отношения","verb"],"çözmek":["решать","Семья и отношения","verb"],"bulmak":["найти","Семья и отношения","verb"],"anlaşmak":["договориться","Семья и отношения","verb"],"evlenmek":["жениться","Семья и отношения","verb"],"kavga etmek":["ссориться","Семья и отношения","verb"],"yardım almak":["получить помощь","Семья и отношения","verb"],"giyinmek":["одеваться","Одежда и аксессуары","verb"],"soyunmak":["раздеваться","Одежда и аксессуары","verb"],"çay demlemek":["заваривать чай","Еда и напитки","verb"],"içmek":["пить","Еда и напитки","verb"],"yemek yemek":["есть еду","Еда и напитки","verb"],"araba kiralamak":["аренда автомобиля","Транспорт и вождение","verb"],"yolda olmak":["быть в пути","Направления и предлоги","verb"],"alışveriş yapmak":["делать покупки","Покупки и магазины","verb"],"basketbol oynamak":["играть в баскетбол","Спорт и игры","verb"],"bisiklet sürmek":["кататься на велосипеде","Спорт и игры","verb"],"vücut geliştirmek":["заниматься бодибилдингом","Спорт и игры","verb"],"yarışmak":["соревноваться","Спорт и игры","verb"],"Futbol oynamak":["играть в футбол","Спорт и игры","noun"],"kaybetmek":["потерять","Семья и отношения","verb"],"sakatlanmak":["травмироваться","Спорт и игры","verb"],"donmak":["замерзать","Природа и погода","verb"],"yağmak":["идет дождь","Природа и погода","verb"],"durak":["остановка","Город и места","noun"],"otobüs durağı":["автобусная остановка","Город и места","noun"],"gemi":["корабль","Город и места","preposition"]};
+  const normalize = s => s.trim().normalize('NFC').toLocaleLowerCase('tr-TR');
+  const searchable = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').trim();
+  const compiled = {};
+  for(const [slug,list] of Object.entries(groups)) {
+    compiled[slug] = Object.entries(list).map(([title,line]) => ({title,keys:line.split('|')}));
+  }
+  const titles = slug => compiled[slug]?.map(g => g.title) || [];
+  // Ссылка на слово из другой темы не требует загрузки всей темы и второй записи в базе.
+  function resolve(slug,local,all) {
+    const exact=new Map(all.map(w=>[w.tr,w]));
+    const localKeys=new Set(local.map(w=>w.tr));
+    const covered=new Set();
+    const result=[];
+    for(const {title,keys} of compiled[slug] || []){
+      const words=[];
+      for(const key of keys){
+        covered.add(normalize(key));
+        if(localKeys.has(key)) words.push(exact.get(key));
+        else if(links[key] && CATEGORY_SLUG[links[key][1]]!==slug){
+          const [ru,theme,pos]=links[key];
+          words.push(exact.get(key) || {tr:key,ru,theme,pos,linked:true});
+        }
+      }
+      if(words.length)result.push({title,words});
+    }
+    const other=local.filter(w=>!covered.has(normalize(w.tr)) || !compiled[slug]?.some(g=>g.keys.includes(w.tr)));
+    if(other.length) result.push({title:'Свои слова',words:other});
+    return result;
+  }
+  function combine(sections,names){
+    const byKey=new Map();
+    for(const section of sections){
+      if(names.size && !names.has(section.title)) continue;
+      for(const w of section.words) byKey.set(w.tr,w);
+    }
+    return Array.from(byKey.values());
+  }
+  return {titles,resolve,combine,searchable};
+})();

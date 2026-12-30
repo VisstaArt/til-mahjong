@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Тил Маджонг — прототип</title>
+<title>Тил · Маджонг</title>
 <link rel="manifest" href="manifest.json" />
-<meta name="theme-color" content="#142622" />
-<link rel="icon" href="assets/pwa/icon-192-v2.png" />
-<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon-v2.png" />
+<meta name="theme-color" content="#072b34" />
+<link rel="icon" href="assets/pwa/til-192.png" />
+<link rel="apple-touch-icon" href="assets/pwa/til-180.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Тил Маджонг" />
@@ -15,7 +15,7 @@
 </head>
 <body data-screen="auth">
   <header class="topbar">
-    <h1><img src="assets/pwa/icon-192-v2.png" class="app-logo" alt="" /> Тил <span class="subtitle">прототип</span></h1>
+    <h1><span class="app-logo" aria-hidden="true"></span> Тил <span class="subtitle">Маджонг</span></h1>
     <div class="mode-switch">
       <button id="mode-mahjong-btn" class="mode-btn active" type="button">🀄 Маджонг</button>
       <button id="mode-phrases-btn" class="mode-btn" type="button">💬 Фразы</button>
@@ -33,7 +33,8 @@
        Блокирует доступ к остальным экранам (см. window.authReady в supabase-sync.js). -->
   <section id="screen-auth" class="screen auth-screen">
     <div class="auth-card">
-      <h2><img src="assets/pwa/icon-192-v2.png" class="app-logo" alt="" /> Тил</h2>
+      <div class="iz-auth-view" aria-hidden="true"></div>
+      <h2><span class="app-logo" aria-hidden="true"></span> Тил</h2>
       <p class="auth-sub">Войди, чтобы твой прогресс сохранялся и не терялся при смене телефона</p>
       <form id="auth-form">
         <input id="auth-email" type="email" placeholder="Почта" autocomplete="email" required />
@@ -53,41 +54,47 @@
 
   <!-- ЭКРАН 1: каталог — плитки категорий, как разделы в интернет-магазине -->
   <section id="screen-catalog" class="screen manager-panel">
-    <div class="manager-row">
-      <div class="label label-mastered">⭐ <span id="catalog-mastered-count">0</span> слов уже выучено</div>
-      <div class="label"><span id="catalog-selected-count">0</span> слов выбрано для игры из <span id="catalog-total-count">0</span></div>
-      <div class="label label-secondary"><span id="catalog-available-count">0</span> слов всего в словаре — открой категорию, чтобы её подгрузить</div>
+    <div class="iz-cover">
+      <div><div class="iz-overline">Моя коллекция</div>
+        <h2>Мои слова</h2>
+        <div class="iz-mastered"><span id="catalog-mastered-count">0</span> выучено</div>
+        <div class="iz-small"><span id="catalog-available-count">0</span> в словаре</div>
+      </div>
     </div>
     <div class="manager-row word-level-picker">
-      <div class="label">Уровень слов — в игру попадают только слова до этого уровня</div>
+      <div class="iz-heading"><h3>Уровень слов</h3><button id="open-add-words-btn" type="button">＋ Свои слова</button></div>
       <div id="word-level-buttons" class="level-buttons"></div>
     </div>
-    <div class="manager-row wg-strip">
-      <div class="label">🎮 Игры с выбранными словами — те же слова, что и для маджонга</div>
+    <details class="wg-strip"><summary>Ещё игры со словами</summary>
       <div id="wg-buttons" class="wg-buttons"></div>
-    </div>
-    <div id="catalog-loading" class="catalog-loading">⏳ Загружаем словарь…</div>
+    </details>
+    <div class="iz-heading"><h3>Темы</h3><span class="iz-small" id="topic-total"></span></div>
+    <input id="topic-search" type="search" placeholder="Найти тему или подгруппу" aria-label="Найти тему или подгруппу" autocomplete="off">
+    <div id="catalog-loading" class="catalog-loading">Загружаю словарь…</div>
     <div id="catalog-grid" class="catalog-grid"></div>
-    <div class="screen-actions">
-      <button id="open-add-words-btn" class="secondary">➕ Добавить свои слова</button>
-      <button id="catalog-next-btn">Далее: тип расклада →</button>
+    <div class="screen-actions iz-dock">
+      <div>Выбрано <strong id="catalog-selected-count">0</strong><small>Загружено <span id="catalog-total-count">0</span></small></div>
+      <button id="catalog-next-btn">К раскладу →</button>
     </div>
   </section>
 
-  <!-- ЭКРАН 1а: одна категория — список слов внутри неё -->
   <section id="screen-category" class="screen manager-panel">
-    <div class="manager-row category-header-row">
-      <button id="category-back-btn" class="secondary small">← Каталог</button>
-      <h2 id="category-title"></h2>
+    <div class="iz-heading">
+      <button id="category-back-btn" class="secondary small">← Темы</button>
+      <label class="iz-small">Уровень <select id="iz-cap" aria-label="Уровень слов"><option>A1</option><option value="A2">до A2</option><option value="B1">до B1</option><option value="B2">Все</option></select></label>
     </div>
-    <div class="select-row">
-      <button id="category-select-all-btn">Включить всю группу</button>
-      <button id="category-select-none-btn">Выключить всю группу</button>
-    </div>
+    <div class="category-header-row"><span id="category-portrait" class="topic-picture"></span><div><h2 id="category-title"></h2><span id="category-size" class="iz-small"></span></div></div>
+    <div class="iz-small">Можно выбрать несколько подгрупп</div>
+    <div id="subgroups" aria-label="Подгруппы"></div>
+    <div class="iz-heading"><h3>Слова</h3><div class="select-row">
+      <button id="category-select-all-btn">Включить</button>
+      <button id="category-select-none-btn">Снять</button>
+    </div></div>
+    <input type="search" id="word-search" placeholder="Поиск по-русски или по-турецки" aria-label="Поиск по словам подборки" autocomplete="off">
     <div id="category-word-list" class="word-select-list"></div>
-    <div class="screen-actions">
-      <button id="category-done-btn" class="secondary">← Каталог</button>
-      <button id="category-next-btn">Далее: тип расклада →</button>
+    <div class="screen-actions iz-dock">
+      <button id="category-done-btn" class="secondary">Все темы</button>
+      <button id="category-next-btn">К раскладу →</button>
     </div>
   </section>
 
@@ -152,13 +159,14 @@
 
   <!-- ЭКРАН 2: тип расклада -->
   <section id="screen-layout" class="screen manager-panel">
+    <div class="iz-cover"><div><div class="iz-overline">Маджонг</div><h2 id="iz-round-name">Мои слова</h2><div class="iz-small" id="iz-round-count"></div></div></div>
     <div class="manager-row">
-      <label>Форма расклада</label>
+      <h3>Форма расклада</h3>
       <span id="iz-ready" role="status" hidden></span>
       <div class="shape-row">
-        <button type="button" class="shape-btn" data-shape="pyramid">🔺 Пирамида</button>
-        <button type="button" class="shape-btn" data-shape="turtle">🐢 Черепаха</button>
-        <button type="button" class="shape-btn" data-shape="fortress">🏯 Крепость</button>
+        <button type="button" class="shape-btn" data-shape="pyramid">Пирамида</button>
+        <button type="button" class="shape-btn" data-shape="turtle">Черепаха</button>
+        <button type="button" class="shape-btn" data-shape="fortress">Крепость</button>
       </div>
     </div>
 
@@ -475,7 +483,8 @@
 
   <div id="win-screen" class="win-screen hidden">
     <div class="win-card">
-      <h2>🎉 Все пары найдены!</h2>
+      <h2>Все пары найдены!</h2>
+      <div lang="tr" class="iz-overline">Tebrikler!</div>
       <p id="win-stats"></p>
       <button id="play-again-btn">Играть снова</button>
     </div>
@@ -487,6 +496,7 @@
   <script src="wordbank.js"></script>
   <script src="mahjong-layout.js"></script>
   <script src="mahjong-iznik.js"></script>
+  <script src="mahjong-topics.js"></script>
   <script src="script.js"></script>
   <script src="speech.js"></script>
   <script src="phrases.js"></script>

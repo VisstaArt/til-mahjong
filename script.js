@@ -47,44 +47,6 @@ const CATEGORY_EMOJI = {
   "Бизнес": "💼",
 };
 
-// Свои картинки для плиток каталога (если есть — показываем вместо эмодзи).
-const CATEGORY_IMAGE = {
-  "Фрукты": "assets/categories/fruits.jpg",
-  "Овощи": "assets/categories/vegetables.jpg",
-  "Животные": "assets/categories/animals.jpg",
-  "Цвета": "assets/categories/colors.jpg",
-  "Числительные": "assets/categories/numbers.jpg",
-  "Одежда и аксессуары": "assets/categories/clothing.jpg",
-  "Глаголы — действия": "assets/categories/verbs.jpg",
-  "Направления и предлоги": "assets/categories/directions.jpg",
-  "Природа и погода": "assets/categories/nature.jpg",
-  "Дом и мебель": "assets/categories/home.jpg",
-  "Кухня и посуда": "assets/categories/kitchen.jpg",
-  "Ванная и гигиена": "assets/categories/bathroom.jpg",
-  "Профессии": "assets/categories/professions.jpg",
-  "Транспорт и вождение": "assets/categories/transport.jpg",
-  "Спорт и игры": "assets/categories/sports.jpg",
-  "Эмоции и чувства": "assets/categories/emotions.jpg",
-  "Покупки и магазины": "assets/categories/shopping.jpg",
-  "Город и места": "assets/categories/city.jpg",
-  "Еда и напитки": "assets/categories/food.jpg",
-  "Страны и национальности": "assets/categories/countries.jpg",
-  "Прилагательные и сравнения": "assets/categories/adjectives.jpg",
-  "Части тела": "assets/categories/body.jpg",
-  "Школа и канцтовары": "assets/categories/school.jpg",
-  "Календарь и время": "assets/categories/calendar.jpg",
-  "Семья и отношения": "assets/categories/family.jpg",
-  "Предметы и вещи": "assets/categories/objects.jpg",
-  "Служебные слова": "assets/categories/function-words.jpg",
-  "Птицы": "assets/categories/birds.jpg",
-  "Насекомые": "assets/categories/insects.jpg",
-  "Цветы и растения": "assets/categories/plants.jpg",
-  "Геометрические фигуры": "assets/categories/shapes.jpg",
-  "Водитель": "assets/categories/driver.jpg",
-  "Косметика": "assets/categories/cosmetics.jpg",
-  "Офис": "assets/categories/office.jpg",
-  "Здоровье": "assets/categories/health.jpg",
-};
 
 const boardEl = document.getElementById("board");
 const boardFrameEl = document.getElementById("board-frame");
@@ -181,7 +143,7 @@ let wordLevels = {};
 let wordLevelCap = localStorage.getItem(WORD_LEVEL_KEY) || "B2";
 
 function wordLevel(w) {
-  return wordLevels[w.tr] || null;
+  return wordLevels[w.original || w.tr] || null;
 }
 function isAboveCap(level) {
   return !!level && WORD_LEVEL_ORDER.indexOf(level) > WORD_LEVEL_ORDER.indexOf(wordLevelCap);
@@ -560,7 +522,19 @@ if (window.ResizeObserver) {
 function setScreen(name) {
   document.body.dataset.screen = name;
   if (name === "game") fitBoardToViewport();
-  if (name === "layout" && typeof Iznik!=="undefined") Iznik.checkOffline();
+  if (name !== "layout" && name !== "game") groupRound=null;
+  if (name === "layout") {
+    if(typeof Iznik!=="undefined") Iznik.checkOffline();
+    document.getElementById('iz-round-name').textContent=groupRound?.title||"Мои слова";
+    document.getElementById('iz-round-count').textContent=wordCountText(getMahjongDeck().length);
+    layoutBackBtn.textContent=groupRound?"← К словам":"← К темам";
+    updateDeckSummary();
+    window.scrollTo?.(0,0);
+  }
+  if(name==="catalog" && currentCategoryTheme){
+    currentCategoryTheme=null;
+    renderCatalog();
+  }
   if (name!=="game" && currentMatchWord) dismissMahjongCard();
 }
 
@@ -831,9 +805,23 @@ function endGame() {
   if (typeof dayBlockDone === "function") dayBlockDone("words");
 }
 
-function getMahjongDeck() {
-  const active = getActiveDeck();
-  return typeof Iznik === "undefined" ? active : Iznik.deck(active,customWords);
+let groupRound=null;
+function asMahjongWords(words) {
+  return typeof Iznik==="undefined" || words[0]?.original ? words : Iznik.deck(words,words);
+}
+function getMahjongDeck(full=false) {
+  if(!full && !dayDeckOverride && groupRound)return groupRound.words;
+  return asMahjongWords(getActiveDeck());
+}
+function returnFromRound(){
+  if(groupRound && currentCategoryTheme){
+    setScreen('category');
+    renderCategoryWordList();
+  } else {
+    renderCatalog();
+    setScreen('catalog');
+  }
+  window.scrollTo?.(0,0);
 }
 
 function newGame() {
@@ -874,19 +862,12 @@ document.getElementById("shuffle-btn").addEventListener("click", shuffleTiles);
 
 // ---- Флоу: каталог/категория/добавить слова → тип расклада → игра ----
 
-layoutBackBtn.addEventListener("click", () => {
-  renderCatalog();
-  setScreen("catalog");
-});
+layoutBackBtn.addEventListener("click",returnFromRound);
 layoutPlayBtn.addEventListener("click", () => {
   setScreen("game");
   newGame();
 });
-backToSetupBtn.addEventListener("click", () => {
-  renderCatalog();
-  setScreen("catalog");
-});
-
+backToSetupBtn.addEventListener("click",()=>{stopTimer();returnFromRound()});
 apiKeyInput.value = getApiKey();
 apiKeyInput.addEventListener("change", () => setApiKey(apiKeyInput.value));
 
@@ -903,6 +884,17 @@ let selectedShape = localStorage.getItem(SHAPE_STORAGE_KEY) || "pyramid";
 function renderShapeButtons() {
   shapeButtons.forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.shape === selectedShape);
+    btn.setAttribute("aria-pressed",String(btn.dataset.shape === selectedShape));
+    if (btn.querySelector("svg")) return;
+    const points = generateShape(80,btn.dataset.shape)
+      .sort((a,b)=>a.z-b.z)
+      .map(({x,y,z})=>({x:x*5+z*1.2, y:y*6-z*2, z}));
+    const xs=points.map(p=>p.x), ys=points.map(p=>p.y);
+    const left=Math.min(...xs)-1, top=Math.min(...ys)-1;
+    const box=[left,top,Math.max(...xs)-left+11,Math.max(...ys)-top+13];
+    const colors=["#70b4b0","#badfd1","#ffd48e","#fff8e4"];
+    const rects=points.map(p=>`<rect x="${p.x}" y="${p.y}" width="9.6" height="11.6" rx="1.6" fill="${colors[Math.min(3,p.z)]}" stroke="#0c3c44" stroke-width=".8"/>`).join("");
+    btn.insertAdjacentHTML("afterbegin",`<svg aria-hidden="true" viewBox="${box.join(" ")}">${rects}</svg>`);
   });
 }
 renderShapeButtons();
@@ -1044,98 +1036,82 @@ function updateDeckSummary() {
     return;
   }
   const masteredCount = deck.filter((w) => getWordBox(w.progressKey || w.tr).id === "mastered").length;
-  let summary = `${deck.length} слов в игре — новые и недавно ошибочные будут появляться чаще, выученные — реже.`;
-  if (masteredCount === deck.length) {
-    summary = `Все ${deck.length} слов уже выучены 🎉 — раскладка всё равно составится из них для повторения.`;
-  } else if (masteredCount) {
-    summary += ` Полностью выучено: ${masteredCount} ⭐ (в обычной раскладке почти не участвуют, пока не появятся новые ошибки).`;
-  }
+  const pairs=Number(tileCountSlider.value)/2;
+  let summary=pairs+" пар · "+wordCountText(deck.length)+" в подборке";
+  if(masteredCount)summary+=" · выучено "+masteredCount;
+  summary+=". До 10 новых слов в одной партии. Слова могут повторяться.";
   deckSummaryEl.textContent = summary;
 }
 
-function buildWordRow(w, onChange) {
-  const isCustom = customWords.some((cw) => cw.tr === w.tr);
-  const row = document.createElement("div");
-  row.className = "word-select-row";
-  row.title = `${w.tr} — ${w.ru}`;
-
-  const checkbox = document.createElement("input");
-  checkbox.type = "checkbox";
-  checkbox.checked = !excludedWords.has(w.tr);
-  checkbox.addEventListener("change", () => {
-    if (checkbox.checked) excludedWords.delete(w.tr);
-    else excludedWords.add(w.tr);
+function buildWordRow(w,onChange){
+  const key=w.original||w.tr;
+  const row=document.createElement('div');
+  row.className='word-select-row';
+  const choice=addPart(row,'label','iz-choice');
+  const checkbox=addPart(choice,'input','');
+  checkbox.type='checkbox';
+  checkbox.checked=!excludedWords.has(key);
+  checkbox.addEventListener('change',()=>{
+    if(checkbox.checked)excludedWords.delete(key);else excludedWords.add(key);
     saveExcludedWords(excludedWords);
-    updateDeckSummary();
-    if (onChange) onChange();
+    onChange();
   });
-  row.appendChild(checkbox);
-
-  const thumb = document.createElement("img");
-  thumb.className = "row-thumb";
-  thumb.src = w.icon || "";
-  thumb.alt = w.tr;
-  row.appendChild(thumb);
-
-  const text = document.createElement("span");
-  text.className = "row-text";
-  text.textContent = `${w.tr} — ${w.ru}`;
-  row.appendChild(text);
-
-  const box = getWordBox(w.tr);
-  const badge = document.createElement("span");
-  badge.className = "row-progress-badge";
-  badge.textContent = box.emoji;
-  badge.title = `${box.label} (${getWordStreak(w.tr)} подряд без ошибок)`;
-  row.appendChild(badge);
-
-  if (box.id !== "mastered") {
-    const knowBtn = document.createElement("button");
-    knowBtn.textContent = "✓ Знаю";
-    knowBtn.title = "Отметить, что уже знаю это слово — оно перестанет часто появляться";
-    knowBtn.addEventListener("click", () => {
-      markWordKnown(w.tr);
-      const newBox = getWordBox(w.tr);
-      badge.textContent = newBox.emoji;
-      badge.title = `${newBox.label} (${getWordStreak(w.tr)} подряд без ошибок)`;
-      knowBtn.remove();
+  const thumb=addPart(choice,'span','row-thumb');
+  const showIcon=()=>{
+    thumb.innerHTML="";
+    if(typeof Iznik!=="undefined" && Iznik.art(thumb,w,true))return;
+    if(COLOR_WORDS[w.tr]){thumb.style.background=COLOR_WORDS[w.tr];return}
+    const symbol=NUMBER_VALUES[w.tr]||DIRECTION_LETTERS[w.tr];
+    if(symbol){thumb.textContent=symbol;return}
+    if(w.icon){
+      const img=addPart(thumb,'img','');
+      img.alt="";img.loading="lazy";img.src=w.icon;
+      img.onerror=()=>{thumb.textContent=w.tr[0].toLocaleUpperCase("tr")};
+    } else thumb.textContent=w.tr[0].toLocaleUpperCase('tr');
+  };
+  showIcon();
+  const text=addPart(choice,'span','row-text');
+  addPart(text,'b','',w.tr).lang="tr";
+  addPart(text,'small','',w.ru);
+  const say=addPart(row,'button','iz-say','♪');
+  say.title='Послушать '+w.tr;
+  say.setAttribute('aria-label',say.title);
+  say.addEventListener("click",()=>speak(w.tr));
+  const box=getWordBox(key);
+  const badge=addPart(row,'button','iz-stage '+box.id,box.id==='mastered'?'★':'Знаю');
+  badge.title=box.label+" · "+getWordStreak(key)+" подряд без ошибок";
+  badge.disabled=box.id==="mastered";
+  badge.addEventListener('click',()=>{
+    markWordKnown(key);
+    badge.textContent='★';badge.title='Выучено';badge.disabled=true;badge.classList.add('mastered');
+    onChange();
+  });
+  if(!w.linked && customWords.some(c=>c.tr===key)){
+    const menu=addPart(row,'details','iz-edit');
+    const more=addPart(menu,'summary','','•••');
+    more.setAttribute('aria-label','Действия со словом '+w.tr);
+    const actions=addPart(menu,'div','');
+    const redo=addPart(actions,'button','','Перерисовать');
+    redo.addEventListener('click',async()=>{
+      redo.disabled=true;
+      try{
+        const original=customWords.find(c=>c.tr===key);
+        original.icon=await regenerateWordIcon(key,original.ru,original.visual,original.pos,original.theme);
+        w.icon=original.icon;
+        Iznik.preferCustom(w.tr);
+        showIcon();
+      }catch(e){alert(e.message)}finally{menu.open=false;redo.disabled=false}
     });
-    row.appendChild(knowBtn);
-  }
-
-  if (isCustom) {
-    const redoBtn = document.createElement("button");
-    redoBtn.textContent = "🔄";
-    redoBtn.title = "Перерисовать иконку";
-    redoBtn.addEventListener("click", async () => {
-      redoBtn.disabled = true;
-      redoBtn.textContent = "…";
-      try {
-        const icon = await regenerateWordIcon(w.tr, w.ru, w.visual, w.pos, w.theme);
-        w.icon = icon;
-        thumb.src = icon;
-      } catch (e) {
-        alert(`Не удалось перерисовать «${w.tr}»: ${e.message}`);
-      } finally {
-        redoBtn.disabled = false;
-        redoBtn.textContent = "🔄";
-      }
-    });
-    row.appendChild(redoBtn);
-
-    const delBtn = document.createElement("button");
-    delBtn.textContent = "✕";
-    delBtn.title = "Удалить слово";
-    delBtn.addEventListener("click", async () => {
-      await deleteCustomWord(w.tr);
-      customWords = customWords.filter((cw) => cw.tr !== w.tr);
-      excludedWords.delete(w.tr);
+    const remove=addPart(actions,'button','','Удалить');
+    remove.addEventListener('click',async()=>{
+      if(!confirm('Удалить «'+w.tr+'» из словаря на устройстве?'))return;
+      await deleteCustomWord(key);
+      customWords=customWords.filter(c=>c.tr!==key);
+      excludedWords.delete(key);
       saveExcludedWords(excludedWords);
-      if (onChange) onChange();
+      renderCategoryWordList();
     });
-    row.appendChild(delBtn);
   }
-
   return row;
 }
 
@@ -1155,67 +1131,98 @@ function wordsByCategory() {
   return byTheme;
 }
 
-function formatSize(kb) {
-  if (kb >= 1024) return `${(kb / 1024).toFixed(1)} МБ`;
-  return `${Math.round(kb)} КБ`;
+const topicQuery = document.getElementById("topic-search");
+const wordQuery = document.getElementById("word-search");
+const groupGrid = document.getElementById("subgroups");
+const capPicker = document.getElementById("iz-cap");
+const selectedGroups = new Set();
+let visibleTopicWords = [];
+let categoryPending = false;
+let catalogScroll = 0;
+const hasTopics = typeof MahjongTopics !== "undefined";
+const searchKey = s => hasTopics ? MahjongTopics.searchable(s) : s.toLowerCase();
+const themeLabel = theme => theme === "Глаголы — действия" ? "Глаголы" : theme;
+const wordCountText = n => n + " " + ((n%100>=11 && n%100<=14) ? "слов" : n%10===1 ? "слово" : [2,3,4].includes(n%10) ? "слова" : "слов");
+function topicPicture(el, theme) {
+  const i = CATEGORIES.indexOf(theme);
+  // Отдельные границы ячеек сохраняют белые поля вокруг рисунков.
+  const col=i%6, row=Math.floor(i/6);
+  const xCuts=([3,4].includes(row)?[0,224,411,624,819,1047,1254]:[0,209,420,627,837,1044,1254]);
+  const yCuts=[0,217,433,639,843,1052,1254];
+  const w=xCuts[col+1]-xCuts[col], h=yCuts[row+1]-yCuts[row];
+  el.style.backgroundSize=125400/w+"% "+125400/h+"%";
+  el.style.backgroundPosition=100*xCuts[col]/(1254-w)+"% "+100*yCuts[row]/(1254-h)+"%";
+  el.setAttribute("aria-hidden","true");
 }
-
+function addPart(el, tag, cls, value) {
+  const child = document.createElement(tag);
+  child.className=cls;
+  if(value!==undefined)child.textContent=value;
+  el.appendChild(child);
+  return child;
+}
 function renderCatalog() {
-  document.getElementById("catalog-loading").classList.add("hidden");
+  if(!loadingAllCategories) document.getElementById("catalog-loading").classList.add("hidden");
   const words = getAllAvailableWords();
-  const selectedCount = words.filter((w) => !excludedWords.has(w.tr) && isWithinLevel(w)).length;
   renderWordLevelPicker();
-  catalogSelectedCountEl.textContent = selectedCount;
+  const selected=getMahjongDeck(true).length;
+  catalogSelectedCountEl.textContent = selected;
+  catalogNextBtn.textContent=selected?"К раскладу →":"Выбрать тему ↓";
   catalogTotalCountEl.textContent = words.length;
-  catalogAvailableCountEl.textContent = categoryManifest.reduce((s, m) => s + m.count, 0);
+  catalogAvailableCountEl.textContent = categoryManifest.reduce((s,m)=>s+m.count,0);
   catalogMasteredCountEl.textContent = getMasteredCount();
-
-  const byTheme = wordsByCategory();
-  const loaded = getLoadedCategories();
-  catalogGridEl.innerHTML = "";
-  CATEGORIES.forEach((theme) => {
-    const manifestEntry = manifestByTheme.get(theme);
-    const manifestCount = manifestEntry ? manifestEntry.count : 0;
-    const themeWords = byTheme.get(theme) || [];
-    if (!manifestCount && !themeWords.length) return; // категория пока без слов
-
-    const isLoaded = loaded.has(theme);
-    const themeSelected = themeWords.filter((w) => !excludedWords.has(w.tr) && isWithinLevel(w)).length;
-
-    const tile = document.createElement("div");
-    tile.className = "catalog-tile" + (isLoaded ? "" : " not-loaded");
-    const image = CATEGORY_IMAGE[theme];
-    const visual = image
-      ? `<img class="tile-image" src="${image}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'${CATEGORY_EMOJI[theme] || "🔤"}'}))" />`
-      : `<span class="emoji">${CATEGORY_EMOJI[theme] || "🔤"}</span>`;
-    const countLabel = isLoaded
-      ? `${themeSelected}/${themeWords.length || manifestCount}`
-      : `⬇ ${manifestCount} слов`;
-    const sizeLabel =
-      !isLoaded && manifestEntry ? `<span class="size">${formatSize(manifestEntry.sizeKB)}</span>` : "";
-    tile.innerHTML =
-      visual +
-      `<div class="tile-overlay">` +
-      `<span class="name">${theme}</span>` +
-      `<span class="count">${countLabel}</span>` +
-      sizeLabel +
-      `</div>`;
-    tile.addEventListener("click", () => openCategory(theme));
-    catalogGridEl.appendChild(tile);
+  const byTheme=wordsByCategory(), query=searchKey(topicQuery.value||"");
+  catalogGridEl.innerHTML="";
+  let groupCount=0, themeCount=0;
+  CATEGORIES.forEach(theme=>{
+    const count=manifestByTheme.get(theme)?.count||0;
+    const local=byTheme.get(theme)||[];
+    if(!count&&!local.length)return;
+    const groups=hasTopics ? MahjongTopics.titles(CATEGORY_SLUG[theme]) : [];
+    const hits=groups.filter(t=>searchKey(t).includes(query));
+    const full=!query||searchKey(theme).includes(query);
+    if(!full&&!hits.length)return;
+    groupCount+=full?groups.length:hits.length;
+    themeCount++;
+    const card=addPart(catalogGridEl,"button","catalog-tile iz-theme");
+    card.type="button";
+    topicPicture(addPart(card,"span","topic-picture"),theme);
+    addPart(card,"span","name",themeLabel(theme));
+    addPart(card,"span","count",full ? wordCountText(local.length||count) : hits.join(" · "));
+    if(full && groups.length)addPart(card,"span","topic-tally",groups.length+" подгр.");
+    const n=local.filter(w=>!excludedWords.has(w.tr)&&isWithinLevel(w)).length;
+    if(n) addPart(card,"span","topic-on","✓ "+n);
+    card.addEventListener("click",()=>openCategory(theme,full?[]:hits));
   });
-
+  document.getElementById('topic-total').textContent=themeCount+' тем · '+groupCount+' подгрупп';
+  if(!themeCount) addPart(catalogGridEl,"p","empty-topics","Тем не нашлось. Попробуй другое название.");
   updateDeckSummary();
 }
+topicQuery.addEventListener("input",renderCatalog);
 
-async function openCategory(theme) {
-  currentCategoryTheme = theme;
-  categoryTitleEl.textContent = `${CATEGORY_EMOJI[theme] || "🔤"} ${theme}`;
+async function openCategory(theme,names=[]) {
+  catalogScroll=window.scrollY||0;
+  currentCategoryTheme=theme;
+  selectedGroups.clear();
+  names.forEach(name=>selectedGroups.add(name));
+  categoryTitleEl.textContent=themeLabel(theme);
+  topicPicture(document.getElementById("category-portrait"),theme);
+  capPicker.value=wordLevelCap;
+  wordQuery.value="";
+  categoryPending=true;
+  visibleTopicWords=[];
+  groupGrid.innerHTML="";
+  categoryWordListEl.innerHTML="";
+  categoryNextBtn.disabled=true;
+  document.getElementById('category-size').textContent="Загружаю слова…";
   setScreen("category");
-  if (!getLoadedCategories().has(theme)) {
-    categoryWordListEl.innerHTML = `<div class="catalog-loading">⏳ Загружаем слова…</div>`;
+  window.scrollTo?.(0,0);
+  if(!getLoadedCategories().has(theme)){
     await loadCategoryWords(theme);
-    customWords = await getAllCustomWords();
+    customWords=await getAllCustomWords();
   }
+  if(currentCategoryTheme!==theme || document.body.dataset.screen!=="category")return;
+  categoryPending=false;
   renderCategoryWordList();
 }
 
@@ -1281,84 +1288,107 @@ function renderWordLevelPicker() {
   });
 }
 
-// Слова категории сгруппированы по уровню: у каждой группы своя кнопка «включить /
-// выключить всю группу» — освоила A1, подключаешь A2. Группы выше выбранного в каталоге
-// уровня видны, но помечены: в игру они не попадут, пока не поднять уровень.
-function renderCategoryWordList() {
-  const byTheme = wordsByCategory();
-  const words = (byTheme.get(currentCategoryTheme) || []).sort((a, b) => a.tr.localeCompare(b.tr, "tr"));
-  categoryWordListEl.innerHTML = "";
-  const groups = new Map();
-  words.forEach((w) => {
-    const key = wordLevel(w) || "own";
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(w);
-  });
-  [...WORD_LEVEL_ORDER, "own"].forEach((key) => {
-    const groupWords = groups.get(key);
-    if (!groupWords) return;
-    const locked = isAboveCap(key === "own" ? null : key);
-    const section = document.createElement("div");
-    section.className = "word-level-group" + (locked ? " locked" : "");
-
-    const header = document.createElement("div");
-    header.className = "word-level-header";
-    const on = groupWords.filter((w) => !excludedWords.has(w.tr)).length;
-    const title = key === "own" ? "Свои слова" : `${key} · ${WORD_LEVEL_LABELS[key]}`;
-    const note = locked ? " · выше выбранного уровня — в игру не попадут" : "";
-    header.innerHTML = `<span class="word-level-title">${title}</span><span class="word-level-count">${on}/${groupWords.length} включено${note}</span>`;
-    const actions = document.createElement("span");
-    actions.className = "word-level-actions";
-    [
-      ["Включить группу", (w) => excludedWords.delete(w.tr)],
-      ["Выключить", (w) => excludedWords.add(w.tr)],
-    ].forEach(([label, apply]) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.textContent = label;
-      btn.addEventListener("click", () => {
-        groupWords.forEach(apply);
-        saveExcludedWords(excludedWords);
-        renderCategoryWordList();
-      });
-      actions.appendChild(btn);
-    });
-    header.appendChild(actions);
-    section.appendChild(header);
-
-    const list = document.createElement("div");
-    list.className = "word-select-list-inner";
-    groupWords.forEach((w) => list.appendChild(buildWordRow(w, renderCategoryWordList)));
-    section.appendChild(list);
-    categoryWordListEl.appendChild(section);
-  });
-  updateDeckSummary();
+function topicSelection(){
+  return visibleTopicWords.filter(w=>isWithinLevel(w)&&!excludedWords.has(w.tr));
 }
-
-categorySelectAllBtn.addEventListener("click", () => {
-  const byTheme = wordsByCategory();
-  (byTheme.get(currentCategoryTheme) || []).forEach((w) => excludedWords.delete(w.tr));
+function refreshTopicCount() {
+  const count=asMahjongWords(topicSelection()).length;
+  categoryNextBtn.disabled=!count;
+  categoryNextBtn.textContent=count?"Играть · "+wordCountText(count):"Нет доступных слов";
+  document.getElementById('category-size').textContent=wordCountText(visibleTopicWords.length)+" · в игре "+count;
+}
+function renderCategoryWordList() {
+  if(categoryPending||!currentCategoryTheme)return;
+  const local=wordsByCategory().get(currentCategoryTheme)||[];
+  const sections=hasTopics?MahjongTopics.resolve(CATEGORY_SLUG[currentCategoryTheme],local,customWords):[];
+  groupGrid.innerHTML="";
+  const all=addPart(groupGrid,'button','iz-chip','Вся тема');
+  all.setAttribute('aria-pressed',String(!selectedGroups.size));
+  all.addEventListener("click",()=>{selectedGroups.clear();wordQuery.value="";renderCategoryWordList()});
+  for(const {title,words} of sections) {
+    const chip=addPart(groupGrid,'button','iz-chip',title+" ");
+    addPart(chip,'span','iz-num',asMahjongWords(words).length);
+    chip.setAttribute('aria-pressed',String(selectedGroups.has(title)));
+    chip.addEventListener('click',()=>{
+      if(selectedGroups.has(title))selectedGroups.delete(title);else selectedGroups.add(title);
+      wordQuery.value="";
+      renderCategoryWordList();
+    });
+  }
+  const match=searchKey(wordQuery.value||"");
+  const pool=sections.length?MahjongTopics.combine(sections,selectedGroups):local;
+  // В списке и в раздаче одна и та же словарная форма. Храним исходный ключ прогресса.
+  visibleTopicWords=asMahjongWords(pool).map(w=>({...w,original:w.progressKey||w.tr}))
+    .filter(w=>!match||searchKey(w.tr+" "+w.ru).includes(match))
+    .sort((a,b)=>a.tr.localeCompare(b.tr,"tr"));
+  categoryWordListEl.innerHTML="";
+  if(!visibleTopicWords.length) addPart(categoryWordListEl,'p','empty-topics',
+    match?'Совпадений нет. Сотри запрос или выбери другую подгруппу.':'Нет слов для раздачи. Проверь подключение или выбери другую подгруппу.');
+  for(const key of [...WORD_LEVEL_ORDER,"own"]){
+    const subset=visibleTopicWords.filter(w=>(wordLevel(w)||"own")===key);
+    if(!subset.length)continue;
+    const locked=isAboveCap(key==="own"?null:key);
+    const section=addPart(categoryWordListEl,'div','word-level-group'+(locked?' locked':''));
+    const header=addPart(section,'div','word-level-header');
+    addPart(header,'span','word-level-title',key==='own'?"Свои слова":key);
+    const tally=addPart(header,'span','word-level-count');
+    const update=()=>{
+      const n=subset.filter(w=>!excludedWords.has(w.original)).length;
+      tally.textContent=locked?"Выше уровня "+wordLevelCap:n+" из "+subset.length;
+      refreshTopicCount();
+    };
+    const actions=addPart(header,'span','word-level-actions');
+    for(const [label,enabled] of [["Все",true],["Снять",false]]){
+      const btn=addPart(actions,'button','',label);
+      btn.addEventListener('click',()=>toggleTopicWords(subset,enabled));
+    }
+    const list=addPart(section,'div','word-select-list-inner');
+    subset.forEach(w=>list.appendChild(buildWordRow(w,update)));
+    update();
+  }
+  refreshTopicCount();
+}
+function toggleTopicWords(words,enabled){
+  for(const w of words) {
+    if(enabled)excludedWords.delete(w.original);else excludedWords.add(w.original);
+  }
   saveExcludedWords(excludedWords);
   renderCategoryWordList();
-});
-
-categorySelectNoneBtn.addEventListener("click", () => {
-  const byTheme = wordsByCategory();
-  (byTheme.get(currentCategoryTheme) || []).forEach((w) => excludedWords.add(w.tr));
-  saveExcludedWords(excludedWords);
+}
+wordQuery.addEventListener("input",renderCategoryWordList);
+capPicker.addEventListener("change",()=>{
+  wordLevelCap=capPicker.value;
+  localStorage.setItem(WORD_LEVEL_KEY,wordLevelCap);
   renderCategoryWordList();
 });
+categorySelectAllBtn.addEventListener("click",()=>toggleTopicWords(visibleTopicWords,true));
+categorySelectNoneBtn.addEventListener("click",()=>toggleTopicWords(visibleTopicWords,false));
+function leaveTopic(){
+  currentCategoryTheme=null;
+  categoryPending=false;
+  groupRound=null;
+  renderCatalog();
+  setScreen("catalog");
+  window.scrollTo?.(0,catalogScroll);
+}
+categoryBackBtn.addEventListener("click",leaveTopic);
+categoryDoneBtn.addEventListener("click",leaveTopic);
+categoryNextBtn.addEventListener("click",()=>{
+  const words=topicSelection();
+  if(!words.length)return;
+  groupRound={words,title:selectedGroups.size?[...selectedGroups].join(' · '):themeLabel(currentCategoryTheme)};
+  setScreen("layout");
+});
+catalogNextBtn.addEventListener("click",()=>{
+  groupRound=null;
+  if(!getMahjongDeck().length){
+    catalogGridEl.scrollIntoView?.({block:"start"});
+    topicQuery.placeholder="Выбери тему для игры";
+    return;
+  }
+  setScreen("layout");
+});
 
-categoryBackBtn.addEventListener("click", () => {
-  renderCatalog();
-  setScreen("catalog");
-});
-categoryDoneBtn.addEventListener("click", () => {
-  renderCatalog();
-  setScreen("catalog");
-});
-categoryNextBtn.addEventListener("click", () => setScreen("layout"));
-catalogNextBtn.addEventListener("click", () => setScreen("layout"));
 openAddWordsBtn.addEventListener("click", () => setScreen("add-words"));
 addWordsBackBtn.addEventListener("click", () => {
   renderCatalog();
@@ -1425,7 +1455,8 @@ generateWordsBtn.addEventListener("click", async () => {
   syncLoadedCategories().then(async (n) => {
     if (n > 0) {
       customWords = await getAllCustomWords();
-      renderCatalog();
+      if(document.body.dataset.screen==="category") renderCategoryWordList();
+      else if(document.body.dataset.screen==="catalog") renderCatalog();
     }
   });
 })();
