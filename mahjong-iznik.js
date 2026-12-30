@@ -41,6 +41,7 @@ const Iznik = (() => {
   sheets.forEach((line, sheet) => line.split(' ').forEach((key, cell) => {
     if(key!=='__') pictures.set(key.replace(/_/g,' '), {sheet, cell});
   }));
+  pictures.set('uçmak',{sheet:40,cell:0});
   pictures.set('kukumav',pictures.get('baykuşcuk'));
   pictures.set('frambuaz',pictures.get('ahududu'));
   for(const [alias,original] of [['gökyüzü','gök'],['ırmak','nehir'],['ormanlık','orman'],['güz','sonbahar']]){
@@ -209,17 +210,83 @@ const Iznik = (() => {
   function node(parent,cls){
     const el=document.createElement('span');el.className=cls;parent.appendChild(el);return el
   }
-  const sheetsReady = new Map();
-  function verifySheet(url){
-    if(!sheetsReady.has(url)){
-      sheetsReady.set(url,new Promise(resolve=>{
+  // Границы белых промежутков исходных листов. Размеры рядов отличаются.
+  const rows = [
+    [0,121,237,354,471,600], // 0
+    [0,121,242,352,473,600], // 1
+    [0,124,241,360,477,600], // 2
+    [0,121,242,355,473,600], // 3
+    [0,126,249,365,483,600], // 4
+    [0,120,242,360,471,600], // 5
+    [0,107,218,336,447,555,657,759,864], // 6
+    [0,122,231,343,452,559,668,760,864], // 7
+    [0,108,223,338,445,554,659,760,864], // 8
+    [0,112,230,344,460,565,666,765,864], // 9
+    [0,110,220], // 10
+    [0,110,219,338,457,567,670,769,864], // 11
+    [0,122,247,372,479,606,689,782,864], // 12
+    [0,111,222,337,453,564,669,771,864], // 13
+    [0,101,199,301,400,499,600,700,800], // 14
+    [0,101,200,302,400,501,597,701,800], // 15
+    [0,100,200,303,400,502,600,695,800], // 16
+    [0,105,215,322,411,518,619,715,800], // 17
+    [0,101,202,301,401,503,601,701,800], // 18
+    [0,112,217,325,430,532,625,718,800], // 19
+    [0,102,202,301,401,502,602,700,800], // 20
+    [0,102,199,300,403,503,600,701,800], // 21
+    [0,110,216,318,420,521,618,710,800], // 22
+    [0,104,202,307,415,513,610,704,800], // 23
+    [0,100,201,303,402,501,599,700,800], // 24
+    [0,104,209,313,410,510,603,693,800], // 25
+    [0,104,202,305,410,506,603,707,800], // 26
+    [0,98,198,299,400,501,601,700,800], // 27
+    [0,103,200,301,401,500,599,699,800], // 28
+    [0,103,200,302,400,500,601,700,800], // 29
+    [0,101,200,301,401,500,600,700,800], // 30
+    [0,100,202,301,401,503,598,697,800], // 31
+    [0,105,206,307,412,513,607,703,800], // 32
+    [0,102,201,300,401,500,598,698,800], // 33
+    [0,101,200,299,402,496,600,701,800], // 34
+  ];
+  function tileRect(sheet,cell){
+    if(sheet===40)return [0,0,1,1];
+    const edges=rows[sheet] || [0,100,200,300,400,500,600,700,800];
+    const side=edges.length-1, col=cell%side, row=Math.floor(cell/side);
+    const total=edges[side], unit=total/side;
+    const pad=sheet>=35?1:Math.max(2,Math.round(unit*.032));
+    return [(col*unit+pad)/total,(edges[row]+pad)/total,
+      (unit-2*pad)/total,(edges[row+1]-edges[row]-2*pad)/total];
+  }
+  // Один декодер на одновременные запросы. Не держим все полные листы в памяти.
+  const pendingSheets=new Map();
+  function readSheet(url){
+    if(!pendingSheets.has(url)){
+      const request=new Promise(resolve=>{
         const probe=new Image();
-        probe.onload=()=>resolve(true);
-        probe.onerror=()=>{sheetsReady.delete(url);resolve(false)};
+        probe.onload=()=>resolve(probe);
+        probe.onerror=()=>resolve(null);
         probe.src=url;
-      }));
+      });
+      pendingSheets.set(url,request);
+      request.then(()=>pendingSheets.delete(url));
     }
-    return sheetsReady.get(url);
+    return pendingSheets.get(url);
+  }
+  function paintMiniature(a,src,sheet,cell,large){
+    // На экран передаём только вырезанный фрагмент. Масштаб стола не влияет на обрезку.
+    const canvas=document.createElement('canvas');
+    const size=large?192:104;
+    canvas.width=canvas.height=size;
+    canvas.style.cssText='display:block;width:100%;height:100%';
+    const [left,top,width,height]=tileRect(sheet,cell);
+    const w=src.naturalWidth,h=src.naturalHeight;
+    const sw=width*w,sh=height*h,scale=(size-4)/Math.max(sw,sh);
+    const ctx=canvas.getContext('2d');
+    if(!ctx)return false;
+    ctx.imageSmoothingQuality='high';
+    ctx.drawImage(src,left*w,top*h,sw,sh,(size-sw*scale)/2,(size-sh*scale)/2,sw*scale,sh*scale);
+    a.appendChild(canvas);
+    return true;
   }
   const custom=new Set();
   try { for(const k of JSON.parse(localStorage.getItem("iz-custom")||"[]"))custom.add(k) } catch {}
@@ -255,7 +322,7 @@ const Iznik = (() => {
     'cetvel kalem kalemtıraş kitaplık palet silgi tebeşir yapıştırıcı şövale ataç delgeç '+
     'projeksiyon tarayıcı yazıcı zarf zımba kulaklık makas telefon ampul pil kibrit '+
     'cımbız parfüm ruj tarak bigudi oje koltuk kask dambil madalya dart kano '+
-    'bilezik broş zincir bilardo bowling uçmak öpmek'
+    'bilezik broş zincir bilardo bowling öpmek'
   ).split(' '));
   const shortCaption=new Map(Object.entries({
     'bekletmek':'выдерживать','bırakmak':'оставлять','vücut geliştirmek':'качать мышцы',
@@ -422,34 +489,21 @@ const Iznik = (() => {
     }
     if(pic && !(k==='domuz' && !/свинья|порос/.test(tile.ru))){
       const {sheet,cell}=pic;
-      const cuts={
-        0:[0,251,497,735,982,1254],1:[0,251,504,738,989,1248],4:[0,262,520,762,1007,1254],
-        6:[0,158,318,487,648,804,955,1104,1254],7:[0,164,333,496,655,810,960,1103,1254],
-        8:[0,158,324,491,644,804,955,1104,1254],9:[0,164,334,500,667,820,967,1110,1254],
-        11:[0,159,319,489,663,822,973,1116,1254],
-        12:[0,176,358,540,694,879,999,1135,1254],
-        13:[0,162,321,489,657,818,973,1118,1254]
-      };
-      const side=sheet===10?2:sheet>=6?8:5;
-      const cut=cuts[sheet]||Array.from({length:side+1},(_,i)=>i);
-      const row=Math.floor(cell/side), height=cut[row+1]-cut[row];
       const a=node(el,'iz-art');
       const caption=!large && (captioned.has(k) || (sheet>=15 && !clearArt.has(k)));
       if(caption){
         a.classList.add("iz-art-captioned");
         label(el,shortCaption.get(k)||tile.ru,'ru');
       }
-      const url='assets/iznik/mini-'+sheet+'.webp';
-      a.style.backgroundImage='url("'+url+'")';
-      if(typeof Image!=="undefined") verifySheet(url).then(ok=>{
-        if(ok || !a.isConnected) return;
+      const url='assets/iznik/mini-'+sheet+(sheet>=35?'.jpg':'.webp');
+      if(typeof Image!=="undefined") readSheet(url).then(src=>{
+        if(!a.parentNode)return;
+        if(src && paintMiniature(a,src,sheet,cell,large))return;
         a.remove();
         if(onMissing)onMissing();
         else if(large) el.style.display="none";
         else {if(!caption)label(el,tile.ru,'ru');fit(el)}
       });
-      a.style.backgroundSize=side*100+'% '+100*cut[side]/height+'%';
-      a.style.backgroundPosition=(cell%side)*100/(side-1)+'% '+100*cut[row]/(cut[side]-height)+'%';
       return true;
     }
     if(Object.prototype.hasOwnProperty.call(poses,k)){
@@ -560,7 +614,7 @@ const Iznik = (() => {
       el.textContent=data===true ? "✓ Маджонг доступен без интернета" : "Для загрузки слов и картинок нужен интернет";
       channel.port1.close();
     };
-    sw.controller?.postMessage("iznik-status-v49",[channel.port2]);
+    sw.controller?.postMessage("iznik-status-v50",[channel.port2]);
   }
   return {deck,art,label,fit,fitAll,checkOffline,preferCustom};
 })();
