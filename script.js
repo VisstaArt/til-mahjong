@@ -353,7 +353,7 @@ const LAYER_SHIFT = 7; // px смещения на слой — создаёт �
 
 // У слов без наглядного образа обе стороны пары читаются целиком.
 // Правило приоритетнее старых иконок, уже сохранённых в IndexedDB.
-const textClues = new Set(["kaç","tane","renk","boya","karton","kara"]);
+const textClues = new Set(["kaç","tane","renk","boya","karton","kara","hayvan"]);
 function isTextClue(word) {
   return textClues.has(word.tr) || Object.prototype.hasOwnProperty.call(DIRECTION_LETTERS,word.tr) ||
     (word.theme==="Числительные" && !Object.prototype.hasOwnProperty.call(NUMBER_VALUES,word.tr)) ||
@@ -1082,7 +1082,7 @@ function buildWordRow(w,onChange){
     const caption=addPart(thumb,"span","iz-thumb-caption",w.ru);
     caption.lang="ru";
     const longest=Math.max(...w.ru.split(/[\s-]+/).map(part=>part.length));
-    thumb.classList.toggle("iz-long-caption",longest>7 || w.ru.length>14);
+    thumb.classList.toggle("iz-long-caption",longest>6 || w.ru.length>14);
     choice.classList.add("iz-text-only");
   };
   const showIcon=()=>{
@@ -1097,7 +1097,10 @@ function buildWordRow(w,onChange){
       return;
     }
     if(COLOR_WORDS[w.tr]){thumb.style.background=COLOR_WORDS[w.tr];return}
-    if(typeof Iznik!=="undefined" && Iznik.art(thumb,w,true,textOnly))return;
+    if(typeof Iznik!=="undefined" && Iznik.art(thumb,w,true,textOnly)){
+      if(thumb.querySelector(".iz-trace"))textOnly();
+      return;
+    }
     if(!w.icon)return textOnly();
     const img=addPart(thumb,'img','');
     img.alt="";img.loading="lazy";

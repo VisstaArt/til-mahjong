@@ -11,7 +11,10 @@ const Iznik = (() => {
     'kanarya karga serçe tukan şahin kuş ateş_böceği bit böcek ipek_böceği karınca pire sinek sivrisinek tahta_kurusu uğur_böceği yusufçuk çekirge örümcek akçaağaç biberiye bitki diken fesleğen gövde huş_ağacı karanfil kök menekşe meşe nane orkide papatya sarmaşık sukulent söğüt tomurcuk zambak çam_ağacı çiçek çiçek_yaprağı çınar biber lahana roka yeşil_biber havuç_salatası domates_salatası çalı_fasulye mercimek taze_fasulye sakız_kabağı kapuska semizotu patates_salatası rezene ada ay ağaç bulut buz dal dalga damla',
     'atkı atlet ayakkabı bere bileklik bluz bot boxer ceket cep düğme elbise etek eşofman fermuar fular gömlek gözlük hırka kaban kazak kemer kolye kot kravat kapüşon küpe maske mont pelerin sandalet saç_bandı spor_ayakkabı sweatshirt sırt_çantası takım_elbise tayt taç terlik tişört tunik yağmurluk yüzük çizme çorap önlük şapka şort el_çantası sabahlık düz_ayakkabı topuklu_ayakkabı gece_elbisesi uzun_çorap yelek kasket külotlu_çorap tayyör mayo anorak gecelik pijama erkek_mayosu toka',
     'metro motosiklet otobüs taksi tramvay köprü tünel valiz havalimanı benzin_istasyonu vapur araba_vapuru cankurtaran_yeleği cankurtaran_sandalı trafik_ışığı direksiyon yaya_geçidi lastik akü buji emniyet_kemeri kalkış iniş __ aramak atmak bağlamak açmak beklemek boyamak dokunmak doldurmak duymak duş_almak düşmek fısıldamak bakmak gülümsemek imzalamak izlemek haşlamak kesmek kazanmak korkmak kırmak kızartmak okşamak onarmak pişirmek servis_etmek sevinmek susmak söndürmek sürmek süzmek tadına_bakmak tıraş_olmak utanmak yakalamak yakmak yalanmak yıkamak çalışmak çırpmak',
-    'sardalya __ karides ıstakoz'
+    'sardalya __ karides ıstakoz',
+    'bektaşı_üzümü dut frenk_üzümü ayva kiraz palmiye tohum yaprak bardak blender bulaşık_makinesi buzdolabı bıçak davlumbaz dondurucu folyo fırın fırın_eldiveni fırın_tepsisi hardal kase kaşık kepçe kesme_tahtası kevgir kupa lavabo masa_örtüsü mikrodalga mutfak mutfak_tartısı peçete peçetelik raf rende runner sahan saklama_kabı spatula su_ısıtıcısı süzgeç tabak tahta tava tencere termos tezgâh çatal çekmece çırpıcı ölçü_kabı küçük_ekmek şişe sürahi kül_tablası yarım_şişe fincan_tabağı fincan kürdan pantolon palto spor_ceket bone tenis_ayakkabısı',
+    'abajur apartman balkon battaniye duvar dış_kapı halı kanepe kapak kapı kilim klima komodin koridor lamba masa merdiven oturma_odası pencere perde sandalye sehpa tablo vazo yatak yatak_başlığı yatak_odası yorgan zemin çatı ütü şilte ayna banyo bornoz deterjan diş_macunu duş duş_perdesi duşakabin havlu küvet musluk paspas rezervuar sabun sünger tartı tuvalet_kağıdı tıraş_bıçağı çamaşır_makinesi çamaşır_sepeti çöp_kovası şampuan diş_fırçası manikür_takımı_(pilo) deri ipek kadife keten pamuk yün blucin_kumaşı dantel',
+    'kıyafet takım erkek_elbisesi kösele_tabanlı kauçuk_tabanlı fanila iç_çamaşırı külot sütyen çarşaf erkek_külotu bayan_külotu korse çorap_(kadın) erkek_çorabı süet kauçuk kumaş fitilli_kadife havlu_kumaş saten şifon numara iki_yataklı oda yastık_kılıfı yatak_takımı yatak_örtüsü denize_bakan aseton leke_çıkarıcı yumuşatıcı bagaj biniş_kartı fren istasyon kaza park_yeri trafik yakıt yol kamara güverte deniz_otobüsü ehliyet hız_sınırı kavşak plaka vites çekici cam_sileceği yedek_lastiği tekerlek yağ_(motor) motor radyatör karbüratör harita güneş dağ gökkuşağı yanardağ şelale şimşek'
   ];
   const pictures = new Map();
   sheets.forEach((line, sheet) => line.split(' ').forEach((key, cell) => {
@@ -124,6 +127,16 @@ const Iznik = (() => {
     custom.add(lower(tr));
     localStorage.setItem("iz-custom",JSON.stringify([...custom]));
   }
+  // Эти понятия трудно различить на маленьком рисунке без подписи.
+  const captioned = new Set([
+    'vişne','kiraz','dut','böğürtlen','frenk üzümü','yaban mersini',
+    'kupa','fincan','tabak','fincan tabağı','tava','sahan','tezgâh',
+    'halı','kilim','lamba','abajur','kapı','dış kapı','banyo','küvet',
+    'ipek','kadife','keten','deri','pamuk','yün','dantel','blucin kumaşı',
+    'süet','kauçuk','kumaş','fitilli kadife','havlu kumaş','saten','şifon',
+    'takım','kıyafet','fanila','iç çamaşırı','çarşaf','numara','oda','yatak örtüsü',
+    'aseton','leke çıkarıcı','yumuşatıcı','plaka','vites','yakıt','trafik','kaza'
+  ]);
   function art(el,tile,large=false,onMissing){
     const k=lower(tile.tr),pic=pictures.get(k);
     if(tile.icon && custom.has(k))return false;
@@ -132,12 +145,20 @@ const Iznik = (() => {
       const cuts={
         0:[0,251,497,735,982,1254],1:[0,251,504,738,989,1248],4:[0,262,520,762,1007,1254],
         6:[0,158,318,487,648,804,955,1104,1254],7:[0,164,333,496,655,810,960,1103,1254],
-        8:[0,158,324,491,644,804,955,1104,1254],9:[0,164,334,500,667,820,967,1110,1254]
+        8:[0,158,324,491,644,804,955,1104,1254],9:[0,164,334,500,667,820,967,1110,1254],
+        11:[0,159,319,489,663,822,973,1116,1254],
+        12:[0,176,358,540,694,879,999,1135,1254],
+        13:[0,162,321,489,657,818,973,1118,1254]
       };
       const side=sheet===10?2:sheet>=6?8:5;
-      const cut=cuts[sheet]||[0,1,2,3,4,5];
+      const cut=cuts[sheet]||Array.from({length:side+1},(_,i)=>i);
       const row=Math.floor(cell/side), height=cut[row+1]-cut[row];
       const a=node(el,'iz-art');
+      const caption=!large && captioned.has(k);
+      if(caption){
+        a.classList.add("iz-art-captioned");
+        label(el,tile.ru,'ru');
+      }
       const url='assets/iznik/mini-'+sheet+'.webp';
       a.style.backgroundImage='url("'+url+'")';
       if(typeof Image!=="undefined") verifySheet(url).then(ok=>{
@@ -145,7 +166,7 @@ const Iznik = (() => {
         a.remove();
         if(onMissing)onMissing();
         else if(large) el.style.display="none";
-        else {label(el,tile.ru,'ru');fit(el)}
+        else {if(!caption)label(el,tile.ru,'ru');fit(el)}
       });
       a.style.backgroundSize=side*100+'% '+100*cut[side]/height+'%';
       a.style.backgroundPosition=(cell%side)*100/(side-1)+'% '+100*cut[row]/(cut[side]-height)+'%';
@@ -172,7 +193,7 @@ const Iznik = (() => {
   function fit(el){
     const label=el.querySelector('.iz-label');
     if(!label)return;
-    const max=el.querySelector('.iz-trace')?43:62;
+    const max=el.querySelector('.iz-art-captioned')?27:el.querySelector('.iz-trace')?43:62;
     let size=parseFloat(label.style.fontSize);
     while(size>7.5&&(label.scrollHeight>max||label.scrollWidth>54)){
       size=Math.max(7.5,size-.5);label.style.fontSize=size+'px'
@@ -203,7 +224,7 @@ const Iznik = (() => {
       el.textContent=data===true ? "✓ Маджонг доступен без интернета" : "Для загрузки слов и картинок нужен интернет";
       channel.port1.close();
     };
-    sw.controller?.postMessage("iznik-status-v43",[channel.port2]);
+    sw.controller?.postMessage("iznik-status-v44",[channel.port2]);
   }
   return {deck,art,label,fit,checkOffline,preferCustom};
 })();
