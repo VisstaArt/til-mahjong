@@ -2469,10 +2469,11 @@ body[data-screen="game"] {background:#061d2a}
 :is(#screen-game,#screen-category,#match-popup) .tile.has-icon img {width:52px;height:56px;object-fit:contain;border-radius:6px}
 :is(#screen-game,#screen-category,#match-popup) .tile.svg-icon img {width:50px;height:50px}
 .iz-art {display:block;clip-path:inset(1.5%);width:52px;height:52px;flex:none;background-repeat:no-repeat;mix-blend-mode:multiply}
-.iz-label {display:block;flex:none;width:54px;text-align:center;line-height:1.08;letter-spacing:-.3px;overflow-wrap:normal;hyphens:none;word-break:normal}
+.iz-label {display:block;flex:none;width:54px;text-align:center;line-height:1.08;letter-spacing:-.3px;overflow-wrap:normal;-webkit-hyphens:manual;hyphens:manual;word-break:normal;text-wrap:balance;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :is(#screen-game,#screen-category,#match-popup) .type-image .iz-label {color:#703d27}
 .iz-trace {display:block;width:43px;line-height:0;margin-bottom:1px}
 :is(#screen-game,#screen-category,#match-popup) .iz-art-captioned{width:34px;height:34px;margin-top:5px;margin-bottom:2px}
+:is(#screen-game,#screen-category,#match-popup) .iz-art-captioned.iz-compact{width:22px;height:22px}
 :is(#screen-game,#screen-category,#match-popup) .iz-art-captioned + .iz-label{font-weight:650;line-height:1.03}
 .iz-art svg,.iz-trace svg {width:100%;height:auto}
 body[data-screen="game"] #match-popup {z-index:10010;background:#041a232e}

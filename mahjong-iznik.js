@@ -14,7 +14,8 @@ const Iznik = (() => {
     'sardalya __ karides ıstakoz',
     'bektaşı_üzümü dut frenk_üzümü ayva kiraz palmiye tohum yaprak bardak blender bulaşık_makinesi buzdolabı bıçak davlumbaz dondurucu folyo fırın fırın_eldiveni fırın_tepsisi hardal kase kaşık kepçe kesme_tahtası kevgir kupa lavabo masa_örtüsü mikrodalga mutfak mutfak_tartısı peçete peçetelik raf rende runner sahan saklama_kabı spatula su_ısıtıcısı süzgeç tabak tahta tava tencere termos tezgâh çatal çekmece çırpıcı ölçü_kabı küçük_ekmek şişe sürahi kül_tablası yarım_şişe fincan_tabağı fincan kürdan pantolon palto spor_ceket bone tenis_ayakkabısı',
     'abajur apartman balkon battaniye duvar dış_kapı halı kanepe kapak kapı kilim klima komodin koridor lamba masa merdiven oturma_odası pencere perde sandalye sehpa tablo vazo yatak yatak_başlığı yatak_odası yorgan zemin çatı ütü şilte ayna banyo bornoz deterjan diş_macunu duş duş_perdesi duşakabin havlu küvet musluk paspas rezervuar sabun sünger tartı tuvalet_kağıdı tıraş_bıçağı çamaşır_makinesi çamaşır_sepeti çöp_kovası şampuan diş_fırçası manikür_takımı_(pilo) deri ipek kadife keten pamuk yün blucin_kumaşı dantel',
-    'kıyafet takım erkek_elbisesi kösele_tabanlı kauçuk_tabanlı fanila iç_çamaşırı külot sütyen çarşaf erkek_külotu bayan_külotu korse çorap_(kadın) erkek_çorabı süet kauçuk kumaş fitilli_kadife havlu_kumaş saten şifon numara iki_yataklı oda yastık_kılıfı yatak_takımı yatak_örtüsü denize_bakan aseton leke_çıkarıcı yumuşatıcı bagaj biniş_kartı fren istasyon kaza park_yeri trafik yakıt yol kamara güverte deniz_otobüsü ehliyet hız_sınırı kavşak plaka vites çekici cam_sileceği yedek_lastiği tekerlek yağ_(motor) motor radyatör karbüratör harita güneş dağ gökkuşağı yanardağ şelale şimşek'
+    'kıyafet takım erkek_elbisesi kösele_tabanlı kauçuk_tabanlı fanila iç_çamaşırı külot sütyen çarşaf erkek_külotu bayan_külotu korse çorap_(kadın) erkek_çorabı süet kauçuk kumaş fitilli_kadife havlu_kumaş saten şifon numara iki_yataklı oda yastık_kılıfı yatak_takımı yatak_örtüsü denize_bakan aseton leke_çıkarıcı yumuşatıcı bagaj biniş_kartı fren istasyon kaza park_yeri trafik yakıt yol kamara güverte deniz_otobüsü ehliyet hız_sınırı kavşak plaka vites çekici cam_sileceği yedek_lastiği tekerlek yağ_(motor) motor radyatör karbüratör harita güneş dağ gökkuşağı yanardağ şelale şimşek',
+    'gök gölge yıldız ışık bulutlu donmak gök_gürültüsü güneşli kar karlı rüzgar rüzgarlı sağanak_yağmur sis sisli soğuk yağmak yağmur yağmurlu don deprem fırtına gayzer heyelan hortum kasırga kuraklık sel ilkbahar yaz sonbahar kış mevsim deniz kum okyanus plaj sahil nehir göl orman tarla toprak vadi çöl kır zeytinlik çalı çim çimen ot doğa durak otobüs_durağı gemi hız şerit radar arıza vites_kutusu vantilatör_kayışı tavan nevresim vize'
   ];
   const pictures = new Map();
   sheets.forEach((line, sheet) => line.split(' ').forEach((key, cell) => {
@@ -22,6 +23,9 @@ const Iznik = (() => {
   }));
   pictures.set('kukumav',pictures.get('baykuşcuk'));
   pictures.set('frambuaz',pictures.get('ahududu'));
+  for(const [alias,original] of [['gökyüzü','gök'],['ırmak','nehir'],['ormanlık','orman'],['güz','sonbahar']]){
+    pictures.set(alias,pictures.get(original));
+  }
   const lower = s => s.trim().normalize('NFC').toLocaleLowerCase('tr-TR');
   // Проверенные формы. Не срезаем -lar и -ler у произвольных слов (например fular).
   const forms = new Map([
@@ -54,6 +58,7 @@ const Iznik = (() => {
   const corrections = new Map([['yemek','еда / есть'],['kavun','дыня'],['yiyecek','еда'],['tadım','дегустация'],
     ['kivi','киви'],['beyaz lahana','белокочанная капуста'],['çay','чай'],['saat','часы, час']]);
   const fixes={
+    'çim':['травa','трава'],
     'leylek':['журавль','аист'],'sürü':['сарая','стадо'],'yengeç':['рак','краб'],
     'sıçan':['крыса, мышь','крыса'],'mürekkep balığı':['кальмар','каракатица'],
     'ardıç kuşu':['сойка','дрозд'],'şahin':['сокол','канюк'],'kızmak':['злить','сердиться'],
@@ -129,6 +134,12 @@ const Iznik = (() => {
   }
   // Эти понятия трудно различить на маленьком рисунке без подписи.
   const captioned = new Set([
+    'gök','gökyüzü','gölge','ışık','bulutlu','donmak','gök gürültüsü','güneşli',
+    'kar','karlı','rüzgar','rüzgarlı','sağanak yağmur','sis','sisli','soğuk',
+    'yağmak','yağmur','yağmurlu','don','deprem','fırtına','heyelan','hortum','kasırga',
+    'kuraklık','sel','ilkbahar','yaz','sonbahar','güz','kış','mevsim','deniz','okyanus',
+    'plaj','sahil','tarla','toprak','kır','zeytinlik','çim','çimen','ot','doğa',
+    'durak','otobüs durağı','hız','şerit','arıza','vites kutusu','vantilatör kayışı','tavan','nevresim','vize',
     'vişne','kiraz','dut','böğürtlen','frenk üzümü','yaban mersini',
     'kupa','fincan','tabak','fincan tabağı','tava','sahan','tezgâh',
     'halı','kilim','lamba','abajur','kapı','dış kapı','banyo','küvet',
@@ -185,30 +196,73 @@ const Iznik = (() => {
     }
     return false;
   }
+  // Мягкие переносы добавляются только в подпись. Словарь, поиск, пары и озвучка
+  // получают исходное слово. На телефоне системных словарей переносов может не быть.
+  const breaks = new Map([
+    "мно-же-ство","мень-ше","боль-ше","коли-чество","сколь-ко","немно-го",
+    "кото-рый","сле-ду-ю-щий","ще-пот-ка","упа-ков-ка","шту-ка","кар-тон",
+    "че-ло-век","дей-ствие","чув-ство-вать","транс-порт","ис-кус-ство"
+  ].map(s=>[s.replace(/-/g,""),s]));
+  function wrapWord(word,lang){
+    if(word.length<5)return word;
+    const letters=word.toLocaleLowerCase(lang);
+    const preferred=breaks.get(letters);
+    const points=[];
+    if(preferred){
+      let p=0;
+      for(const part of preferred.split("-").slice(0,-1))points.push(p+=part.length);
+    }else{
+      const vowels=lang==="tr"?/[aeıioöuü]/g:/[аеёиоуыэюя]/g;
+      const positions=Array.from(letters.matchAll(vowels),m=>m.index);
+      for(let i=1;i<positions.length;i++){
+        const left=positions[i-1],right=positions[i];
+        // В турецком последняя согласная перед гласной начинает новый слог.
+        let p=Math.max(left+1,right-1);
+        if(lang==="ru" && /[йьъ]/.test(letters[p]))p++;
+        if(p>=2 && p<=word.length-2)points.push(p);
+      }
+    }
+    for(const p of points.reverse())word=word.slice(0,p)+"\u00ad"+word.slice(p);
+    return word;
+  }
   function label(el,word,lang){
     const span=node(el,'iz-label');
     span.textContent=word;span.lang=lang;
-    span.style.fontSize=Math.max(9,Math.min(lang==='tr'?15:13,90/Math.max(...word.split(/\s+/).map(w=>w.length)),300/word.length))+'px';
+    span.style.fontSize="16px";
   }
-  // Сначала измеряем весь набор, потом меняем только размер надписей.
-  // Ширина и высота одинаковы в списке и на игровом поле до масштабирования.
+  // Одинаковые замеры до масштабирования стола. Сначала используем высоту кости,
+  // затем уменьшаем только те подписи, которые по-прежнему не помещаются.
   function fitAll(elements){
     let labels=[];
     for(const el of elements){
       const text=el.querySelector('.iz-label');
       if(!text)continue;
-      const max=el.querySelector('.iz-art-captioned')?26:el.querySelector('.iz-trace')?41:60;
-      labels.push({text,max});
+      const picture=el.querySelector('.iz-art-captioned');
+      const max=picture?26:el.querySelector('.iz-trace')?41:60;
+      const word=text.textContent.replace(/\u00ad/g,"");
+      if(text.textContent!==word)text.textContent=word;
+      text.style.overflowWrap="normal";
+      text.style.fontSize=(max===26?13:16)+"px";
+      labels.push({text,max,word,picture});
     }
-    for(let step=0;step<18 && labels.length;step++){
-      labels=labels.filter(({text,max})=>text.scrollHeight>max||text.scrollWidth>54);
-      for(const {text} of labels){
+    const overflows=({text,max})=>text.scrollHeight>max||text.scrollWidth>54;
+    labels=labels.filter(overflows);
+    for(const {text,word} of labels){
+      text.textContent=word.replace(/[а-яё]+|[a-zçğıöşüİ]+/giu,w=>wrapWord(w,text.lang));
+    }
+    for(let step=0;step<23 && labels.length;step++){
+      labels=labels.filter(overflows);
+      for(const item of labels){
+        const {text,picture}=item;
         const size=parseFloat(text.style.fontSize);
-        if(size>8)text.style.fontSize=Math.max(8,size-.5)+'px';
-        else if(text.style.overflowWrap!=="anywhere"){
+        if(size<=11 && picture && item.max===26){
+          picture.classList.add("iz-compact");
+          item.max=38;
+        }else if(size<=10 && text.style.overflowWrap!=="anywhere"){
           text.style.overflowWrap="anywhere";
-          text.style.hyphens="auto";
-        } else if(size>6.5) text.style.fontSize=(size-.5)+'px';
+        }else if(size>6){
+          text.style.fontSize=(size-.5)+"px";
+        }
       }
     }
   }
@@ -237,7 +291,7 @@ const Iznik = (() => {
       el.textContent=data===true ? "✓ Маджонг доступен без интернета" : "Для загрузки слов и картинок нужен интернет";
       channel.port1.close();
     };
-    sw.controller?.postMessage("iznik-status-v45",[channel.port2]);
+    sw.controller?.postMessage("iznik-status-v46",[channel.port2]);
   }
   return {deck,art,label,fit,fitAll,checkOffline,preferCustom};
 })();
