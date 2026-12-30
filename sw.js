@@ -6,13 +6,14 @@
 // Чтобы приложение работало без интернета целиком, при установке кладём в кеш не
 // только код, но и все данные (слова, фразы, диалоги, грамматику) — списки файлов
 // берём из их manifest.json, так что новые темы попадают в кеш сами.
-const CACHE_NAME = "til-mahjong-v52";
+const CACHE_NAME = "til-mahjong-v53";
 
 const IZ_ART = Array.from({ length: 35 }, (_, i) => `./assets/iznik/mini-${i}.webp`);
 for(let i=35;i<40;i++) IZ_ART.push(`./assets/iznik/mini-${i}.jpg`);
 IZ_ART.push("./assets/iznik/mini-40.jpg");
 const WORD_MANIFEST = "./assets/words/manifest.json";
-const wordFiles = topics => ["./assets/words/levels.json", ...topics.map(t => `./assets/words/${t.slug}.json`)];
+const WORD_LEVELS = "./assets/words/levels.json";
+const wordFiles = topics => [WORD_LEVELS, ...topics.map(t => `./assets/words/${t.slug}.json`)];
 const APP_SHELL = [
   "./mahjong-iznik.js",
   "./mahjong-topics.js",
@@ -71,7 +72,8 @@ async function cacheWords(cache) {
   const files = wordFiles(topics);
   for (let i = 0; i < files.length; i += 5) {
     await Promise.all(files.slice(i, i + 5).map(async url => {
-      const saved = await caches.match(url);
+      // При переразметке меняются только уровни. Не переносим старую таблицу.
+      const saved = url === WORD_LEVELS ? null : await caches.match(url);
       if (saved?.ok) await cache.put(url, saved);
       else await cache.add(reload(url));
     }));
@@ -79,7 +81,7 @@ async function cacheWords(cache) {
 }
 
 self.addEventListener("message", event => {
-  if (event.data !== "iznik-status-v52" || !event.ports[0]) return;
+  if (event.data !== "iznik-status-v53" || !event.ports[0]) return;
   const reply = ok => event.ports[0].postMessage(ok);
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
