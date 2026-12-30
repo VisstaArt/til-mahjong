@@ -2583,11 +2583,27 @@ body:is([data-screen="catalog"],[data-screen="category"],[data-screen="layout"])
 .iz-choice .row-text{min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}
 .iz-choice .row-text b{color:#fff0cd;font-size:16px}
 .iz-choice .row-text small{color:#c8dede;font-size:14px}
-.iz-choice.iz-text-only .row-text{
-  border-left:2px solid #ceab6e;padding:4px 0 4px 10px;min-height:50px;align-content:center
+/* Если иллюстрации нет, перевод занимает её место на костяшке. */
+.iz-choice.iz-text-only .row-thumb,
+body[data-screen="game"] .match-card .match-icon.iz-no-art ~ .match-ru{
+  position:relative;background:linear-gradient(135deg,#fffdf4,#fff6df 68%,#f3dfbb);
+  color:#703d27;border:1px solid #f8e4be;border-radius:8px;
+  box-shadow:inset 0 0 0 2px #fff9eb,inset 0 0 0 3px #d5b985a8,0 2px #bd8d51,0 3px #79522e;
+  text-align:center;opacity:1
 }
-.iz-choice.iz-text-only .row-text small{color:#e0f0ef}
-.iz-choice:has(input:not(:checked)) .row-text{opacity:.6}
+.iz-choice.iz-text-only .row-thumb{
+  width:66px;min-height:56px;height:auto;padding:8px 5px;overflow:visible;
+  font:650 13px/1.16 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  letter-spacing:-.25px;grid-template-columns:minmax(0,1fr)
+}
+.iz-choice.iz-text-only .row-thumb.iz-long-caption{width:78px;font-size:11.5px}
+.iz-thumb-caption{max-width:100%;hyphens:auto;overflow-wrap:anywhere;text-wrap:balance}
+.iz-choice.iz-text-only .row-text small{display:none}
+.iz-choice:has(input:not(:checked)) :is(.row-text,.row-thumb){opacity:.65}
+body[data-screen="game"] .match-card .match-icon.iz-no-art ~ .match-ru{
+  width:fit-content;min-width:86px;min-height:58px;display:grid;align-items:center;
+  max-width:100%;margin:10px auto 5px;padding:10px 14px;font-weight:650
+}
 #screen-category .iz-say,#screen-category .iz-stage {background:#123f47;min-height:34px;min-width:32px;border-radius:8px;color:#ffdb91;opacity:1;font-size:13px;padding:4px 7px}
 #screen-category .iz-say {color:#b5ece8;font-size:19px}
 #screen-category .iz-stage.mastered {color:#ffdc92;font-size:18px}

@@ -124,7 +124,7 @@ const Iznik = (() => {
     custom.add(lower(tr));
     localStorage.setItem("iz-custom",JSON.stringify([...custom]));
   }
-  function art(el,tile,large=false){
+  function art(el,tile,large=false,onMissing){
     const k=lower(tile.tr),pic=pictures.get(k);
     if(tile.icon && custom.has(k))return false;
     if(pic && !(k==='domuz' && !/свинья|порос/.test(tile.ru))){
@@ -143,7 +143,8 @@ const Iznik = (() => {
       if(typeof Image!=="undefined") verifySheet(url).then(ok=>{
         if(ok || !a.isConnected) return;
         a.remove();
-        if(large) el.style.display="none";
+        if(onMissing)onMissing();
+        else if(large) el.style.display="none";
         else {label(el,tile.ru,'ru');fit(el)}
       });
       a.style.backgroundSize=side*100+'% '+100*cut[side]/height+'%';
@@ -202,7 +203,7 @@ const Iznik = (() => {
       el.textContent=data===true ? "✓ Маджонг доступен без интернета" : "Для загрузки слов и картинок нужен интернет";
       channel.port1.close();
     };
-    sw.controller?.postMessage("iznik-status-v42",[channel.port2]);
+    sw.controller?.postMessage("iznik-status-v43",[channel.port2]);
   }
   return {deck,art,label,fit,checkOffline,preferCustom};
 })();

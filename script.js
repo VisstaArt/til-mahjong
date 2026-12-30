@@ -376,27 +376,29 @@ function renderIcon(container, tile) {
   container.innerHTML = "";
   container.classList.remove("svg-icon");
   container.style.background = "";
-  // Карточка совпадения уже содержит обе полные подписи.
-  container.style.display = "none";
-  if (isTextClue(tile)) return;
-  container.style.display = "";
+  // При отсутствии картинки сам перевод оформляется как костяшка.
+  const useText=()=>{
+    container.style.display="none";
+    container.classList.add("iz-no-art");
+  };
+  container.classList.remove("iz-no-art");
+  container.style.display="";
+  if (isTextClue(tile)) return useText();
   if (numberClue(container,tile)) return;
   if (COLOR_WORDS[tile.tr]) {
     container.style.background = COLOR_WORDS[tile.tr];
     return;
   }
-  if (typeof Iznik!=="undefined" && Iznik.art(container,tile,true)) return;
+  if (typeof Iznik!=="undefined" && Iznik.art(container,tile,true,useText)) return;
   const src = tile.icon;
-  if (!src) {
-    container.style.display = "none";
-    return;
-  }
+  if (!src) return useText();
   if (src.startsWith("data:image/svg+xml") || src.endsWith(".svg")) {
     container.classList.add("svg-icon");
   }
   const img = document.createElement("img");
   img.src = src;
   img.alt = tile.tr;
+  img.onerror=()=>{if(img.parentNode===container)useText()};
   container.appendChild(img);
 }
 
@@ -1076,12 +1078,17 @@ function buildWordRow(w,onChange){
   });
   const thumb=addPart(choice,'span','row-thumb');
   const textOnly=()=>{
-    thumb.hidden=true;
+    thumb.replaceChildren();
+    const caption=addPart(thumb,"span","iz-thumb-caption",w.ru);
+    caption.lang="ru";
+    const longest=Math.max(...w.ru.split(/[\s-]+/).map(part=>part.length));
+    thumb.classList.toggle("iz-long-caption",longest>7 || w.ru.length>14);
     choice.classList.add("iz-text-only");
   };
   const showIcon=()=>{
     thumb.innerHTML="";
-    thumb.hidden=false;
+    thumb.classList.remove("iz-long-caption","iz-digit-thumb");
+    thumb.style.display="";
     thumb.style.background="";
     choice.classList.remove("iz-text-only");
     if(isTextClue(w))return textOnly();
@@ -1090,10 +1097,12 @@ function buildWordRow(w,onChange){
       return;
     }
     if(COLOR_WORDS[w.tr]){thumb.style.background=COLOR_WORDS[w.tr];return}
-    if(typeof Iznik!=="undefined" && Iznik.art(thumb,w,true))return;
+    if(typeof Iznik!=="undefined" && Iznik.art(thumb,w,true,textOnly))return;
     if(!w.icon)return textOnly();
     const img=addPart(thumb,'img','');
-    img.alt="";img.loading="lazy";img.onerror=textOnly;img.src=w.icon;
+    img.alt="";img.loading="lazy";
+    img.onerror=()=>{if(thumb.children[0]===img)textOnly()};
+    img.src=w.icon;
   };
   showIcon();
   const text=addPart(choice,'span','row-text');
