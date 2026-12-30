@@ -15,7 +15,17 @@ const Iznik = (() => {
     'bektaşı_üzümü dut frenk_üzümü ayva kiraz palmiye tohum yaprak bardak blender bulaşık_makinesi buzdolabı bıçak davlumbaz dondurucu folyo fırın fırın_eldiveni fırın_tepsisi hardal kase kaşık kepçe kesme_tahtası kevgir kupa lavabo masa_örtüsü mikrodalga mutfak mutfak_tartısı peçete peçetelik raf rende runner sahan saklama_kabı spatula su_ısıtıcısı süzgeç tabak tahta tava tencere termos tezgâh çatal çekmece çırpıcı ölçü_kabı küçük_ekmek şişe sürahi kül_tablası yarım_şişe fincan_tabağı fincan kürdan pantolon palto spor_ceket bone tenis_ayakkabısı',
     'abajur apartman balkon battaniye duvar dış_kapı halı kanepe kapak kapı kilim klima komodin koridor lamba masa merdiven oturma_odası pencere perde sandalye sehpa tablo vazo yatak yatak_başlığı yatak_odası yorgan zemin çatı ütü şilte ayna banyo bornoz deterjan diş_macunu duş duş_perdesi duşakabin havlu küvet musluk paspas rezervuar sabun sünger tartı tuvalet_kağıdı tıraş_bıçağı çamaşır_makinesi çamaşır_sepeti çöp_kovası şampuan diş_fırçası manikür_takımı_(pilo) deri ipek kadife keten pamuk yün blucin_kumaşı dantel',
     'kıyafet takım erkek_elbisesi kösele_tabanlı kauçuk_tabanlı fanila iç_çamaşırı külot sütyen çarşaf erkek_külotu bayan_külotu korse çorap_(kadın) erkek_çorabı süet kauçuk kumaş fitilli_kadife havlu_kumaş saten şifon numara iki_yataklı oda yastık_kılıfı yatak_takımı yatak_örtüsü denize_bakan aseton leke_çıkarıcı yumuşatıcı bagaj biniş_kartı fren istasyon kaza park_yeri trafik yakıt yol kamara güverte deniz_otobüsü ehliyet hız_sınırı kavşak plaka vites çekici cam_sileceği yedek_lastiği tekerlek yağ_(motor) motor radyatör karbüratör harita güneş dağ gökkuşağı yanardağ şelale şimşek',
-    'gök gölge yıldız ışık bulutlu donmak gök_gürültüsü güneşli kar karlı rüzgar rüzgarlı sağanak_yağmur sis sisli soğuk yağmak yağmur yağmurlu don deprem fırtına gayzer heyelan hortum kasırga kuraklık sel ilkbahar yaz sonbahar kış mevsim deniz kum okyanus plaj sahil nehir göl orman tarla toprak vadi çöl kır zeytinlik çalı çim çimen ot doğa durak otobüs_durağı gemi hız şerit radar arıza vites_kutusu vantilatör_kayışı tavan nevresim vize'
+    'gök gölge yıldız ışık bulutlu donmak gök_gürültüsü güneşli kar karlı rüzgar rüzgarlı sağanak_yağmur sis sisli soğuk yağmak yağmur yağmurlu don deprem fırtına gayzer heyelan hortum kasırga kuraklık sel ilkbahar yaz sonbahar kış mevsim deniz kum okyanus plaj sahil nehir göl orman tarla toprak vadi çöl kır zeytinlik çalı çim çimen ot doğa durak otobüs_durağı gemi hız şerit radar arıza vites_kutusu vantilatör_kayışı tavan nevresim vize',
+    'antep_fıstığı badem ceviz fındık kaju kestane makademya pekan_cevizi yer_fıstığı arpa bulgur buğday kinoa kırmızı_mercimek mısır nohut pilav pirinç yeşil_mercimek yulaf çavdar ayran ayçiçek_yağı beyaz_peynir kaşar_peyniri krema lor_peyniri süt tereyağı yoğurt yumurta zeytin zeytinyağı baharat karabiber kekik kimyon kişniş köri maydanoz reyhan safran sumak tarçın toz_biber tuz yenibahar zencefil zerdeçal un şeker reçel pekmez sirke sos tahin taze_soğan çekirdek marmelat turşu yeşil_zeytin susam_yağı pazı kırmızı_biber',
+    'balık_fileto biftek dana_eti deniz_ürünü domuz_eti et hindi_eti jambon kebap kuzu_eti köfte kıyma pirzola salam sosis sucuk tandır tavuk_şiş tas_kebap dana_pirzola ciğer böbrek sığır_eti_kızartma fileto dil_(yemek) ançüez tuzlanmış_domuz_eti havyar kılıç_balığı_füme som_balığı_füme yılan_balığı_füme pavurya börek hamburger kahvaltı kek makarna pasta patates_püresi salata çorba jambon_ve_yumurta rafadan_yumurta katı_yumurta kabuksuz_haşlanmış_yumurta haşlanmış_yumurta omlet mantarlı_omlet yeşillikli_omlet peynirli_omlet ispanaklı_omlet tavada_yumurta patlıcan_salatası yeşillikli_börek patatesli_börek mantı kıymalı_börek gözleme bezelye_çorbası tavuk_suyu soğan_çorbası mercimek_çorbası domates_çorbası sebze_çorbası',
+    'bira bitki_çayı bitter_çikolata enerji_içeceği gazlı_içecek maden_suyu meyve_suyu smoothie soda su tonik ısırgan_suyu şampanya şarap greyfurt_suyu komposto kahveli_pasta krem_karamel bademli_kurabiye şurupla_karıştırılmış_süt dondurma fındıklı_pasta kadın_göbeği_tatlısı muhallebi erikli_pasta sufle pеynir_pastası turta baharatlı_pasta elmalı_pasta meyve_salatası meyveli_turta krem_şokola portakal_suyu konyak vermut beyaz_(şarap) köpüklü_(şarap) kırmızı_(şarap) viski votka cin-tonik likör limonata elma_suyu porto rom elma_şarabı buzlu_çay sütlü_kakao çay_limonlu sütlü_(çay) menü hesap paket_servis kuver bahşiş çay_demlemek patates_çorbası pirinç_çorbası mısır_çorbası havuç_çorbası peynir_çorbası un_çorbası',
+    'akrilik_boya cetvel defter eskiz eskiz_defteri günlük heykel kalem kalem_kutusu kalemlik kalemtıraş kantin kağıt keçeli_kalem kitaplık kolaj konferans_salonu kırtasiye laboratuvar manzara mezuniyet müzik natürmort not okul_çantası palet pastel_boya portre resim silgi sulu_boya sınıf sıra tahta_kalemi tebeşir tuval yapıştırıcı yağlı_boya şövale mektup_zarfı boya_kutusu kartpostal seloteyp __ tükenmez_kalem dolmakalem bloknot oyun_kağıdı arşiv askılık ataç beyaz_tahta delgeç dizüstü_bilgisayar dosya dosya_dolabı düzeltme_bandı flipchart fosforlu_kalem fotokopi_makinesi harici_disk hesap_makinesi kablo kartvizit',
+    'klasör klips koltuk lazer_işaretçi mürekkep pano projeksiyon raptiye resepsiyon sunum tarayıcı toplantı_odası usb_bellek uzatma_kablosu yapışkan_not yazıcı zarf zımba uçak_postası arı_kovanı __ bilet bilgisayar cep_telefonu kargo kimlik kulaklık kum_havuzu kutu makas mektup pasaport posta_kutusu pul sahne taş telefon torba yangın çöp_kutusu video_kaseti boş_kaset video_(cihaz) hoparlör ampul oto_radyosu teyp sigorta_(elektrik) adaptör portatif_televizyon radyo pil pil_şarj_aleti hafıza_kartı objektif __ usb_kablo kibrit kova_(oyuncak) oyuncak_araba oyuncak_bebek kürek_(oyuncak) deniz_topu boyama_kitabı',
+    'allık ayak_kremi aydınlatıcı banyo_tuzu bronzer cımbız deodorant dudak_balzamı dudak_parlatıcısı duş_jeli düzleştirici el_kremi epilatör eyeliner fondöten fırça göz_farı göz_kremi güneş_kremi kapatıcı kaş_jeli kaş_kalemi kil_maskesi köpük makyaj_bazı makyaj_fırçası makyaj_sabitleyici makyaj_süngeri maskara maşa micellar_su nemlendirici parfüm peeling pudra ruj saç_kremi saç_kurutma_makinesi saç_spreyi saç_tokası serum takma_tırnak tarak temizleme_jeli törpü tıraş_makinesi tırnak_makası vücut_losyonu vücut_yağı yüz_kremi yüz_maskesi saç_fırçası bigudi göz_kalemi tıraş_kremi saç_boyası tıraş_fırçası manikür fönleme perma oje makyaj vücut_spreyi kuru_şampuan',
+    'akik ametist kehribar mücevher oniks opal safir topaz turkuaz yakut yeşim zirkon zümrüt gümüş bakır bronz bilezik broş iğne_(mücevher) kravat_iğnesi kesme_cam kol_düğmesi nişan_yüzüğü alyans_yüzük gümüş_çatal_bıçak_kaşık kristal zincir tespih mücevher_kutusu pandantif çatal_bıçak_takımı çalar_saat cep_saati kol_saati kol_saati_kayışı dijital_saat amerikan_futbolu badminton basketbol beyzbol bilardo boks bowling buz_hokeyi curling dama dambil dart eldiven forma futbol golf ip jetski kano kask kayak kaydırak kondisyon_bisikleti koşu_bandı madalya masa_tenisi mat paten',
+    'kapatmak konuşmak binmek öğrenmek söylemek sohbet_etmek sormak açıklamak kapanmak açılmak girmek çıkmak inmek kalkmak yatmak dinlenmek almak koymak toplamak tutmak göstermek görmek işitmek not_almak giyinmek giymek banyo_yapmak kurulanmak yıkanmak çamaşır_yıkamak silmek fırçalamak kahvaltı_yapmak yemek tatmak kaynatmak fırınlamak sotelemek ezmek ısıtmak araba_park_etmek durmak dönmek geç_kalmak gitmek gelmek seyahat_etmek uçmak satın_almak satmak ödemek para_çekmek para_yatırmak paket_yapmak oynamak spor_yapmak kızmak şaşırmak üzülmek yorulmak hayal_etmek susamak tanışmak yardım_etmek',
+    'alçalmak anlatmak araştırmak artmak arıtmak azalmak ağrımak başarmak başlamak beslenmek beğenmek bitirmek buluşmak büyümek cevap_vermek cıvıldamak davet_etmek denemek değiştirmek dilemek dosyalamak dönüş_yapmak düzeltmek eğlenmek eşleştirmek gezinmek hazırlamak hesaplamak hızlanmak incelemek indirmek işaretlemek karşılaştırmak kaşımak kirletmek kokmak kopyalamak korumak ovmak paylaşmak planlamak saklamak sarmak sergilemek seyretmek sinyal_vermek süslemek sıralamak tartışmak tedavi_etmek teşekkür_etmek vurmak yalamak yansımak yavaşlamak yazdırmak yüklemek yükselmek çağırmak çevirmek öpmek ötmek ısınmak karşılamak',
+    'soyunmak bekletmek borçlanmak boşanmak bırakmak dağılmak demek değişmek dinmek dolaşmak doğmak düzenlemek ezberlemek genişlemek gevelemek gezmek geçmek hareket_etmek hatırlatmak heyecanlanmak hoşlanmak ilerlemek izin_vermek kabul_etmek karar_vermek katılmak kaybolmak kırılmak merak_etmek pişman_olmak rahatlamak söz_vermek tamamlamak tekrar_etmek temas_etmek varmak yaklaşmak yalan_söylemek yolculuk_yapmak yolda_kalmak çalmak çıkarmak önlemek öpüşmek övmek özür_dilemek şaka_yapmak bitmek destek_olmak eksilmek yolda_olmak araba_kiralamak sakatlanmak vücut_geliştirmek yarışmak alışveriş_yapmak bulmak evlenmek getirmek götürmek kavga_etmek seçmek vermek çözmek'
   ];
   const pictures = new Map();
   sheets.forEach((line, sheet) => line.split(' ').forEach((key, cell) => {
@@ -24,6 +34,82 @@ const Iznik = (() => {
   pictures.set('kukumav',pictures.get('baykuşcuk'));
   pictures.set('frambuaz',pictures.get('ahududu'));
   for(const [alias,original] of [['gökyüzü','gök'],['ırmak','nehir'],['ormanlık','orman'],['güz','sonbahar']]){
+    pictures.set(alias,pictures.get(original));
+  }
+  for(const [alias,original] of [
+ [
+  "bant",
+  "seloteyp"
+ ],
+ [
+  "kalemtraş",
+  "kalemtıraş"
+ ],
+ [
+  "kurşun kalem",
+  "kalem"
+ ],
+ [
+  "not defteri",
+  "bloknot"
+ ],
+ [
+  "rimel",
+  "maskara"
+ ],
+ [
+  "yüz pudrası",
+  "pudra"
+ ],
+ [
+  "far",
+  "göz farı"
+ ],
+ [
+  "nemlendirici krem",
+  "nemlendirici"
+ ],
+ [
+  "laptop",
+  "dizüstü bilgisayar"
+ ],
+ [
+  "firuze",
+  "turkuaz"
+ ],
+ [
+  "uzatma kordonu",
+  "uzatma kablosu"
+ ],
+ [
+  "koyun eti",
+  "kuzu eti"
+ ],
+ [
+  "bonfile",
+  "biftek"
+ ],
+ [
+  "sığır eti",
+  "dana eti"
+ ],
+ [
+  "sığır",
+  "dana eti"
+ ],
+ [
+  "yolculuk etmek",
+  "yolculuk yapmak"
+ ],
+ [
+  "şakalamak",
+  "şaka yapmak"
+ ],
+ [
+  "yardım almak",
+  "yardım etmek"
+ ]
+]){
     pictures.set(alias,pictures.get(original));
   }
   const lower = s => s.trim().normalize('NFC').toLocaleLowerCase('tr-TR');
@@ -58,6 +144,13 @@ const Iznik = (() => {
   const corrections = new Map([['yemek','еда / есть'],['kavun','дыня'],['yiyecek','еда'],['tadım','дегустация'],
     ['kivi','киви'],['beyaz lahana','белокочанная капуста'],['çay','чай'],['saat','часы, час']]);
   const fixes={
+    'binmek':['садиться','садиться в транспорт'],'söylemek':['говорить','сказать'],
+    'demek':['сказать','сказать, значить'],'giymek':['одевать','надевать'],'durmak':['останавливать','останавливаться'],
+    'anlatmak':['рассказывать, объяснять','рассказывать'],'yazdırmak':['печать','распечатывать'],
+    'dönüş yapmak':['поворот делать','совершать поворот'],'pilav':['рис','плов'],
+    'pirinç':['рис / латунь','рис'],'pavurya':['крабы','краб'],'salam':['салам','колбаса'],
+    'antep fıstığı':['фисташки','фисташка'],'mektup zarfı':['конверты','конверт для письма'],
+    'baca':['труба','дымоход'],'flaş':['флэш','фотовспышка'],'boş kaset':['пустую кассету','чистая кассета'],
     'çim':['травa','трава'],
     'leylek':['журавль','аист'],'sürü':['сарая','стадо'],'yengeç':['рак','краб'],
     'sıçan':['крыса, мышь','крыса'],'mürekkep balığı':['кальмар','каракатица'],
@@ -134,6 +227,11 @@ const Iznik = (() => {
   }
   // Эти понятия трудно различить на маленьком рисунке без подписи.
   const captioned = new Set([
+    'açmak','oturmak','dinlemek','duymak','izlemek','bakmak','çalışmak','yazmak','okumak',
+    'sürmek','kazanmak','beklemek','bağlamak','söndürmek','yakmak','dokunmak','taşımak','aramak',
+    'yakalamak','sevinmek','utanmak','gülmek','gülümsemek','susmak','pişirmek','temizlemek',
+    'yıkamak','soymak','doğramak','kesmek','haşlamak','kızartmak','tadına bakmak','uyanmak',
+    'koklamak','atmak','doldurmak','çizmek','servis etmek','onarmak','imzalamak','bağırmak','fısıldamak',
     'gök','gökyüzü','gölge','ışık','bulutlu','donmak','gök gürültüsü','güneşli',
     'kar','karlı','rüzgar','rüzgarlı','sağanak yağmur','sis','sisli','soğuk',
     'yağmak','yağmur','yağmurlu','don','deprem','fırtına','heyelan','hortum','kasırga',
@@ -148,6 +246,25 @@ const Iznik = (() => {
     'takım','kıyafet','fanila','iç çamaşırı','çarşaf','numara','oda','yatak örtüsü',
     'aseton','leke çıkarıcı','yumuşatıcı','plaka','vites','yakıt','trafik','kaza'
   ]);
+  // Сходные действия, блюда и материалы требуют подписи. Для однозначных
+  // изображений оставляем всю лицевую сторону свободной.
+  const clearArt=new Set((
+    'mısır süt yumurta tereyağı zeytin hamburger makarna salata çorba bira su dondurma '+
+    'cetvel kalem kalemtıraş kitaplık palet silgi tebeşir yapıştırıcı şövale ataç delgeç '+
+    'projeksiyon tarayıcı yazıcı zarf zımba kulaklık makas telefon ampul pil kibrit '+
+    'cımbız parfüm ruj tarak bigudi oje koltuk kask dambil madalya dart kano '+
+    'bilezik broş zincir bilardo bowling uçmak öpmek'
+  ).split(' '));
+  const shortCaption=new Map(Object.entries({
+    binmek:'садиться',inmek:'высаживаться',yemek:'есть',yatmak:'ложиться',ağrımak:'болеть',
+    söylemek:'сказать',susamak:'хотеть пить',sarmak:'оборачивать',tatmak:'пробовать',
+    seyretmek:'смотреть',sürmek:'водить',doğramak:'нарезать',söndürmek:'тушить',yakmak:'зажигать',
+    kırtasiye:'канцтовары',kek:'кекс',börek:'пирог',karides:'креветка',pirzola:'отбивная',
+    'katı yumurta':'вкрутую','rafadan yumurta':'всмятку','kabuksuz haşlanmış yumurta':'яйцо-пашот',
+    'spor yapmak':'тренироваться','yemek yemek':'есть','çalışmak':'работать',kalkmak:'вставать',
+    pişirmek:'готовить',soymak:'чистить',sıra:'парта',bilet:'билет',defter:'тетрадь',sınıf:'класс',
+    düzleştirici:'утюжок',maskara:'тушь',rimel:'тушь','göz farı':'тени','saç kurutma makinesi':'фен'
+  }));
   function art(el,tile,large=false,onMissing){
     const k=lower(tile.tr),pic=pictures.get(k);
     if(tile.icon && custom.has(k))return false;
@@ -165,10 +282,10 @@ const Iznik = (() => {
       const cut=cuts[sheet]||Array.from({length:side+1},(_,i)=>i);
       const row=Math.floor(cell/side), height=cut[row+1]-cut[row];
       const a=node(el,'iz-art');
-      const caption=!large && captioned.has(k);
+      const caption=!large && (captioned.has(k) || (sheet>=15 && !clearArt.has(k)));
       if(caption){
         a.classList.add("iz-art-captioned");
-        label(el,tile.ru,'ru');
+        label(el,shortCaption.get(k)||tile.ru,'ru');
       }
       const url='assets/iznik/mini-'+sheet+'.webp';
       a.style.backgroundImage='url("'+url+'")';
@@ -291,7 +408,7 @@ const Iznik = (() => {
       el.textContent=data===true ? "✓ Маджонг доступен без интернета" : "Для загрузки слов и картинок нужен интернет";
       channel.port1.close();
     };
-    sw.controller?.postMessage("iznik-status-v46",[channel.port2]);
+    sw.controller?.postMessage("iznik-status-v47",[channel.port2]);
   }
   return {deck,art,label,fit,fitAll,checkOffline,preferCustom};
 })();

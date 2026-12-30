@@ -2602,7 +2602,7 @@ body:is([data-screen="catalog"],[data-screen="category"],[data-screen="layout"])
 .iz-choice .row-text{min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}
 .iz-choice .row-text b{color:#fff0cd;font-size:16px}
 .iz-choice .row-text small{color:#c8dede;font-size:14px}
-.iz-choice:has(.iz-label) .row-text small{display:none}
+.iz-choice:has(.iz-label):not(:has(.iz-art)) .row-text small{display:none}
 .iz-choice:has(input:not(:checked)) :is(.row-text,.iz-preview){opacity:.65}
 body[data-screen="game"] .match-card .match-icon.iz-no-art ~ .match-ru{
   display:grid;place-items:center;position:relative;
