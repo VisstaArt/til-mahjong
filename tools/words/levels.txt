@@ -52,6 +52,18 @@ A2: alabalık | palyaço balığı | deniz kaplumbağası | kalamar | bukalemun 
 B1: köstebek | su samuru | tembel hayvan | oklu kirpi | ren geyiği | bizon | dağ keçisi | alpaka | panter | lemur
 B1: surikat | orangutan | sazan | uskumru | yılan balığı | balon balığı | denizkestanesi | iguana | kobra | semender
 B2: gelincik | karıncayiyen | kar leoparı | kalkan | iribaş | kırkayak | çıyan
+A1: evcil domuz
+A2: katil balina | barbunya balığı | palamut | kefal | kapibara | boz ayı | kızıl panda | domuz yavrusu | midilli | lama
+A2: teke | Alman kurdu | kangal | kaniş | daksund | Siyam kedisi | İran kedisi | istavrit | lüfer | lepistes
+A2: Sibirya kurdu | Labrador retriever | Dalmaçyalı köpek | Ankara kedisi | Van kedisi
+B1: çekiç balığı | balina köpek balığı | büyük beyaz köpek balığı | manta vatozu | uçan balık | kürk foku | deniz aslanı | mavi balina | turna balığı | yayın balığı
+B1: tatlı su levreği | mersin balığı | pirana | ringa balığı | morina | deniz süngeri | deniz tarağı | kerevit | müren | vombat
+B1: opossum | ornitorenk | ekidne | puma | jaguar | kokarca | tatu | kutup tilkisi | sığın | kutup tavşanı
+B1: ceylan | babun | firavun faresi | çöl tilkisi | gnu | yak | makak | tapir | uçan sincap | katır
+B1: kısrak | aygır | öküz | çinçilla | evcil gelincik | dağ sıçanı | çizgili sincap | sansar | piton | engerek
+B1: boa yılanı | su yılanı | kara kurbağası | sudak | havuz balığı | çapak balığı | kızılgöz | pisi balığı | mezgit | koi balığı
+B1: deniz samuru | beyaz balina | deniz fili | narval
+B2: ispermeçet balinası | denizşakayığı | Tasmanya canavarı | misk öküzü | manati
 
 [bathroom] default=B1
 A1: ayna | banyo | diş fırçası | diş macunu | duş | havlu | sabun | tuvalet kağıdı | çamaşır makinesi | çöp kovası
@@ -70,6 +82,11 @@ A1: civciv
 A2: tavus kuşu | kuğu | pelikan | kırlangıç | muhabbet kuşu | ördek yavrusu
 B1: balıkçıl | turna | saksağan | kakadu | sinek kuşu | akbaba | kuzgun | karabatak
 B2: kızılgerdan | saka | yalıçapkını | ibibik | ispinoz
+A2: ara papağanı | sultan papağanı | baştankara | guguk kuşu | kumru | kaz yavrusu | siyah kuğu
+B1: jako papağanı | cennet papağanı | yeşil papağan | şakrak kuşu | tarla kuşu | sığırcık | alakarga | karatavuk | kuyruksallayan | ebabil
+B1: puhu | atmaca | çaylak | albatros | deniz papağanı | arı kuşu | emu | kivi kuşu | beç tavuğu | kar baykuşu
+B1: kaya güvercini | imparator penguen
+B2: saz tavuğu
 
 [body] default=B1
 A1: ayak | ağız | bacak | baş | baş, kafa | beden | boy | boyun | burun | dil
