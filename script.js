@@ -1043,7 +1043,7 @@ function updateDeckSummary() {
   }
   const masteredCount = deck.filter((w) => getWordBox(w.progressKey || w.tr).id === "mastered").length;
   const pairs=Number(tileCountSlider.value)/2;
-  let summary=pairs+" пар · "+wordCountText(deck.length)+" в подборке";
+  let summary=nounCount(pairs,"пара","пары","пар")+" · "+wordCountText(deck.length)+" в подборке";
   if(masteredCount)summary+=" · выучено "+masteredCount;
   summary+=". До 10 новых слов в одной партии. Слова могут повторяться.";
   deckSummaryEl.textContent = summary;
@@ -1148,7 +1148,11 @@ let catalogScroll = 0;
 const hasTopics = typeof MahjongTopics !== "undefined";
 const searchKey = s => hasTopics ? MahjongTopics.searchable(s) : s.toLowerCase();
 const themeLabel = theme => theme === "Глаголы — действия" ? "Глаголы" : theme;
-const wordCountText = n => n + " " + ((n%100>=11 && n%100<=14) ? "слов" : n%10===1 ? "слово" : [2,3,4].includes(n%10) ? "слова" : "слов");
+function nounCount(n,one,few,many) {
+  const form=n%100>=11 && n%100<=14 ? many : n%10===1 ? one : [2,3,4].includes(n%10) ? few : many;
+  return n+" "+form;
+}
+const wordCountText = n => nounCount(n,"слово","слова","слов");
 function topicPicture(el, theme) {
   const i = CATEGORIES.indexOf(theme);
   // Отдельные границы ячеек сохраняют белые поля вокруг рисунков.
@@ -1200,7 +1204,7 @@ function renderCatalog() {
     if(n) addPart(card,"span","topic-on","✓ "+n);
     card.addEventListener("click",()=>openCategory(theme,full?[]:hits));
   });
-  document.getElementById('topic-total').textContent=themeCount+' тем · '+groupCount+' подгрупп';
+  document.getElementById('topic-total').textContent=nounCount(themeCount,"тема","темы","тем")+" · "+nounCount(groupCount,"подгруппа","подгруппы","подгрупп");
   if(!themeCount) addPart(catalogGridEl,"p","empty-topics","Тем не нашлось. Попробуй другое название.");
   updateDeckSummary();
 }
@@ -1281,7 +1285,7 @@ function renderWordLevelPicker() {
     btn.type = "button";
     btn.className = "level-btn" + (lv === wordLevelCap ? " active" : "");
     const label = i === 0 ? "A1" : i === WORD_LEVEL_ORDER.length - 1 ? "все" : `до ${lv}`;
-    btn.innerHTML = `${label}<span class="level-btn-count">${counts[lv] || 0} слов</span>`;
+    btn.innerHTML = `${label}<span class="level-btn-count">${wordCountText(counts[lv] || 0)}</span>`;
     btn.title = i === WORD_LEVEL_ORDER.length - 1 ? "Все слова словаря" : `Только слова уровней A1–${lv}`;
     btn.addEventListener("click", async () => {
       wordLevelCap = lv;
