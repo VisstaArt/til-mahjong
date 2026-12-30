@@ -1204,6 +1204,22 @@ function addPart(el, tag, cls, value) {
   el.appendChild(child);
   return child;
 }
+function topicWords(local, sections, names) {
+  const pool=sections.length ? MahjongTopics.combine(sections,names) : local;
+  return asMahjongWords(pool).map(w=>({...w,original:w.progressKey||w.tr}));
+}
+function topicEnabled(w) {
+  return isWithinLevel(w) && !excludedWords.has(w.original || w.tr);
+}
+const defaultTopicSizes = new Map();
+function defaultTopicSize(slug, fallback) {
+  if(!hasTopics || !MahjongTopics.keys)return fallback;
+  if(!defaultTopicSizes.has(slug)){
+    const index=MahjongTopics.keys(slug).map(tr=>({tr,ru:""}));
+    defaultTopicSizes.set(slug, index.length ? asMahjongWords(index).length : fallback);
+  }
+  return defaultTopicSizes.get(slug);
+}
 function renderCatalog() {
   if(!loadingAllCategories) document.getElementById("catalog-loading").classList.add("hidden");
   const words = getAllAvailableWords();
@@ -1215,25 +1231,30 @@ function renderCatalog() {
   catalogAvailableCountEl.textContent = categoryManifest.reduce((s,m)=>s+m.count,0);
   catalogMasteredCountEl.textContent = getMasteredCount();
   const byTheme=wordsByCategory(), query=searchKey(topicQuery.value||"");
+  const exact=new Map(words.map(w=>[w.tr,w]));
   catalogGridEl.innerHTML="";
   let groupCount=0, themeCount=0;
   CATEGORIES.forEach(theme=>{
     const count=manifestByTheme.get(theme)?.count||0;
     const local=byTheme.get(theme)||[];
     if(!count&&!local.length)return;
-    const groups=hasTopics ? MahjongTopics.titles(CATEGORY_SLUG[theme]) : [];
+    const slug=CATEGORY_SLUG[theme];
+    const sections=hasTopics && local.length ? MahjongTopics.resolve(slug,local,exact) : [];
+    const groups=sections.length ? sections.map(g=>g.title) : hasTopics ? MahjongTopics.titles(slug) : [];
     const hits=groups.filter(t=>searchKey(t).includes(query));
     const full=!query||searchKey(theme).includes(query);
     if(!full&&!hits.length)return;
     groupCount+=full?groups.length:hits.length;
     themeCount++;
+    const pool=topicWords(local,sections,new Set(full?[]:hits));
+    const size=local.length ? pool.length : defaultTopicSize(slug,count);
     const card=addPart(catalogGridEl,"button","catalog-tile iz-theme");
     card.type="button";
     topicPicture(addPart(card,"span","topic-picture"),theme);
     addPart(card,"span","name",themeLabel(theme));
-    addPart(card,"span","count",full ? wordCountText(local.length||count) : hits.join(" · "));
+    addPart(card,"span","count",full ? wordCountText(size) : hits.join(" · "));
     if(full && groups.length)addPart(card,"span","topic-tally",groups.length+" подгр.");
-    const n=local.filter(w=>!excludedWords.has(w.tr)&&isWithinLevel(w)).length;
+    const n=pool.filter(topicEnabled).length;
     if(n) addPart(card,"span","topic-on","✓ "+n);
     card.addEventListener("click",()=>openCategory(theme,full?[]:hits));
   });
@@ -1332,7 +1353,7 @@ function renderWordLevelPicker() {
 }
 
 function topicSelection(){
-  return visibleTopicWords.filter(w=>isWithinLevel(w)&&!excludedWords.has(w.tr));
+  return visibleTopicWords.filter(topicEnabled);
 }
 function refreshTopicCount() {
   const count=asMahjongWords(topicSelection()).length;
@@ -1359,9 +1380,8 @@ function renderCategoryWordList() {
     });
   }
   const match=searchKey(wordQuery.value||"");
-  const pool=sections.length?MahjongTopics.combine(sections,selectedGroups):local;
   // В списке и в раздаче одна и та же словарная форма. Храним исходный ключ прогресса.
-  visibleTopicWords=asMahjongWords(pool).map(w=>({...w,original:w.progressKey||w.tr}))
+  visibleTopicWords=topicWords(local,sections,selectedGroups)
     .filter(w=>!match||searchKey(w.tr+" "+w.ru).includes(match))
     .sort((a,b)=>a.tr.localeCompare(b.tr,"tr"));
   categoryWordListEl.innerHTML="";

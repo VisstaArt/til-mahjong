@@ -386,9 +386,11 @@ const MahjongTopics = (() => {
     compiled[slug] = Object.entries(list).map(([title,line]) => ({title,keys:line.split('|')}));
   }
   const titles = slug => compiled[slug]?.map(g => g.title) || [];
+  // До загрузки словаря в индекс уже входят ключи из смежных тем.
+  const keys = slug => compiled[slug]?.flatMap(g=>g.keys) || [];
   // Ссылка на слово из другой темы не требует загрузки всей темы и второй записи в базе.
   function resolve(slug,local,all) {
-    const exact=new Map(all.map(w=>[w.tr,w]));
+    const exact=all instanceof Map ? all : new Map(all.map(w=>[w.tr,w]));
     const localKeys=new Set(local.map(w=>w.tr));
     const covered=new Set();
     const result=[];
@@ -416,5 +418,5 @@ const MahjongTopics = (() => {
     }
     return Array.from(byKey.values());
   }
-  return {titles,resolve,combine,searchable};
+  return {titles,keys,resolve,combine,searchable};
 })();
