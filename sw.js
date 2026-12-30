@@ -6,9 +6,14 @@
 // Чтобы приложение работало без интернета целиком, при установке кладём в кеш не
 // только код, но и все данные (слова, фразы, диалоги, грамматику) — списки файлов
 // берём из их manifest.json, так что новые темы попадают в кеш сами.
-const CACHE_NAME = "til-mahjong-v36";
+const CACHE_NAME = "til-mahjong-v37";
 
+const IZ_ART = Array.from({ length: 6 }, (_, i) => `./assets/iznik/mini-${i}.webp`);
+const WORD_MANIFEST = "./assets/words/manifest.json";
+const wordFiles = topics => ["./assets/words/levels.json", ...topics.map(t => `./assets/words/${t.slug}.json`)];
 const APP_SHELL = [
+  "./mahjong-iznik.js",
+  ...IZ_ART,
   "./",
   "./index.html",
   "./style.css",
@@ -34,8 +39,6 @@ const APP_SHELL = [
 const SUPABASE_JS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
 
 const DATA_FILES = [
-  "./assets/words/levels.json",
-  "./assets/words/manifest.json",
   "./assets/phrases/levels.json",
   "./assets/phrases/manifest.json",
   "./assets/dialogues/manifest.json",
@@ -44,7 +47,6 @@ const DATA_FILES = [
   "./assets/stages.json",
 ];
 const DATA_LISTS = [
-  ["./assets/words/manifest.json", (m) => m.map((c) => `./assets/words/${c.slug}.json`)],
   ["./assets/phrases/manifest.json", (m) => m.map((t) => `./assets/phrases/${t.id}.json`)],
   ["./assets/dialogues/manifest.json", (m) => m.map((t) => `./assets/dialogues/${t.id}.json`)],
 ];
@@ -56,7 +58,35 @@ function reload(url) {
   return new Request(url, { cache: "reload" });
 }
 
-// Данные — по возможности: один битый файл не должен ломать установку всего кеша.
+// Маджонг должен получить все темы до перехода на новый кеш.
+// Для неизменившихся тем используем копию с устройства.
+async function cacheWords(cache) {
+  await cache.add(reload(WORD_MANIFEST));
+  const topics = await (await cache.match(WORD_MANIFEST)).json();
+  const files = wordFiles(topics);
+  for (let i = 0; i < files.length; i += 5) {
+    await Promise.all(files.slice(i, i + 5).map(async url => {
+      const saved = await caches.match(url);
+      if (saved?.ok) await cache.put(url, saved);
+      else await cache.add(reload(url));
+    }));
+  }
+}
+
+self.addEventListener("message", event => {
+  if (event.data !== "iznik-status" || !event.ports[0]) return;
+  const reply = ok => event.ports[0].postMessage(ok);
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const manifest = await cache.match(WORD_MANIFEST);
+    if (!manifest?.ok) return reply(false);
+    const urls = new Set((await cache.keys()).map(req => req.url));
+    const needed = [...APP_SHELL, ...wordFiles(await manifest.json())];
+    reply(needed.every(path => urls.has(new URL(path, self.location.href).href)));
+  })().catch(() => reply(false)));
+});
+
+// Прочие данные — по возможности: один битый файл не должен ломать установку всего кеша.
 // Темы, которые уже лежат в кеше прошлой версии, заново не качаем (~10 МБ на каждое
 // обновление по мобильному интернету — слишком) — их перенесёт activate, а свежими
 // они станут при первом же открытии с сетью (network-first).
@@ -99,6 +129,7 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
       await cache.addAll(APP_SHELL.map(reload));
+      await cacheWords(cache);
       await precacheData(cache);
     })
   );
@@ -109,7 +140,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
-      const old = (await caches.keys()).filter((k) => k !== CACHE_NAME);
+      const old = (await caches.keys()).filter((k) => k.startsWith("til-mahjong-v") && k !== CACHE_NAME);
       for (const key of old) {
         await carryOver(cache, key).catch(() => {});
         await caches.delete(key);
@@ -126,6 +157,18 @@ self.addEventListener("fetch", (event) => {
   // Запросы к Supabase/OpenAI — мимо кеша: прогресс из облака нельзя подсовывать
   // старой копией (офлайн она перезаписала бы то, что сыграно на телефоне).
   if (!own && url.href !== SUPABASE_JS) return;
+
+  // Все миниатюры уже установлены. Для них не нужен повторный запрос на каждый ход.
+  if (own && IZ_ART.some(path => new URL(path, self.location.href).pathname === url.pathname)) {
+    event.respondWith(caches.open(CACHE_NAME).then(async cache => {
+      const saved = await cache.match(event.request, { ignoreSearch: true });
+      if (saved) return saved;
+      const res = await fetch(event.request);
+      if (res.ok) await cache.put(event.request, res.clone()).catch(() => {});
+      return res;
+    }));
+    return;
+  }
 
   // GitHub Pages отдаёт файлы с Cache-Control: max-age=600 — обычный fetch() тихо
   // подставил бы ответ из HTTP-кеша браузера вместо похода в сеть, и "network-first"

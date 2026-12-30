@@ -269,18 +269,18 @@ const MAX_NEW_WORDS_PER_GAME = 10;
 // не выучено (см. PROGRESS_BOXES) — так недавно ошибочные/новые слова встречаются
 // в раскладке чаще, а хорошо выученные постепенно пропадают из ротации.
 function buildWeightedDeck(deck, pairsNeeded) {
-  const newWords = deck.filter((w) => getWordBox(w.tr).id === "new");
+  const newWords = deck.filter((w) => getWordBox(w.progressKey || w.tr).id === "new");
   const shuffledNew = [...newWords];
   for (let i = shuffledNew.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [shuffledNew[i], shuffledNew[j]] = [shuffledNew[j], shuffledNew[i]];
   }
   const allowedNew = new Set(shuffledNew.slice(0, MAX_NEW_WORDS_PER_GAME).map((w) => w.tr));
-  const eligible = deck.filter((w) => getWordBox(w.tr).id !== "new" || allowedNew.has(w.tr));
+  const eligible = deck.filter((w) => getWordBox(w.progressKey || w.tr).id !== "new" || allowedNew.has(w.tr));
 
   const pool = [];
   eligible.forEach((w) => {
-    const weight = getWordBox(w.tr).weight;
+    const weight = getWordBox(w.progressKey || w.tr).weight;
     for (let i = 0; i < weight; i++) pool.push(w);
   });
   if (!pool.length) pool.push(...(eligible.length ? eligible : deck)); // всё выучено — всё равно даём поиграть
@@ -328,7 +328,11 @@ function getSelectedVoice() {
   return allVoices.find((v) => v.name === name) || null;
 }
 
-function speak(text) {
+function speak(text, card = false) {
+  if(card && document.body.dataset.screen === "game"){
+    replayMahjongWord(text);
+    return;
+  }
   lastSpokenWord = text;
   if (muted || !("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
@@ -360,7 +364,9 @@ voiceSelect.addEventListener("change", () => {
 testVoiceBtn.addEventListener("click", () => speak("Merhaba, nasılsın?"));
 
 replayBtn.addEventListener("click", () => {
-  if (lastSpokenWord) speak(lastSpokenWord);
+  if (document.body.dataset.screen==="game" && currentMatchWord) {
+    replayMahjongWord(currentMatchWord, true);
+  } else if (lastSpokenWord) speak(lastSpokenWord);
 });
 
 // Все слова, загруженные в этом браузере (из открытых категорий) — единый пул,
@@ -386,6 +392,11 @@ const LAYER_SHIFT = 7; // px смещения на слой — создаёт �
 function renderIcon(container, tile) {
   container.innerHTML = "";
   container.classList.remove("svg-icon");
+  container.style.background = "";
+  if (typeof Iznik!=="undefined" && Iznik.art(container,tile,true)){
+    container.style.display="";
+    return;
+  }
   if (COLOR_WORDS[tile.tr]) {
     container.style.display = "";
     container.style.background = COLOR_WORDS[tile.tr];
@@ -431,6 +442,7 @@ function renderTileFace(el, tile) {
     el.textContent = DIRECTION_LETTERS[tile.tr];
     return;
   }
+  if (typeof Iznik!=="undefined" && Iznik.art(el, tile)) return;
   const src = tile.icon;
   if (src) {
     el.classList.add("has-icon");
@@ -444,7 +456,8 @@ function renderTileFace(el, tile) {
     return;
   }
   el.classList.remove("has-icon");
-  el.textContent = tile.ru;
+  if (typeof Iznik!=="undefined") Iznik.label(el,tile.ru,"ru");
+  else el.textContent=tile.ru;
 }
 
 // Значок категории в уголке плитки — помогает увидеть, что два слова из одной
@@ -483,9 +496,10 @@ function fitBoardToViewport() {
   const padBottom = parseFloat(mainStyle.paddingBottom) || 0;
   const padLeft = parseFloat(mainStyle.paddingLeft) || 0;
   const padRight = parseFloat(mainStyle.paddingRight) || 0;
-  const maxW = mainRect.width - padLeft - padRight;
-  const maxH = window.innerHeight - mainRect.top - padTop - padBottom - 8;
-  const scale = Math.min(1, maxW / boardNaturalW, maxH / boardNaturalH);
+  const maxW = mainEl.clientWidth - padLeft - padRight;
+  const maxH = Math.min(mainEl.clientHeight || Infinity, window.innerHeight - mainRect.top) - padTop - padBottom - 4;
+  if (maxW <= 0 || maxH <= 0) return;
+  const scale = Math.min(1.9, maxW / boardNaturalW, maxH / boardNaturalH);
   boardEl.style.transform = `scale(${scale})`;
   boardFrameEl.style.width = `${boardNaturalW * scale}px`;
   boardFrameEl.style.height = `${boardNaturalH * scale}px`;
@@ -508,20 +522,16 @@ if (window.ResizeObserver) {
 function setScreen(name) {
   document.body.dataset.screen = name;
   if (name === "game") fitBoardToViewport();
+  if (name === "layout" && typeof Iznik!=="undefined") Iznik.checkOffline();
+  if (name!=="game" && currentMatchWord) dismissMahjongCard();
 }
 
 function render() {
   boardEl.innerHTML = "";
-  let maxX = 0;
-  let maxY = 0;
-  let maxZ = 0;
-  tiles.forEach((t) => {
-    maxX = Math.max(maxX, t.x);
-    maxY = Math.max(maxY, t.y);
-    maxZ = Math.max(maxZ, t.z);
-  });
-  const naturalW = (maxX + 2) * UNIT_X + maxZ * LAYER_SHIFT + TILE_W / 2;
-  const naturalH = (maxY + 2) * UNIT_Y + maxZ * LAYER_SHIFT + TILE_H / 2;
+  const left = Math.min(...tiles.map(t=>t.x*UNIT_X+t.z*LAYER_SHIFT));
+  const top = Math.min(...tiles.map(t=>t.y*UNIT_Y-t.z*LAYER_SHIFT));
+  const naturalW = Math.max(...tiles.map(t=>t.x*UNIT_X+t.z*LAYER_SHIFT))-left+TILE_W;
+  const naturalH = Math.max(...tiles.map(t=>t.y*UNIT_Y-t.z*LAYER_SHIFT))-top+TILE_H;
   boardEl.style.width = `${naturalW}px`;
   boardEl.style.height = `${naturalH}px`;
   boardNaturalW = naturalW;
@@ -532,13 +542,15 @@ function render() {
     el.className = `tile type-${tile.type}`;
     el.dataset.id = tile.id;
     el.title = `${tile.tr} — ${tile.ru}`;
-    el.style.left = `${tile.x * UNIT_X + tile.z * LAYER_SHIFT}px`;
-    el.style.top = `${tile.y * UNIT_Y - tile.z * LAYER_SHIFT}px`;
+    el.setAttribute("aria-label", tile.type==="image"?tile.ru:tile.tr);
+    el.style.left = `${tile.x * UNIT_X + tile.z * LAYER_SHIFT - left + 2}px`;
+    el.style.top = `${tile.y * UNIT_Y - tile.z * LAYER_SHIFT - top}px`;
     el.style.zIndex = tile.z * 1000 + tile.y * 10 + tile.x + 1;
     if (tile.type === "image") {
       renderTileFace(el, tile);
     } else {
-      el.textContent = tile.tr;
+      if (typeof Iznik!=="undefined") Iznik.label(el,tile.tr,"tr");
+      else el.textContent = tile.tr;
     }
     renderCategoryBadge(el, tile);
     if (tile.matched) el.classList.add("matched");
@@ -546,6 +558,7 @@ function render() {
     boardEl.appendChild(el);
   });
 
+  if (typeof Iznik!=="undefined") boardEl.querySelectorAll(".tile").forEach(Iznik.fit);
   refreshFreeStates();
   fitBoardToViewport();
 }
@@ -554,6 +567,7 @@ function tileEl(id) {
   return boardEl.querySelector(`[data-id="${id}"]`);
 }
 
+let mahjongProgressKeys = new Map();
 function onTileClick(id) {
   if (inputLocked) return;
   const tile = tiles.find((t) => t.id === id);
@@ -587,11 +601,11 @@ function onTileClick(id) {
     selected.matched = true;
 
     showMatchPopup(tile);
-    speak(tile.tr);
+    speak(tile.tr, true);
     refreshFreeStates();
     // Пара, собранная по подсказке, не считается самостоятельным правильным ответом —
     // иначе слово выглядело бы "выученным", хотя игрок его на самом деле не вспомнил.
-    if (!selected.hinted && !tile.hinted) bumpWordStreak(tile.tr, true);
+    if (!selected.hinted && !tile.hinted) bumpWordStreak(mahjongProgressKeys.get(tile.tr) || tile.tr, true);
 
     pairsLeft--;
     pairsLeftEl.textContent = pairsLeft;
@@ -607,8 +621,8 @@ function onTileClick(id) {
     const b = tileEl(id);
     a.classList.add("mismatch");
     b.classList.add("mismatch");
-    bumpWordStreak(selected.tr, false);
-    bumpWordStreak(tile.tr, false);
+    bumpWordStreak(mahjongProgressKeys.get(selected.tr) || selected.tr, false);
+    bumpWordStreak(mahjongProgressKeys.get(tile.tr) || tile.tr, false);
     selected = null;
     setTimeout(() => {
       a.classList.remove("mismatch", "selected");
@@ -618,22 +632,67 @@ function onTileClick(id) {
   }
 }
 
+let currentMatchWord = "";
+let matchSpeech = null;
+function dismissMahjongCard() {
+  clearTimeout(popupEl._hideTimer);
+  popupEl.classList.add("hidden");
+  currentMatchWord = "";
+  if (matchSpeech) {
+    matchSpeech = null;
+    window.speechSynthesis?.cancel();
+  }
+  const note = document.getElementById("iz-voice-note");
+  if (note) note.hidden = true;
+}
+function matchTimeout(ms=6000) {
+  clearTimeout(popupEl._hideTimer);
+  popupEl._hideTimer = setTimeout(dismissMahjongCard, ms);
+}
+function replayMahjongWord(text, manual=false) {
+  currentMatchWord = lastSpokenWord = text;
+  matchTimeout();
+  const note = document.getElementById("iz-voice-note");
+  if (note) note.hidden = true;
+  if (muted && !manual) return;
+  try {
+    const synth = window.speechSynthesis;
+    matchSpeech = null;
+    synth.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    const local = synth.getVoices().find(v=>v.localService && /^tr([-_]|$)/i.test(v.lang));
+    const selectedVoice = getSelectedVoice();
+    const voice = navigator.onLine===false ? local : selectedVoice || local;
+    if (voice) utterance.voice = voice;
+    utterance.lang = voice?.lang || "tr-TR";
+    utterance.rate = .85;
+    matchSpeech = utterance;
+    utterance.onstart = () => { if(matchSpeech===utterance) matchTimeout(12000); };
+    utterance.onend = utterance.onerror = event => {
+      if (matchSpeech!==utterance) return;
+      matchSpeech = null;
+      if(note) note.hidden = event.type!=="error";
+      matchTimeout();
+    };
+    synth.speak(utterance);
+  } catch {
+    matchSpeech = null;
+    if(note) note.hidden = false;
+  }
+}
 function showMatchPopup(tile) {
   renderIcon(popupEl.querySelector(".match-icon"), tile);
   popupEl.querySelector(".match-tr").textContent = tile.tr;
   popupEl.querySelector(".match-ru").textContent = tile.ru;
   popupEl.classList.remove("hidden");
-  clearTimeout(popupEl._hideTimer);
-  popupEl._hideTimer = setTimeout(() => popupEl.classList.add("hidden"), 4500);
+  currentMatchWord = tile.tr;
+  matchTimeout();
 }
 
 // Клик по свободному фону (не по самой карточке) сразу закрывает плашку —
-// не нужно ждать 4.5 секунды, если слово и так понятно.
+// не нужно ждать таймера, если слово и так понятно.
 popupEl.addEventListener("click", (e) => {
-  if (e.target === popupEl) {
-    clearTimeout(popupEl._hideTimer);
-    popupEl.classList.add("hidden");
-  }
+  if (e.target === popupEl && document.body.dataset.screen === "game") dismissMahjongCard();
 });
 
 function showHint() {
@@ -670,7 +729,7 @@ function shuffleTiles() {
   const order = computeRemovalOrder(positions);
   const contentDeck = remaining
     .filter((t) => t.type === "image")
-    .map((t) => ({ tr: t.tr, ru: t.ru, icon: t.icon }));
+    .map((t) => ({ tr: t.tr, ru: t.ru, icon: t.icon, theme:t.theme, hinted:t.hinted }));
   for (let i = contentDeck.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [contentDeck[i], contentDeck[j]] = [contentDeck[j], contentDeck[i]];
@@ -690,6 +749,7 @@ function shuffleTiles() {
       tr: w.tr,
       ru: w.ru,
       icon: w.icon,
+      theme:w.theme, hinted:w.hinted,
       x: imagePos.x,
       y: imagePos.y,
       z: imagePos.z,
@@ -702,6 +762,7 @@ function shuffleTiles() {
       tr: w.tr,
       ru: w.ru,
       icon: w.icon,
+      theme:w.theme, hinted:w.hinted,
       x: wordPos.x,
       y: wordPos.y,
       z: wordPos.z,
@@ -740,10 +801,15 @@ function endGame() {
   if (typeof dayBlockDone === "function") dayBlockDone("words");
 }
 
+function getMahjongDeck() {
+  const active = getActiveDeck();
+  return typeof Iznik === "undefined" ? active : Iznik.deck(active,customWords);
+}
+
 function newGame() {
-  const deck = getActiveDeck();
+  const deck = getMahjongDeck();
   if (!deck.length) {
-    generateProgressEl.textContent = "Нет слов для игры — включи базовый набор или добавь свои слова.";
+    generateProgressEl.textContent = "Для маджонга нужны слова в начальной форме. Выбери ещё слова в каталоге.";
     renderCatalog();
     setScreen("catalog");
     return;
@@ -751,6 +817,7 @@ function newGame() {
   const tileCount = Number(tileCountSlider.value);
   const pairsNeeded = Math.max(1, Math.floor(tileCount / 2));
   const weightedDeck = buildWeightedDeck(deck, pairsNeeded);
+  mahjongProgressKeys = new Map(weightedDeck.map(w => [w.tr, w.progressKey || w.tr]));
   tiles = buildLayeredBoard(weightedDeck, tileCount, selectedShape);
   selected = null;
   pairsLeft = tiles.length / 2;
@@ -759,7 +826,7 @@ function newGame() {
   pairsLeftEl.textContent = pairsLeft;
   movesEl.textContent = moves;
   winScreenEl.classList.add("hidden");
-  popupEl.classList.add("hidden");
+  dismissMahjongCard();
   render();
   startTimer();
 }
@@ -941,12 +1008,12 @@ approveSuggestionsBtn.addEventListener("click", async () => {
 });
 
 function updateDeckSummary() {
-  const deck = getActiveDeck();
+  const deck = getMahjongDeck();
   if (!deck.length) {
     deckSummaryEl.textContent = "Слова не выбраны — игра не сформируется.";
     return;
   }
-  const masteredCount = deck.filter((w) => getWordBox(w.tr).id === "mastered").length;
+  const masteredCount = deck.filter((w) => getWordBox(w.progressKey || w.tr).id === "mastered").length;
   let summary = `${deck.length} слов в игре — новые и недавно ошибочные будут появляться чаще, выученные — реже.`;
   if (masteredCount === deck.length) {
     summary = `Все ${deck.length} слов уже выучены 🎉 — раскладка всё равно составится из них для повторения.`;

@@ -2415,3 +2415,64 @@ body[data-screen="word-game"] .topbar { display: none; }
 
 .ts-alt { display: flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 0.75rem; opacity: 0.8; }
 .ts-alt-btn { padding: 2px 6px; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; background: rgba(255, 255, 255, 0.06); font-size: 1rem; cursor: pointer; }
+
+/* İznik — отдельное оформление только игрового стола и карточки слова. */
+body[data-screen="game"] {background:#061d2a}
+#screen-game .game-bar {background:#061d2a;border:0;color:#fff1d1;gap:6px}
+#screen-game .game-bar .controls button {
+  background:#123845;color:#fff3d9;border:1px solid #ab9a7166;border-radius:10px;box-shadow:none;
+  min-height:36px;padding:7px 10px;touch-action:manipulation;
+}
+#screen-game .game-bar #hint-btn {color:#ffdb89}
+#screen-game main {
+  padding:12px 9px;position:relative;align-items:center;overflow:hidden;
+  background-color:#093d46;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%2366d7c2' stroke-opacity='.09' stroke-width='.9'%3E%3Cpath d='M50 5 63 19 82 18 81 37 95 50 81 63 82 82 63 81 50 95 37 81 18 82 19 63 5 50 19 37 18 18 37 19Z M50 14 75 25 86 50 75 75 50 86 25 75 14 50 25 25Z M0 0 18 18M100 0 82 18M0 100 18 82M100 100 82 82M50 18Q65 35 50 50Q35 35 50 18M82 50Q65 65 50 50Q65 35 82 50M50 82Q35 65 50 50Q65 65 50 82M18 50Q35 35 50 50Q35 65 18 50'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(ellipse at 47% 39%,#0b595a,#061d2a 105%);
+  border:1px solid #b89351;border-radius:17px;box-shadow:inset 0 0 0 4px #01121a88,inset 0 0 0 5px #d2b07155,inset 0 0 55px #03141fc2
+}
+#screen-game .board {padding:0;background:transparent;border:0;box-shadow:none}
+#screen-game .tile {
+  width:60px;height:80px;overflow:hidden;padding:0;border:0;border-radius:8px;
+  color:#123746;background:linear-gradient(128deg,#fffcf1,#fff8e9 53%,#f4dfb8);
+  box-shadow:0 1px #cfaf79,0 2px #a88149,0 3px #77552d,0 5px 6px #02141eb5;
+  flex-direction:column;touch-action:manipulation;-webkit-tap-highlight-color:transparent
+}
+#screen-game .tile.type-word {background:linear-gradient(145deg,#fffff6,#fbf2dc 60%,#efe0c4)}
+#screen-game .tile::before {content:"";position:absolute;inset:3px;border:1px solid #caa5648f;box-shadow:0 0 0 1px #fff8;border-radius:5px;pointer-events:none}
+#screen-game .tile.blocked {filter:brightness(.70) saturate(.63)}
+#screen-game .tile.selected,#screen-game .tile.hint {outline:2px solid #ffdc71;outline-offset:0;box-shadow:0 2px 0 #e5a34e,0 0 14px 4px #efb94a;filter:brightness(1.08)}
+#screen-game .tile.mismatch {outline:3px solid #ee795b}
+#screen-game .tile-badge {font-size:9px;right:5px;top:4px;opacity:.8}
+#screen-game .tile.has-icon img {width:52px;height:56px;object-fit:contain;border-radius:6px}
+#screen-game .tile.svg-icon img {width:50px;height:50px}
+.iz-art {display:block;width:52px;height:52px;flex:none;background-repeat:no-repeat;mix-blend-mode:multiply}
+.iz-label {display:block;width:54px;text-align:center;line-height:1.08;letter-spacing:-.3px;overflow-wrap:anywhere;hyphens:none;word-break:normal}
+#screen-game .type-image .iz-label {color:#703d27}
+.iz-trace {display:block;width:43px;line-height:0;margin-bottom:1px}
+.iz-art svg,.iz-trace svg {width:100%;height:auto}
+body[data-screen="game"] #match-popup {z-index:10010;background:#041a232e}
+body[data-screen="game"] .match-card {
+  background:#fff8e9;color:#704026;border:2px solid #e2bc73;max-width:92vw;overflow-wrap:anywhere;
+  padding:18px 26px;max-height:94vh;max-height:94dvh;overflow:auto
+}
+body[data-screen="game"] .match-card .match-tr {color:#123746;font-size:clamp(20px,6vw,29px)}
+body[data-screen="game"] .match-card .match-ru {font-size:18px}
+body[data-screen="game"] .match-icon {display:flex;justify-content:center;align-items:center;background:transparent}
+.match-icon .iz-art {width:100%;height:100%}
+.match-icon .iz-trace {width:90px}
+body[data-screen="game"] #replay-btn {background:#0b464e;color:#fff4d5;min-height:46px;font-size:16px;padding:9px 20px}
+#iz-voice-note {font-size:13px;max-width:240px;margin-top:8px}
+#iz-ready {font-size:.84rem;color:#a6ddcf}
+@media(max-height:600px) {
+ #screen-game main {padding:6px}
+ #screen-game .game-bar {padding:3px 6px}
+ #screen-game .game-bar .controls button {font-size:12px;padding:5px 7px;min-height:32px}
+ body[data-screen="game"] .match-card {padding:10px 24px}
+ body[data-screen="game"] .match-card .match-icon {width:66px;height:66px}
+ body[data-screen="game"] #replay-btn {margin-top:7px}
+}
+@media(max-width:700px) {
+ #screen-game .game-bar {padding:5px;justify-content:center}
+ #screen-game .controls {justify-content:center;gap:4px}
+ #screen-game .game-bar .controls button {font-size:12px;padding:5px 6px}
+}

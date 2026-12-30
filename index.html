@@ -154,6 +154,7 @@
   <section id="screen-layout" class="screen manager-panel">
     <div class="manager-row">
       <label>Форма расклада</label>
+      <span id="iz-ready" role="status" hidden></span>
       <div class="shape-row">
         <button type="button" class="shape-btn" data-shape="pyramid">🔺 Пирамида</button>
         <button type="button" class="shape-btn" data-shape="turtle">🐢 Черепаха</button>
@@ -465,7 +466,8 @@
       <div class="match-icon"></div>
       <div class="match-tr"></div>
       <div class="match-ru"></div>
-      <button id="replay-btn" title="Повторить произношение">🔊 Повторить</button>
+      <button id="replay-btn" type="button" title="Повторить произношение">🔊 Повторить</button>
+      <div id="iz-voice-note" hidden>Для озвучки без сети нужен турецкий голос на устройстве.</div>
     </div>
   </div>
 
@@ -484,6 +486,7 @@
   <script src="icons.js"></script>
   <script src="wordbank.js"></script>
   <script src="mahjong-layout.js"></script>
+  <script src="mahjong-iznik.js"></script>
   <script src="script.js"></script>
   <script src="speech.js"></script>
   <script src="phrases.js"></script>
