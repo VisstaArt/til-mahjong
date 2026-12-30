@@ -46,6 +46,12 @@ B1: antilop | bufalo | bıldırcın | deniz salyangozu | denizatı | istiridye |
 B1: kılıç balığı | mercan | porsuk | rakun | sürü | sırtlan | vatoz | yaban domuzu | yaban tavşanı | yaban ördeği
 B1: çakal | çita | şempanze
 B2: karaca | mors | mürekkep balığı | sülün | vaşak
+A1: eşek | deve | köpek yavrusu | fare | Japon balığı
+A2: tay | oğlak | yarasa | kanguru | koala | kutup ayısı | hamsi | levrek | çipura | somon
+A2: alabalık | palyaço balığı | deniz kaplumbağası | kalamar | bukalemun | solucan
+B1: köstebek | su samuru | tembel hayvan | oklu kirpi | ren geyiği | bizon | dağ keçisi | alpaka | panter | lemur
+B1: surikat | orangutan | sazan | uskumru | yılan balığı | balon balığı | denizkestanesi | iguana | kobra | semender
+B2: gelincik | karıncayiyen | kar leoparı | kalkan | iribaş | kırkayak | çıyan
 
 [bathroom] default=B1
 A1: ayna | banyo | diş fırçası | diş macunu | duş | havlu | sabun | tuvalet kağıdı | çamaşır makinesi | çöp kovası
@@ -60,6 +66,10 @@ A1: kuş | martı | papağan
 A2: baykuş | bülbül | flamingo | kanarya | karga | kartal | serçe
 B1: ağaçkakan | doğan | tukan | şahin
 B2: ardıç kuşu | baykuşcuk
+A1: civciv
+A2: tavus kuşu | kuğu | pelikan | kırlangıç | muhabbet kuşu | ördek yavrusu
+B1: balıkçıl | turna | saksağan | kakadu | sinek kuşu | akbaba | kuzgun | karabatak
+B2: kızılgerdan | saka | yalıçapkını | ibibik | ispinoz
 
 [body] default=B1
 A1: ayak | ağız | bacak | baş | baş, kafa | beden | boy | boyun | burun | dil
@@ -250,6 +260,9 @@ B1: nevresim | yatak başlığı | şilte
 A1: arı | böcek | karınca | kelebek | sinek
 A2: sivrisinek | uğur böceği | çekirge | örümcek
 B1: ateş böceği | bit | ipek böceği | pire | tahta kurusu | yusufçuk
+A2: tırtıl | eşek arısı | hamam böceği | kene
+B1: güve | bombus arısı | peygamberdevesi | ağustos böceği | cırcır böceği | tarantula
+B2: geyik böceği | mayıs böceği | yaprak biti
 
 [kitchen] default=A2
 A1: bardak | bulaşık makinesi | buzdolabı | bıçak | fincan | fırın | kase | kaşık | kupa | lavabo

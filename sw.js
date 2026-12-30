@@ -6,11 +6,11 @@
 // Чтобы приложение работало без интернета целиком, при установке кладём в кеш не
 // только код, но и все данные (слова, фразы, диалоги, грамматику) — списки файлов
 // берём из их manifest.json, так что новые темы попадают в кеш сами.
-const CACHE_NAME = "til-mahjong-v53";
+const CACHE_NAME = "til-mahjong-v54";
 
 const IZ_ART = Array.from({ length: 35 }, (_, i) => `./assets/iznik/mini-${i}.webp`);
 for(let i=35;i<40;i++) IZ_ART.push(`./assets/iznik/mini-${i}.jpg`);
-IZ_ART.push("./assets/iznik/mini-40.jpg");
+IZ_ART.push("./assets/iznik/mini-40.jpg","./assets/iznik/mini-41.webp");
 const WORD_MANIFEST = "./assets/words/manifest.json";
 const WORD_LEVELS = "./assets/words/levels.json";
 const wordFiles = topics => [WORD_LEVELS, ...topics.map(t => `./assets/words/${t.slug}.json`)];
@@ -70,18 +70,23 @@ async function cacheWords(cache) {
   await cache.add(reload(WORD_MANIFEST));
   const topics = await (await cache.match(WORD_MANIFEST)).json();
   const files = wordFiles(topics);
+  const counts = new Map(topics.map(t => [`./assets/words/${t.slug}.json`, t.count]));
   for (let i = 0; i < files.length; i += 5) {
     await Promise.all(files.slice(i, i + 5).map(async url => {
-      // При переразметке меняются только уровни. Не переносим старую таблицу.
+      // Уровни обновляем всегда, темы с новыми словами загружаем заново.
       const saved = url === WORD_LEVELS ? null : await caches.match(url);
-      if (saved?.ok) await cache.put(url, saved);
-      else await cache.add(reload(url));
+      // Даже если старый воркер уже получил новый манифест, файл темы мог остаться старым.
+      if (saved?.ok && (await saved.clone().json().catch(() => null))?.length === counts.get(url)) {
+        await cache.put(url, saved);
+      } else {
+        await cache.add(reload(url));
+      }
     }));
   }
 }
 
 self.addEventListener("message", event => {
-  if (event.data !== "iznik-status-v53" || !event.ports[0]) return;
+  if (event.data !== "iznik-status-v54" || !event.ports[0]) return;
   const reply = ok => event.ports[0].postMessage(ok);
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);

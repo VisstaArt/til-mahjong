@@ -20,31 +20,39 @@ const MahjongTopics = (() => {
     "Овощи и грибы": "bamya|enginar|kuşkonmaz|mantar|patlıcan"
   },
   "animals": {
-    "Домашние питомцы": "evcil hayvan|guinea pig|hamster|kedi|kedi yavrusu|köpek|tavşan",
-    "На ферме": "boğa|dana|koyun|koç|sürü|at|inek|keçi|kuzu",
-    "Дикие животные леса": "geyik|karaca|kirpi|kunduz|porsuk|rakun|sincap|sıçan|vaşak|yaban domuzu|yaban tavşanı|ayı|kurt|tilki",
-    "Саванна и джунгли": "antilop|bufalo|fil|gergedan|goril|hipopotam|kaplan|leopar|maymun|panda|sırtlan|zebra|zürafa|çakal|çita|şempanze|aslan",
-    "Рыбы": "balık|denizatı|köpek balığı|kılıç balığı|ton balığı|vatoz|sardalya",
+    "Домашние питомцы": "evcil hayvan|guinea pig|hamster|kedi|kedi yavrusu|köpek|tavşan|köpek yavrusu|Japon balığı",
+    "На ферме": "boğa|dana|koyun|koç|sürü|at|inek|keçi|kuzu|eşek|deve|tay|oğlak|alpaka",
+    "Дикие животные леса": "geyik|karaca|kirpi|kunduz|porsuk|rakun|sincap|sıçan|vaşak|yaban domuzu|yaban tavşanı|ayı|kurt|tilki|fare|köstebek|yarasa|su samuru|gelincik",
+    "Саванна и джунгли": "antilop|bufalo|fil|gergedan|goril|hipopotam|kaplan|leopar|maymun|panda|sırtlan|zebra|zürafa|çakal|çita|şempanze|aslan|oklu kirpi|panter|surikat|orangutan|lemur",
+    "Рыбы": "balık|denizatı|köpek balığı|kılıç balığı|ton balığı|vatoz|sardalya|hamsi|levrek|çipura|somon|alabalık|sazan|uskumru|kalkan|yılan balığı|Japon balığı|palyaço balığı|balon balığı",
     "Морские млекопитающие": "balina|fok|mors|yunus",
-    "Морские беспозвоночные": "ahtapot|deniz salyangozu|deniz yıldızı|denizanası|istiridye|mercan|midye|mürekkep balığı|yengeç|karides|istakoz",
-    "Рептилии и амфибии": "kaplumbağa|kertenkele|kurbağa|timsah|yılan",
-    "Домашние птицы": "hindi|horoz|kaz|tavuk|ördek",
+    "Морские беспозвоночные": "ahtapot|deniz salyangozu|deniz yıldızı|denizanası|istiridye|mercan|midye|mürekkep balığı|yengeç|karides|istakoz|denizkestanesi|kalamar",
+    "Рептилии и амфибии": "kaplumbağa|kertenkele|kurbağa|timsah|yılan|deniz kaplumbağası|bukalemun|iguana|kobra|semender|iribaş",
+    "Домашние птицы": "hindi|horoz|kaz|tavuk|ördek|civciv|ördek yavrusu",
     "Дикие птицы": "devekuşu|güvercin|leylek|penguen|yaban ördeği|keklik|bıldırcın|sülün",
-    "Мир животных": "akrep|salyangoz|hayvan"
+    "Мир животных": "akrep|salyangoz|hayvan",
+    "Север и горы": "kutup ayısı|ren geyiği|dağ keçisi|kar leoparı",
+    "Рыба на рынке": "hamsi|levrek|çipura|somon|alabalık|sazan|uskumru|kalkan|yılan balığı|sardalya|ton balığı",
+    "Многоножки и черви": "kırkayak|çıyan|solucan",
+    "Животные Австралии": "kanguru|koala",
+    "Животные Америки": "tembel hayvan|karıncayiyen|bizon|alpaka",
+    "Детёныши": "tay|oğlak|köpek yavrusu|civciv|ördek yavrusu|dana|kuzu|kedi yavrusu"
   },
   "birds": {
-    "Певчие и лесные птицы": "ardıç kuşu|ağaçkakan|bülbül|kanarya|karga|serçe|kuş",
-    "Хищные птицы и совы": "baykuş|baykuşcuk|doğan|kartal|şahin",
-    "Птицы у воды": "flamingo|martı|kaz|leylek|penguen|ördek|yaban ördeği",
-    "Экзотические птицы": "papağan|tukan|devekuşu",
-    "Домашние птицы": "güvercin|hindi|horoz|kaz|tavuk|ördek",
+    "Певчие и лесные птицы": "ardıç kuşu|ağaçkakan|bülbül|kanarya|karga|serçe|kuş|kırlangıç|saksağan|kızılgerdan|saka|kuzgun|ibibik|ispinoz",
+    "Хищные птицы и совы": "baykuş|baykuşcuk|doğan|kartal|şahin|akbaba",
+    "Птицы у воды": "flamingo|martı|kaz|leylek|penguen|ördek|yaban ördeği|kuğu|pelikan|balıkçıl|turna|yalıçapkını|ördek yavrusu|karabatak",
+    "Экзотические птицы": "papağan|tukan|devekuşu|tavus kuşu|muhabbet kuşu|kakadu|sinek kuşu",
+    "Домашние птицы": "güvercin|hindi|horoz|kaz|tavuk|ördek|muhabbet kuşu|civciv|ördek yavrusu",
     "Полевые птицы": "keklik|bıldırcın|sülün"
   },
   "insects": {
-    "В саду и на лугу": "arı|ateş böceği|böcek|karınca|uğur böceği|yusufçuk|çekirge",
-    "Бабочки и шелкопряды": "ipek böceği|kelebek",
+    "В саду и на лугу": "arı|ateş böceği|böcek|karınca|uğur böceği|yusufçuk|çekirge|peygamberdevesi|ağustos böceği|cırcır böceği|geyik böceği|mayıs böceği|yaprak biti",
+    "Бабочки и шелкопряды": "ipek böceği|kelebek|tırtıl|güve",
     "Мухи и паразиты": "bit|pire|sinek|sivrisinek|tahta kurusu",
-    "Паукообразные": "örümcek|akrep"
+    "Паукообразные": "örümcek|akrep|kene|tarantula",
+    "Пчёлы и осы": "eşek arısı|bombus arısı|arı",
+    "Домашние вредители": "güve|hamam böceği|tahta kurusu|sinek"
   },
   "plants": {
     "Деревья": "akçaağaç|huş ağacı|meşe|söğüt|çam ağacı|çınar|ağaç|palmiye",
@@ -378,7 +386,7 @@ const MahjongTopics = (() => {
     "Договор и право": "madde (sözleşme)|fesih|zamanaşımı|hukuki görüş|mevzuat|yaptırım|gizlilik maddesi"
   }
 };
-  const links = {"bektaşı üzümü":["крыжовник","Еда и напитки","noun"],"dut":["тутовая ягода","Еда и напитки","noun"],"frenk üzümü":["черная смородина","Еда и напитки","noun"],"ayva":["айва","Еда и напитки","noun"],"kiraz":["черешня","Еда и напитки","noun"],"sardalya":["сардина","Еда и напитки","noun"],"karides":["креветки","Еда и напитки","noun"],"istakoz":["раки / омар","Еда и напитки","noun"],"kaz":["гусь","Животные","noun"],"leylek":["журавль","Животные","noun"],"penguen":["пингвин","Животные","noun"],"ördek":["утка","Животные","noun"],"yaban ördeği":["дикая утка","Животные","noun"],"devekuşu":["страус","Животные","noun"],"güvercin":["голубь","Животные","noun"],"hindi":["индейка","Животные","noun"],"horoz":["петух","Животные","noun"],"tavuk":["курица","Животные","noun"],"keklik":["куропатка","Животные","noun"],"bıldırcın":["перепел","Животные","noun"],"sülün":["фазан","Животные","noun"],"akrep":["скорпион","Животные","noun"],"ağaç":["дерево","Природа и погода","noun"],"palmiye":["пальма","Природа и погода","noun"],"dereotu":["укроп","Овощи","noun"],"roka":["руккола","Овощи","noun"],"dal":["ветвь","Природа и погода","noun"],"tohum":["семя","Природа и погода","noun"],"yaprak":["лист","Природа и погода","noun"],"vermek":["давать","Семья и отношения","verb"],"getirmek":["приносить","Семья и отношения","verb"],"götürmek":["отвезти","Семья и отношения","verb"],"bağışlamak":["прощать","Эмоции и чувства","verb"],"gülmek":["смеяться","Эмоции и чувства","verb"],"hissetmek":["чувствовать","Эмоции и чувства","verb"],"kayıtsız kalmak":["оставаться равнодушным","Эмоции и чувства","verb"],"mutlu olmak":["быть счастливым","Эмоции и чувства","verb"],"sevmek":["любить","Эмоции и чувства","verb"],"güvenmek":["доверять","Семья и отношения","verb"],"istemek":["хотеть","Семья и отношения","verb"],"hatırlamak":["вспоминать","Семья и отношения","verb"],"unutmak":["забыть","Семья и отношения","verb"],"seçmek":["выбирать","Семья и отношения","verb"],"çözmek":["решать","Семья и отношения","verb"],"bulmak":["найти","Семья и отношения","verb"],"anlaşmak":["договориться","Семья и отношения","verb"],"evlenmek":["жениться","Семья и отношения","verb"],"kavga etmek":["ссориться","Семья и отношения","verb"],"yardım almak":["получить помощь","Семья и отношения","verb"],"giyinmek":["одеваться","Одежда и аксессуары","verb"],"soyunmak":["раздеваться","Одежда и аксессуары","verb"],"çay demlemek":["заваривать чай","Еда и напитки","verb"],"içmek":["пить","Еда и напитки","verb"],"yemek yemek":["есть еду","Еда и напитки","verb"],"araba kiralamak":["аренда автомобиля","Транспорт и вождение","verb"],"yolda olmak":["быть в пути","Направления и предлоги","verb"],"alışveriş yapmak":["делать покупки","Покупки и магазины","verb"],"basketbol oynamak":["играть в баскетбол","Спорт и игры","verb"],"bisiklet sürmek":["кататься на велосипеде","Спорт и игры","verb"],"vücut geliştirmek":["заниматься бодибилдингом","Спорт и игры","verb"],"yarışmak":["соревноваться","Спорт и игры","verb"],"Futbol oynamak":["играть в футбол","Спорт и игры","noun"],"kaybetmek":["потерять","Семья и отношения","verb"],"sakatlanmak":["травмироваться","Спорт и игры","verb"],"donmak":["замерзать","Природа и погода","verb"],"yağmak":["идет дождь","Природа и погода","verb"],"durak":["остановка","Город и места","noun"],"otobüs durağı":["автобусная остановка","Город и места","noun"],"gemi":["корабль","Город и места","preposition"]};
+  const links = {"bektaşı üzümü":["крыжовник","Еда и напитки","noun"],"dut":["тутовая ягода","Еда и напитки","noun"],"frenk üzümü":["черная смородина","Еда и напитки","noun"],"ayva":["айва","Еда и напитки","noun"],"kiraz":["черешня","Еда и напитки","noun"],"sardalya":["сардина","Еда и напитки","noun"],"karides":["креветки","Еда и напитки","noun"],"istakoz":["раки / омар","Еда и напитки","noun"],"kaz":["гусь","Животные","noun"],"leylek":["журавль","Животные","noun"],"penguen":["пингвин","Животные","noun"],"ördek":["утка","Животные","noun"],"yaban ördeği":["дикая утка","Животные","noun"],"devekuşu":["страус","Животные","noun"],"güvercin":["голубь","Животные","noun"],"hindi":["индейка","Животные","noun"],"horoz":["петух","Животные","noun"],"tavuk":["курица","Животные","noun"],"keklik":["куропатка","Животные","noun"],"bıldırcın":["перепел","Животные","noun"],"sülün":["фазан","Животные","noun"],"akrep":["скорпион","Животные","noun"],"ağaç":["дерево","Природа и погода","noun"],"palmiye":["пальма","Природа и погода","noun"],"dereotu":["укроп","Овощи","noun"],"roka":["руккола","Овощи","noun"],"dal":["ветвь","Природа и погода","noun"],"tohum":["семя","Природа и погода","noun"],"yaprak":["лист","Природа и погода","noun"],"vermek":["давать","Семья и отношения","verb"],"getirmek":["приносить","Семья и отношения","verb"],"götürmek":["отвезти","Семья и отношения","verb"],"bağışlamak":["прощать","Эмоции и чувства","verb"],"gülmek":["смеяться","Эмоции и чувства","verb"],"hissetmek":["чувствовать","Эмоции и чувства","verb"],"kayıtsız kalmak":["оставаться равнодушным","Эмоции и чувства","verb"],"mutlu olmak":["быть счастливым","Эмоции и чувства","verb"],"sevmek":["любить","Эмоции и чувства","verb"],"güvenmek":["доверять","Семья и отношения","verb"],"istemek":["хотеть","Семья и отношения","verb"],"hatırlamak":["вспоминать","Семья и отношения","verb"],"unutmak":["забыть","Семья и отношения","verb"],"seçmek":["выбирать","Семья и отношения","verb"],"çözmek":["решать","Семья и отношения","verb"],"bulmak":["найти","Семья и отношения","verb"],"anlaşmak":["договориться","Семья и отношения","verb"],"evlenmek":["жениться","Семья и отношения","verb"],"kavga etmek":["ссориться","Семья и отношения","verb"],"yardım almak":["получить помощь","Семья и отношения","verb"],"giyinmek":["одеваться","Одежда и аксессуары","verb"],"soyunmak":["раздеваться","Одежда и аксессуары","verb"],"çay demlemek":["заваривать чай","Еда и напитки","verb"],"içmek":["пить","Еда и напитки","verb"],"yemek yemek":["есть еду","Еда и напитки","verb"],"araba kiralamak":["аренда автомобиля","Транспорт и вождение","verb"],"yolda olmak":["быть в пути","Направления и предлоги","verb"],"alışveriş yapmak":["делать покупки","Покупки и магазины","verb"],"basketbol oynamak":["играть в баскетбол","Спорт и игры","verb"],"bisiklet sürmek":["кататься на велосипеде","Спорт и игры","verb"],"vücut geliştirmek":["заниматься бодибилдингом","Спорт и игры","verb"],"yarışmak":["соревноваться","Спорт и игры","verb"],"Futbol oynamak":["играть в футбол","Спорт и игры","noun"],"kaybetmek":["потерять","Семья и отношения","verb"],"sakatlanmak":["травмироваться","Спорт и игры","verb"],"donmak":["замерзать","Природа и погода","verb"],"yağmak":["идет дождь","Природа и погода","verb"],"durak":["остановка","Город и места","noun"],"otobüs durağı":["автобусная остановка","Город и места","noun"],"gemi":["корабль","Город и места","preposition"],"civciv":["цыплёнок","Птицы","noun"],"ördek yavrusu":["утёнок","Птицы","noun"]};
   const normalize = s => s.trim().normalize('NFC').toLocaleLowerCase('tr-TR');
   const searchable = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').trim();
   const compiled = {};

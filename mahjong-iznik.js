@@ -46,6 +46,18 @@ const Iznik = (() => {
   sheets.forEach((line, sheet) => line.split(' ').forEach((key, cell) => {
     if(key!=='__') pictures.set(key.replace(/_/g,' '), {sheet, cell});
   }));
+  // Лист 41 — девять рядов по девять иллюстраций с белыми полями.
+  [
+    ["eşek","deve","tay","oğlak","köpek yavrusu","fare","köstebek","yarasa","su samuru"],
+    ["gelincik","kanguru","koala","tembel hayvan","karıncayiyen","oklu kirpi","kutup ayısı","ren geyiği","bizon"],
+    ["dağ keçisi","alpaka","panter","kar leoparı","lemur","surikat","orangutan","hamsi","levrek"],
+    ["çipura","somon","alabalık","sazan","uskumru","kalkan","yılan balığı","japon balığı","palyaço balığı"],
+    ["balon balığı","deniz kaplumbağası","denizkestanesi","kalamar","bukalemun","iguana","kobra","semender","iribaş"],
+    ["tavus kuşu","kuğu","pelikan","balıkçıl","turna","kırlangıç","saksağan","kızılgerdan","saka"],
+    ["yalıçapkını","muhabbet kuşu","kakadu","sinek kuşu","akbaba","kuzgun","civciv","ördek yavrusu","karabatak"],
+    ["ibibik","ispinoz","tırtıl","güve","eşek arısı","bombus arısı","peygamberdevesi","ağustos böceği","cırcır böceği"],
+    ["hamam böceği","geyik böceği","mayıs böceği","yaprak biti","kene","tarantula","kırkayak","çıyan","solucan"],
+  ].flat().forEach((key,cell)=>pictures.set(key,{sheet:41,cell}));
   pictures.set('uçmak',{sheet:40,cell:0});
   pictures.set('kukumav',pictures.get('baykuşcuk'));
   pictures.set('frambuaz',pictures.get('ahududu'));
@@ -346,6 +358,7 @@ const Iznik = (() => {
     },
   };
   function tileRect(sheet,cell){
+    if(sheet===41)return [((cell%9)*112+3)/1008,(Math.floor(cell/9)*112+3)/1008,106/1008,106/1008];
     if(sheet===40)return [0,0,1,1];
     const edges=rows[sheet] || [0,100,200,300,400,500,600,700,800];
     const side=edges.length-1, col=cell%side, row=Math.floor(cell/side);
@@ -431,6 +444,7 @@ const Iznik = (() => {
     'cımbız parfüm ruj tarak bigudi oje koltuk kask dambil madalya dart kano '+
     'bilezik broş zincir bilardo bowling öpmek'
   ).split(' '));
+  for(const key of ["eşek","deve","fare","yarasa","kanguru","koala","tembel hayvan","oklu kirpi","kutup ayısı","panter","japon balığı","bukalemun","kobra","tavus kuşu","kuğu","pelikan","kırlangıç","sinek kuşu","civciv","ördek yavrusu","tırtıl","peygamberdevesi","hamam böceği","solucan"]) clearArt.add(key);
   const shortCaption=new Map(Object.entries({
     "baharatlı":"пряный","eksik":"неполный","eski moda":"старомодный","halsiz":"без сил","karma":"комби-кожа","katı":"твёрдый","pişmiş":"готовый","sığ":"мелкий","tertemiz":"чистейший","ızgara":"на гриле","adisyon":"счёт в кафе","spesiyal":"фирм. блюдо","alkol":"алкоголь","oda ısısında":"комнатной t°","tatlı (içki)":"сладкий","koyu sütlü":"с молоком","paket":"упаковка","rahatsız olmak":"ощущать дискомфорт","kayıtsız kalmak":"быть равнодушным","seyahat sigortası":"турстраховка","alet":"тренажёр","duruş":"осанка","tekrar":"повтор","yüzme yarışması":"заплыв","üyelik":"абонемент","bakiye":"баланс","danışma":"справочная","faiz":"процент","havale":"перевод","taksit":"рассрочка","tek yollu cadde":"улица в одну сторону","rezerve":"бронь","sanat (yer)":"искусство","müzik (yer)":"музыка","kilo":"вес в кг","bağırsak":"кишечник","diz kapağı":"надколенник","eğitim":"образование","sınıf defteri":"журнал","karbon kağıdı":"копирка","bu akşam":"сегодня вечером","dinleyici":"слушатель","performans":"выступление","telefon numarası":"№ телефона","enstrumantal müzik":"без вокала","oda müziği":"камерная музыка","gün ışığı tipi (film)":"плёнка для солнца","yapay ışık tipi (film)":"плёнка для ламп","poz sayıcı":"счётчик кадров","normal (benzin)":"бензин 82","su (araba)":"вода для авто","süper (benzin)":"бензин супер","saç maskesi":"маска для волос","saç serumu":"сыворотка для волос","saç yağı":"масло для волос","tırnak kremi":"крем для ногтей","vücut peelingi":"скраб","vücut sütü":"молочко","şampuan (yağlı saç için)":"для жирных волос","şampuan (kuru saç için)":"для сухих волос","saç jölesi":"гель для волос","krem":"крем","tıraş losyonu":"после бритья","yüz losyonu":"лосьон","renk açma":"осветление","mizanpli":"мытьё и укладка","şehir içi":"письмо по городу","ameliyat":"операция","dikkat":"внимание","kuruluk":"сухость","kızarıklık":"покраснение","muayene":"осмотр","rapor":"медсправка","yoğun bakım":"реанимация","yara merhemi":"мазь для ран","boğaz pastili":"пастилки","mide bozukluğu":"несварение","gargara":"полоскание","zatürree":"пневмония","apse":"нарыв","portföy":"портфель","kampanya":"рекламная кампания","müşteri sadakati":"лояльность","iş yükü":"нагрузка","mali tablo":"финотчёт","raporlama dönemi":"период отчёта","fesih":"расторжение","gizlilik maddesi":"пункт о тайне","arkadaki (diş)":"задний зуб","aşağıdaki (diş)":"нижний зуб","öndeki (diş)":"передний зуб","yukarıdaki (diş)":"верхний зуб","skor":"счёт","uzatma":"доп. время","boşluk":"пропуск","nokta":"точка","seçenek":"вариант","soru işareti":"знак вопроса","ünlem işareti":"знак «!»","gelecek":"будущий","32 mb hafıza":"память 32 МБ","amca":"дядя по отцу","dayı":"дядя по маме","hala":"тётя по отцу","kan bağı":"родство","kuzen":"кузен, кузина","yenge":"жена дяди","eş":"супруг(а)",
     'bekletmek':'выдерживать','bırakmak':'оставлять','vücut geliştirmek':'качать мышцы',
@@ -689,7 +703,7 @@ const Iznik = (() => {
         a.classList.add("iz-art-captioned");
         label(el,shortCaption.get(k)||tile.ru,'ru');
       }
-      const url='assets/iznik/mini-'+sheet+(sheet>=35?'.jpg':'.webp');
+      const url='assets/iznik/mini-'+sheet+(sheet>=35 && sheet<=40?'.jpg':'.webp');
       if(typeof Image!=="undefined") readSheet(url).then(src=>{
         if(!a.parentNode)return;
         if(src && paintMiniature(a,src,sheet,cell,large))return;
@@ -808,7 +822,7 @@ const Iznik = (() => {
       el.textContent=data===true ? "✓ Маджонг доступен без интернета" : "Для загрузки слов и картинок нужен интернет";
       channel.port1.close();
     };
-    sw.controller?.postMessage("iznik-status-v53",[channel.port2]);
+    sw.controller?.postMessage("iznik-status-v54",[channel.port2]);
   }
   return {deck,art,hasIllustration,label,fit,fitAll,checkOffline,preferCustom};
 })();
