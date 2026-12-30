@@ -2256,58 +2256,6 @@ body[data-screen="word-game"] .topbar { display: none; }
 .wg-ru { font-size: 0.95rem; font-weight: 600; text-align: center; line-height: 1.2; }
 .wg-clue.small .wg-ru { font-size: 0.82rem; }
 
-/* 🌧 Слова падают */
-.wg-rain { padding: 0; gap: 0; overflow: hidden; }
-.rain-field {
-  position: relative;
-  flex: 1;
-  overflow: hidden;
-  background: linear-gradient(180deg, rgba(31, 78, 107, 0.35), rgba(15, 26, 23, 0.2));
-  touch-action: manipulation;
-}
-.rain-drop {
-  position: absolute;
-  top: 0;
-  left: 0;
-  padding: 10px 14px;
-  border: none;
-  border-radius: 12px;
-  background: var(--word-bg);
-  color: var(--word-text);
-  font-size: 1.05rem;
-  font-weight: 700;
-  white-space: nowrap;
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
-  cursor: pointer;
-}
-.rain-drop.caught { background: var(--scale-3); color: #fff; transition: opacity 0.35s, transform 0.35s; opacity: 0; }
-.rain-drop.wrong { background: var(--danger); color: #fff; transition: opacity 0.35s; opacity: 0; }
-.rain-note {
-  position: absolute;
-  left: 50%;
-  bottom: 12px;
-  transform: translateX(-50%);
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--danger);
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.rain-target {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 96px;
-  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-  background: rgba(233, 196, 106, 0.12);
-  border-top: 2px solid var(--gold);
-}
-.rain-label { font-size: 0.8rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.05em; }
-.rain-listen { padding: 12px 16px; border: none; border-radius: 999px; background: var(--gold); color: #2a2110; font-weight: 800; font-size: 1rem; }
-
 /* 🔎 Найди слова */
 .search-grid {
   display: grid;
@@ -2657,4 +2605,144 @@ body[data-screen="game"] .match-card .match-icon.iz-no-art ~ .match-ru{
 @media(prefers-reduced-motion:no-preference){
   .iz-cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,#f4cb7721,transparent 57%);transform:translateX(-95%);animation:iz-gold 8s ease-in-out infinite}
   @keyframes iz-gold{0%,50%{transform:translateX(-95%)}90%,100%{transform:translateX(98%)}}
+}
+
+/* Общий стол для четырёх игр со словами */
+#screen-word-game {
+  background: radial-gradient(ellipse at 25% 0%,#175158 0,transparent 65%),linear-gradient(150deg,#0a353f,#051d29);
+  color:#fff9e9;
+}
+#screen-word-game .game-bar {padding:8px 14px;gap:8px;background:#051f2cc9}
+#screen-word-game .stats {gap:16px}
+#screen-word-game .stat {min-width:0}
+#screen-word-game .stat span:last-child {font-size:.98rem}
+#screen-word-game .controls {gap:5px}
+#screen-word-game .controls button {padding:7px 10px;min-height:36px;border-radius:10px}
+#screen-word-game .wg-main {justify-content:flex-start;overscroll-behavior:contain}
+.wg-main > * {flex-shrink:0}
+.wg-main button {font-family:inherit;touch-action:manipulation;cursor:pointer}
+.wg-main button:disabled {cursor:default}
+#wg-lives:empty {display:none}
+#wg-lives {padding:4px 0;font-size:.96rem}
+.wg-clue.illustrated .iz-art {background-color:#fff8e9;border-radius:9px;mix-blend-mode:normal;width:clamp(48px,9vh,82px);height:auto;aspect-ratio:1}
+.wg-clue.small.illustrated .iz-art {width:40px}
+.wg-ru,.wg-main .listen-tr,#wg-card-extra button {overflow-wrap:anywhere}
+.wg-clue .wg-num {color:inherit}
+.wg-main .wg-swatch {border-color:#bc9d5d}
+#wg-overlay .ferry-card {max-height:95dvh;overflow:auto;background:linear-gradient(165deg,#124954,#071e2c)}
+#wg-card-extra strong {width:100%;font-size:.9rem;color:#f1d18e}
+#wg-card-extra button,.rain-tools button,.rain-actions button,.listen-controls button,.listen-next {
+  min-height:40px;padding:7px 12px;border-radius:12px;font-size:.9rem;font-weight:650;
+  background:#19464e;color:#fff5d8;border:1px solid #9fcdc337
+}
+#wg-card-extra button {cursor:pointer}
+#screen-catalog .wg-card {border:1px solid #ebcc8744;background:linear-gradient(135deg,#184952,#0b313b);color:#fff6df;gap:5px}
+#screen-catalog .wg-card small {color:#d2e7e3;opacity:1}
+#screen-catalog .wg-card:active {border-color:#eaca81}
+#screen-word-game button:focus-visible {outline:3px solid #ffcc72;outline-offset:2px}
+
+/* Дождь. Оба ряда целиком в поле даже в начале и в конце пути. */
+#screen-word-game .wg-rain {padding:0;gap:0;overflow-y:auto}
+.rain-tools,.listen-controls {display:flex;gap:6px;align-items:center;justify-content:center;padding:4px 5px 8px}
+.rain-tools [aria-pressed=true],.rain-actions .rain-next,.listen-controls .listen-play,.listen-next {
+  background:linear-gradient(#ffe9ad,#eac076);color:#312415;border-color:#f9d991
+}
+.rain-tools button:disabled,.listen-controls button:disabled {opacity:.54}
+.rain-track {width:100%;height:3px;background:#34737a50}
+.rain-track div {height:100%;background:linear-gradient(90deg,#f7c572,#a5f5de);transform-origin:left}
+.rain-field {
+  flex:1 0 198px;position:relative;margin:8px auto;width:min(100%,650px);isolation:isolate;
+  background:radial-gradient(ellipse at 50% 105%,#307d8755,transparent 65%);
+}
+.rain-field::before,.rain-field::after {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse 1.6px 7px at 10% 40%,#91d8da55,transparent),
+    radial-gradient(ellipse 1.2px 5px at 63% 12%,#98dde060,transparent),
+    radial-gradient(circle 1.7px at 43% 80%,#ffda8988,transparent);
+  background-size:113px 173px;animation:wg-drizzle 9s linear infinite;
+  mask-image:linear-gradient(transparent,#000 21%,#000 80%,transparent)
+}
+.rain-field::after {background-size:179px 173px;animation-duration:5.8s;opacity:.65}
+@keyframes wg-drizzle {to{background-position:0 173px}}
+.rain-wave {
+  width:100%;position:relative;padding:4px 12px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(14px,3vh,34px) 12px;justify-items:center;
+}
+.rain-drop {
+  max-width:100%;min-width:min(100%,108px);min-height:48px;padding:9px 14px;
+  overflow-wrap:anywhere;line-height:1.16;letter-spacing:.01em;font-weight:720;font-size:clamp(1rem,4.6vw,1.24rem);
+  background:linear-gradient(165deg,#fffdf4,#ffedc8);color:#3a2919;border-radius:15px;border:1px solid #ffedc7;
+  box-shadow:inset 0 0 0 3px #fff8e9,inset 0 0 0 4px #c0944955,0 4px #ae8248,0 8px 14px #051b285e;
+  transition:background-color .18s,opacity .18s;user-select:none;-webkit-user-select:none
+}
+.rain-drop:nth-child(even) {transform:translateY(15px)}
+.rain-drop.right {background:#b6f0cf;box-shadow:0 0 0 2px #f1ffdb,0 4px #589679,0 0 22px #70fcc273}
+.rain-drop.wrong {background:#ffc4b4;box-shadow:0 4px #ac5a49}
+.rain-drop.dim {opacity:.42}
+.rain-prompt {padding:9px 10px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #ebc47773;background:#041f2bbb}
+.rain-status,.search-status,.listen-status {text-align:center;line-height:1.24;font-size:.9rem;color:#ffe1a6;overflow-wrap:anywhere}
+.rain-status.good {color:#aff2ce;font-weight:750}
+.rain-status.miss {color:#ffbeaa}
+.rain-target {display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:510px;min-height:94px;margin:auto}
+.rain-clue {flex:1;text-align:center;overflow-wrap:anywhere}
+.rain-clue strong {color:#a6f3c6;display:block;margin-bottom:5px}
+.rain-clue .wg-clue {flex-direction:row;justify-content:center;gap:9px}
+.rain-clue .wg-clue .wg-ru {font-size:clamp(1rem,4.6vw,1.2rem);font-weight:700}
+.rain-clue .wg-clue.illustrated .iz-art,.rain-clue img {width:clamp(48px,16vw,72px);height:auto}
+.rain-actions {display:grid;gap:6px}
+.rain-actions button,.rain-tools button {padding-inline:10px}
+.rain-actions button[hidden],.listen-next[hidden] {display:none}
+.search-status {margin:0 auto;min-height:1.3em}
+.search-clues {width:100%;max-width:520px;margin:0 auto}
+.search-grid .search-cell,.listen-option,.cross-key {box-shadow:inset 0 -2px #79552442,0 2px 4px #0001}
+.search-grid .search-cell.sel {background:#f7cf78}
+.search-clue {border:1px solid #cef5ef26}
+.search-clue .search-word {overflow-wrap:anywhere}
+.wg-cross .cross-current .wg-clue {flex-direction:row;gap:8px}
+.wg-cross .cross-len,.wg-cross .cross-clue-num {flex:none}
+.wg-cross .cross-clues {max-width:600px}
+.wg-listen .listen-controls {padding-bottom:0}
+.wg-listen .listen-status {font-size:1.1rem;font-weight:700}
+.wg-listen .listen-option {min-height:clamp(85px,16vh,150px);padding:8px;border-color:#dcb97994}
+.wg-listen .listen-option.correct {border-color:#7ad999}
+.wg-listen .listen-option.wrong {color:#401b17;background:#ffc3ab}
+.listen-feedback {display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:40px}
+.listen-feedback .listen-next {flex:none}
+.wg-listen .wg-clue.illustrated .iz-art {mix-blend-mode:multiply;background:none}
+.wg-clue.illustrated .iz-art canvas {border-radius:9px}
+.rain-field.still::before,.rain-field.still::after {animation-play-state:paused}
+.wg-main .cross-cell.bad {animation:quiz-shake .24s ease}
+.wg-main .cross-cell.bad:has(b:not(:empty)) {color:var(--word-text);background:#ffe8a8}
+@media(max-width:420px){
+  #screen-word-game:has(.wg-search) .stats {gap:6px}
+  #screen-word-game:has(.wg-search) .controls button {padding-inline:6px}
+}
+@media(max-width:580px){
+  #screen-word-game .game-bar {padding:6px 8px;gap:4px}
+  #screen-word-game .stats {gap:10px}
+  #screen-word-game .stat span:last-child {font-size:.86rem}
+  #screen-word-game .controls button {font-size:.81rem;padding:6px 8px}
+  #screen-word-game .controls {margin-left:auto}
+  .rain-tools button,.listen-controls button {padding:6px 8px;font-size:.83rem}
+  .rain-drop {padding:8px}
+  .search-clues {gap:5px}
+  .search-clue {padding:5px 2px}
+}
+@media(max-height:540px){
+  #screen-word-game .game-bar {padding:3px 8px}
+  #wg-lives {padding:0;font-size:.8rem}
+  .rain-field {flex-basis:130px;margin:2px auto}
+  .rain-wave {gap:10px;padding:1px 10px 14px}
+  .rain-drop {min-height:42px;padding:5px 9px;font-size:1rem}
+  .rain-drop:nth-child(even) {transform:translateY(7px)}
+  .rain-prompt {padding:4px 9px 6px}
+  .rain-target {min-height:52px;max-width:650px}
+  .rain-clue .wg-clue.illustrated .iz-art {width:42px}
+  .rain-actions {display:flex}
+  .rain-tools {padding:1px 5px 3px}
+  .rain-tools button {min-height:34px;padding:4px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .rain-field::before,.rain-field::after {animation:none}
+  .rain-field .rain-wave {top:40%!important;transform:translateY(-40%)!important}
 }

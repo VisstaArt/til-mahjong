@@ -854,7 +854,7 @@ const Iznik = (() => {
       el.textContent=data===true ? "✓ Маджонг доступен без интернета" : "Для загрузки слов и картинок нужен интернет";
       channel.port1.close();
     };
-    sw.controller?.postMessage("iznik-status-v58",[channel.port2]);
+    sw.controller?.postMessage("iznik-status-v59",[channel.port2]);
   }
   return {deck,art,hasIllustration,label,fit,fitAll,checkOffline,preferCustom};
 })();

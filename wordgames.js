@@ -11,10 +11,10 @@ let wgToken = 0;
 let wgRaf = 0;
 
 const WORD_GAMES = [
-  { id: "rain", emoji: "🌧", title: "Слова падают", hint: "лови нужное слово, пока не упало", min: 6 },
-  { id: "search", emoji: "🔎", title: "Найди слова", hint: "слова спрятаны в сетке букв", min: 6 },
-  { id: "cross", emoji: "✏️", title: "Кроссворд", hint: "вписать слова по подсказкам", min: 6 },
-  { id: "listen", emoji: "👂", title: "Слушай и найди", hint: "услышала слово — найди его", min: 6 },
+  { id: "rain", emoji: "🌧", title: "Слова падают", hint: "в своём темпе или за 10 секунд", min: 6 },
+  { id: "search", emoji: "🔎", title: "Найди слова", hint: "по прямой и по диагонали", min: 6 },
+  { id: "cross", emoji: "✏️", title: "Кроссворд", hint: "впиши слова по подсказкам", min: 6 },
+  { id: "listen", emoji: "👂", title: "Слушай и найди", hint: "с повтором и замедлением", min: 6 },
 ];
 
 // --- общее ---
@@ -29,9 +29,9 @@ function wgLetters(w, min, max) {
 // n разных слов: чем хуже выучено, тем вероятнее (взвешенная случайная выборка).
 function wgPick(n, filter = () => true) {
   const seen = new Set();
-  const deck = getActiveDeck().filter((w) => filter(w) && !seen.has(w.tr) && seen.add(w.tr));
+  const deck = getMahjongDeck().filter((w) => filter(w) && !seen.has(w.tr) && seen.add(w.tr));
   return deck
-    .map((w) => ({ w, k: Math.random() ** (1 / Math.max(0.4, getWordBox(w.tr).weight)) }))
+    .map((w) => ({ w, k: Math.random() ** (1 / Math.max(0.4, getWordBox(w.progressKey || w.tr).weight)) }))
     .sort((a, b) => b.k - a.k)
     .slice(0, n)
     .map((x) => x.w);
@@ -44,7 +44,9 @@ function wgClue(w, cls = "") {
     el.innerHTML = `<span class="wg-swatch" style="background:${COLOR_WORDS[w.tr]}"></span>`;
   } else if (NUMBER_VALUES[w.tr]) {
     el.innerHTML = `<span class="wg-num">${NUMBER_VALUES[w.tr]}</span>`;
-  } else if (w.icon) {
+  } else if (typeof Iznik !== "undefined" && Iznik.art(el, w, true, () => {})) {
+    el.classList.add("illustrated");
+  } else if (w.icon && (typeof textClues === "undefined" || !textClues.has(w.tr))) {
     const img = document.createElement("img");
     img.src = w.icon;
     img.alt = "";
@@ -55,6 +57,44 @@ function wgClue(w, cls = "") {
   ru.textContent = w.ru;
   el.appendChild(ru);
   return el;
+}
+function wgCanSpeak() {
+  return "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+}
+let wgVoiceId = 0;
+function wgSay(text, rate = 0.85, unavailable = () => {}) {
+  if (muted || !wgCanSpeak()) return unavailable();
+  const id = ++wgVoiceId;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const voice = getSelectedVoice();
+    u.lang = voice?.lang || "tr-TR";
+    if (voice) u.voice = voice;
+    u.rate = rate;
+    u.onerror = () => { if (id === wgVoiceId) unavailable(); };
+    speechSynthesis.speak(u);
+  } catch { unavailable(); }
+}
+function wgRecord(g, word, ok) {
+  if (!ok) g.review.set(word.tr, word);
+  bumpWordStreak(word.progressKey || word.tr, ok);
+}
+function wgReview(g) {
+  if (!g.review.size) return;
+  const extra = document.getElementById("wg-card-extra");
+  const label = document.createElement("strong");
+  label.textContent = "Повторить после игры";
+  extra.appendChild(label);
+  for (const word of g.review.values()) {
+    const item = document.createElement("button");
+    item.type = "button";
+    const audible = !muted && wgCanSpeak();
+    item.textContent = (audible ? "▶ " : "") + word.tr + " — " + word.ru;
+    item.disabled = !audible;
+    item.onclick = () => wgSay(word.tr, 0.7);
+    extra.appendChild(item);
+  }
 }
 function wgAlive(token) {
   return wg && wg.token === token && document.body.dataset.screen === "word-game";
@@ -89,7 +129,8 @@ function wgOpen(id) {
   clearInterval(wg && wg.timer);
   const game = WORD_GAMES.find((g) => g.id === id);
   wgToken++;
-  wg = { id, token: wgToken, score: 0, combo: 0, bestCombo: 0 };
+  wgVoiceId++;
+  wg = { id, review: new Map(), token: wgToken, score: 0, combo: 0, bestCombo: 0 };
   document.getElementById("wg-title").textContent = `${game.emoji} ${game.title}`;
   document.getElementById("wg-overlay").classList.add("hidden");
   document.getElementById("wg-main").innerHTML = "";
@@ -129,6 +170,7 @@ function wgFinish({ emoji, title, text, extra = "", counts = true }) {
   document.getElementById("wg-card-title").textContent = title;
   document.getElementById("wg-card-text").textContent = text;
   document.getElementById("wg-card-extra").innerHTML = extra;
+  wgReview(wg);
   document.getElementById("wg-again-btn").onclick = () => startWordGame(id);
   ov.classList.remove("hidden");
   wg.over = true;
@@ -147,6 +189,7 @@ function wgBack() {
   cancelAnimationFrame(wgRaf);
   clearInterval(wg && wg.timer);
   wgToken++;
+  wgVoiceId++;
   wg = null;
   if ("speechSynthesis" in window) speechSynthesis.cancel();
   // Игра шла из «Занятия дня» — туда и возвращаемся (и слова темы больше не подставляем).
@@ -172,163 +215,205 @@ function startWordGame(id) {
 }
 
 // =====================================================================
-// 🌧 «Слова падают»: внизу — что поймать (картинка / перевод, иногда только на слух),
-// сверху падают турецкие слова. Тапнуть нужное, пока оно не упало. Ошибка или
-// упавшее нужное слово — минус жизнь; с каждым пойманным слова падают быстрее.
-// =====================================================================
+// 🌧 Четыре ответа начинают путь вместе. Длительность не зависит от высоты экрана.
 const RAIN_TARGETS = 20;
 const RAIN_LIVES = 3;
 
 function startRain() {
-  const game = WORD_GAMES[0];
-  const words = wgPick(40, (w) => w.tr.length <= 18);
-  if (words.length < game.min) return wgNotEnough(game);
+  const words = wgPick(40, w => w.ru && w.tr.length <= 24);
+  if (words.length < WORD_GAMES[0].min || new Set(words.map(w => w.ru)).size < 4) return wgNotEnough(WORD_GAMES[0]);
   const g = wgOpen("rain");
   const main = document.getElementById("wg-main");
-  main.innerHTML =
-    '<div class="rain-field"></div>' +
-    '<div class="rain-target"><span class="rain-label">Поймай:</span><div class="rain-clue"></div></div>';
+  main.innerHTML = `
+    <div class="rain-tools">
+      <button type="button" class="rain-mode" title="Переключить темп" aria-pressed="false">Без спешки ⇄</button>
+      <button type="button" class="rain-ear" aria-pressed="false">На слух</button>
+      <button type="button" class="rain-pause">Ⅱ Пауза</button>
+    </div>
+    <div class="rain-track"><div></div></div>
+    <div class="rain-field"><div class="rain-wave"></div></div>
+    <div class="rain-prompt">
+      <div class="rain-status" role="status"></div>
+      <div class="rain-target">
+        <div class="rain-clue"></div>
+        <div class="rain-actions">
+          <button type="button" class="rain-listen">▶ Повторить</button>
+          <button type="button" class="rain-next" hidden>Дальше →</button>
+        </div>
+      </div>
+    </div>`;
+  const part = name => main.querySelector(".rain-" + name);
   Object.assign(g, {
-    words,
-    field: main.querySelector(".rain-field"),
-    clueEl: main.querySelector(".rain-clue"),
-    drops: [],
-    target: null,
-    caught: 0,
-    lives: RAIN_LIVES,
-    speed: 46,
-    spawnEvery: 1.3,
-    sinceSpawn: 1,
-    spawnsWithoutTarget: 0,
-    targetIdx: 0,
-    last: performance.now(),
+    words, idx: 0, caught: 0, lives: RAIN_LIVES, timed: false, ear: false,
+    wave: part("wave"), clue: part("clue"), status: part("status"),
+    bar: part("track").firstElementChild, pause: part("pause"), next: part("next"),
+    mode: part("mode"), earBtn: part("ear"), replay: part("listen")
   });
   wgStat("Счёт", 0);
-  wgProgress("Поймано", `0/${RAIN_TARGETS}`);
+  wgProgress("Поймано", "0/" + RAIN_TARGETS);
   wgLives(g.lives, RAIN_LIVES);
-  rainNextTarget(g);
-  const token = g.token;
-  const loop = (now) => {
-    if (!wgAlive(token) || g.over) return;
-    rainTick(g, Math.min(0.05, (now - g.last) / 1000));
-    g.last = now;
-    wgRaf = requestAnimationFrame(loop);
+  g.mode.onclick = () => {
+    if (g.answered || g.over) return;
+    g.timed = !g.timed;
+    g.mode.textContent = g.timed ? "10 секунд ⇄" : "Без спешки ⇄";
+    g.mode.setAttribute("aria-pressed", String(g.timed));
+    rainReset(g);
   };
-  wgRaf = requestAnimationFrame(loop);
+  g.pause.onclick = () => rainPause(g, !g.paused);
+  g.earBtn.onclick = () => {
+    if (g.answered || g.over) return;
+    g.ear = !g.ear;
+    rainClue(g);
+    rainReset(g);
+    if (g.ear) rainReplay(g);
+  };
+  g.replay.onclick = () => rainReplay(g);
+  g.next.onclick = () => {
+    if (g.answered && !g.over) rainAdvance(g);
+  };
+  rainRound(g);
 }
 
-// sayAfter — через сколько мс произнести слово «на слух»: сначала должно дозвучать
-// только что пойманное (или правильное после ошибки).
-function rainNextTarget(g, sayAfter = 0) {
-  const target = (g.target = g.words[g.targetIdx++ % g.words.length]);
-  g.spawnsWithoutTarget = 2; // нужное слово появится почти сразу
-  // Каждое третье слово — только на слух (если звук есть).
-  g.listenOnly = g.targetIdx % 3 === 0 && !muted && "speechSynthesis" in window;
-  g.clueEl.innerHTML = "";
-  if (g.listenOnly) {
+function rainClue(g) {
+  if (muted || !wgCanSpeak()) g.ear = false;
+  g.earBtn.disabled = g.answered || muted || !wgCanSpeak();
+  g.earBtn.setAttribute("aria-pressed", String(g.ear));
+  g.earBtn.textContent = g.ear ? "Перевод" : "На слух";
+  g.replay.textContent = g.answered || g.ear || g.played ? "▶ Повторить" : "▶ Послушать";
+  g.replay.hidden = muted || !wgCanSpeak();
+  if (g.ear && !g.answered) g.clue.textContent = "Какое слово звучит?";
+  else g.clue.replaceChildren(wgClue(g.target, "small"));
+}
+function rainReplay(g) {
+  if (g.over || muted) return;
+  if (!g.answered) rainPause(g, true);
+  else clearTimeout(g.advance);
+  g.played = true;
+  g.replay.textContent = "▶ Повторить";
+  const round = g.idx;
+  wgSay(g.target.tr, 0.7, () => {
+    if (wgAlive(g.token) && g.idx === round && !g.over) {
+      g.ear = false;
+      rainClue(g);
+      if (!g.answered) g.status.textContent = "Звук недоступен · выбери по переводу";
+    }
+  });
+}
+
+function rainRound(g) {
+  g.target = g.words[g.idx++ % g.words.length];
+  g.answered = false;
+  g.next.hidden = true;
+  g.mode.disabled = false;
+  g.played = false;
+  g.wave.replaceChildren();
+  g.status.className = "rain-status";
+  rainClue(g);
+  const options = [g.target];
+  for (const w of shuffle(g.words)) {
+    if (options.every(x => x.ru !== w.ru && x.tr !== w.tr)) options.push(w);
+    if (options.length === 4) break;
+  }
+  g.buttons = shuffle(options).map(w => {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "rain-listen";
-    b.textContent = "👂 на слух — 🔊 ещё раз";
-    b.addEventListener("click", () => speak(g.target.tr));
-    g.clueEl.appendChild(b);
-    setTimeout(() => wgAlive(g.token) && !g.over && g.target === target && speak(target.tr), sayAfter);
-  } else {
-    g.clueEl.appendChild(wgClue(g.target, "small"));
-  }
-}
-
-function rainSpawn(g) {
-  const fieldW = g.field.clientWidth;
-  const targetFalling = g.drops.some((d) => d.w.tr === g.target.tr);
-  let w;
-  if (!targetFalling && g.spawnsWithoutTarget >= 2) {
-    w = g.target;
-    g.spawnsWithoutTarget = 0;
-  } else {
-    const busy = new Set(g.drops.map((d) => d.w.tr));
-    const pool = g.words.filter((x) => x.tr !== g.target.tr && !busy.has(x.tr));
-    w = pool[Math.floor(Math.random() * pool.length)] || g.target;
-    g.spawnsWithoutTarget++;
-  }
-  const el = document.createElement("button");
-  el.type = "button";
-  el.className = "rain-drop";
-  el.textContent = w.tr;
-  g.field.appendChild(el);
-  // Три полосы — чтобы слова не налезали друг на друга.
-  const lanes = 3;
-  const used = g.drops.filter((d) => d.y < 60).map((d) => d.lane);
-  const free = [0, 1, 2].filter((l) => !used.includes(l));
-  const lane = free.length ? free[Math.floor(Math.random() * free.length)] : Math.floor(Math.random() * lanes);
-  const laneW = fieldW / lanes;
-  const x = Math.max(4, Math.min(fieldW - el.offsetWidth - 4, laneW * lane + (laneW - el.offsetWidth) / 2 + (Math.random() - 0.5) * 20));
-  const drop = { w, el, x, y: -44, lane };
-  el.style.transform = `translate(${x}px, ${drop.y}px)`;
-  el.addEventListener("pointerdown", (e) => {
-    e.preventDefault();
-    rainTap(g, drop);
+    b.className = "rain-drop";
+    b.lang = "tr";
+    b.textContent = w.tr;
+    b.onclick = () => rainAnswer(g, w);
+    g.wave.appendChild(b);
+    return {w, b};
   });
-  g.drops.push(drop);
+  rainReset(g);
+  if (g.ear) rainReplay(g);
 }
 
-function rainTick(g, dt) {
-  const h = g.field.clientHeight;
-  g.sinceSpawn += dt;
-  if (g.sinceSpawn >= g.spawnEvery) {
-    g.sinceSpawn = 0;
-    rainSpawn(g);
-  }
-  for (const d of [...g.drops]) {
-    d.y += g.speed * dt;
-    d.el.style.transform = `translate(${d.x}px, ${d.y}px)`;
-    if (d.y > h - 8) {
-      rainRemove(g, d);
-      if (d.w.tr === g.target.tr) rainMiss(g, `Упало: ${g.target.tr} — ${g.target.ru}`);
-    }
-  }
+function rainReset(g) {
+  g.fraction = 0;
+  rainPaint(g);
+  rainPause(g, document.hidden);
 }
-function rainRemove(g, d, cls = "") {
-  g.drops = g.drops.filter((x) => x !== d);
-  if (cls) {
-    d.el.classList.add(cls);
-    setTimeout(() => d.el.remove(), 350);
-  } else d.el.remove();
+function rainPaint(g) {
+  const pct = (100 * g.fraction).toFixed(3) + "%";
+  g.wave.style.top = pct;
+  g.wave.style.transform = "translateY(-" + pct + ")";
+  g.bar.style.transform = "scaleX(" + (1 - g.fraction) + ")";
 }
-function rainTap(g, d) {
-  if (g.over || !g.drops.includes(d)) return;
-  if (d.w.tr === g.target.tr) {
-    wgCombo(true);
-    bumpWordStreak(d.w.tr, true);
+function rainPause(g, paused) {
+  if (g.answered || g.over || !wgAlive(g.token)) return;
+  cancelAnimationFrame(wgRaf);
+  g.paused = paused;
+  g.wave.parentNode.classList.toggle("still", paused);
+  g.pause.disabled = g.fraction >= 1;
+  g.pause.textContent = g.pause.disabled ? "Жду ответ" : paused ? "▶ Пуск" : "Ⅱ Пауза";
+  g.status.textContent = g.pause.disabled ? "Слова ждут тебя · выбери ответ"
+    : paused ? "Пауза · можно выбрать слово"
+    : g.timed ? "Успей за 10 секунд · промах стоит жизни"
+    : "Поймай слово · внизу оно остановится";
+  if (paused || g.pause.disabled) return;
+  let last = performance.now();
+  const tick = now => {
+    if (!wgAlive(g.token) || g.over || g.paused || g.answered) return;
+    const elapsed = Math.max(0, Math.min(now - last, 100));
+    last = now;
+    g.fraction = Math.min(1, g.fraction + elapsed / (g.timed ? 10000 : 16000));
+    rainPaint(g);
+    if (g.fraction < 1) wgRaf = requestAnimationFrame(tick);
+    else if (g.timed) rainAnswer(g, null);
+    else rainPause(g, true);
+  };
+  wgRaf = requestAnimationFrame(tick);
+}
+function rainAnswer(g, choice) {
+  if (!wgAlive(g.token) || g.answered || g.over) return;
+  cancelAnimationFrame(wgRaf);
+  g.answered = true;
+  g.wave.parentNode.classList.add("still");
+  g.mode.disabled = g.pause.disabled = true;
+  const ok = choice === g.target;
+  wgCombo(ok);
+  wgRecord(g, g.target, ok);
+  for (const {w, b} of g.buttons) {
+    b.disabled = true;
+    b.classList.add(w === g.target ? "right" : w === choice ? "wrong" : "dim");
+  }
+  if (ok) {
     g.caught++;
-    g.score += 10 * (1 + Math.floor(wg.combo / 3));
-    speak(d.w.tr);
-    rainRemove(g, d, "caught");
-    g.speed = Math.min(150, g.speed * 1.06);
-    g.spawnEvery = Math.max(0.6, g.spawnEvery * 0.97);
+    const points = 10 * (1 + Math.floor(g.combo / 3));
+    g.score += points;
     wgStat("Счёт", g.score);
-    wgProgress("Поймано", `${g.caught}/${RAIN_TARGETS}`);
-    if (g.caught >= RAIN_TARGETS) return rainEnd(g, true);
-    rainNextTarget(g, 1100);
+    wgProgress("Поймано", g.caught + "/" + RAIN_TARGETS);
+    g.status.textContent = "✓ " + g.target.tr + "  +" + points;
+    g.status.classList.add("good");
   } else {
-    rainRemove(g, d, "wrong");
-    rainMiss(g, `Нужно было: ${g.target.tr} — ${g.target.ru}`);
+    wgLives(--g.lives, RAIN_LIVES);
+    g.status.textContent = (choice ? choice.tr + " — " + choice.ru : "Время вышло") + " · −1 ♥";
+    g.status.classList.add("miss");
   }
+  rainClue(g);
+  if (!ok) {
+    const tr = document.createElement("strong");
+    tr.textContent = "✓ " + g.target.tr;
+    g.clue.prepend(tr);
+  }
+  g.next.hidden = false;
+  g.next.textContent = !g.lives || g.caught === RAIN_TARGETS ? "Итог →" : "Дальше →";
+  wgSay(g.target.tr);
+  if (ok) g.advance = setTimeout(() => {
+    if (wgAlive(g.token) && !g.over && !document.hidden) rainAdvance(g);
+  }, 1550);
 }
-function rainMiss(g, text) {
-  wgCombo(false);
-  bumpWordStreak(g.target.tr, false);
-  g.lives--;
-  wgLives(g.lives, RAIN_LIVES);
-  const note = document.createElement("div");
-  note.className = "rain-note";
-  note.textContent = text;
-  g.field.appendChild(note);
-  setTimeout(() => note.remove(), 1800);
-  speak(g.target.tr);
-  if (g.lives <= 0) return rainEnd(g, false);
-  rainNextTarget(g, 1600);
+function rainAdvance(g) {
+  clearTimeout(g.advance);
+  if (g.caught === RAIN_TARGETS || g.lives <= 0) return rainEnd(g, g.lives > 0);
+  rainRound(g);
 }
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden || wg?.id !== "rain" || wg.over) return;
+  clearTimeout(wg.advance);
+  rainPause(wg, true);
+});
+
 function rainEnd(g, won) {
   const best = wgSaveBest("rain", g.score);
   wgFinish({
@@ -339,7 +424,7 @@ function rainEnd(g, won) {
 }
 
 // =====================================================================
-// 🔎 «Найди слова»: сетка букв, в ней спрятаны слова (→, ↓, ↘). Подсказки — картинки
+// 🔎 «Найди слова»: сетка букв, в ней спрятаны слова (→, ↓, ↘, ↗). Подсказки — картинки
 // и перевод, само турецкое слово надо вспомнить. Выделить — провести пальцем от
 // первой буквы до последней (или тапнуть первую и последнюю).
 // =====================================================================
@@ -349,6 +434,7 @@ const SEARCH_DIRS = [
   [0, 1],
   [1, 0],
   [1, 1],
+  [-1, 1],
 ];
 const TR_FILL = "AAAAEEEEİİİLLLRRRNNNKKMMUUTTSSDDYYOOBBIIÜŞÇGHZPCVFĞÖ";
 
@@ -365,7 +451,7 @@ function startSearch() {
     if (placed.some((p) => p.s === item.s)) continue;
     for (let attempt = 0; attempt < 150; attempt++) {
       const [dr, dc] = SEARCH_DIRS[Math.floor(Math.random() * SEARCH_DIRS.length)];
-      const r0 = Math.floor(Math.random() * (SEARCH_SIZE - dr * (item.s.length - 1)));
+      const r0 = (dr < 0 ? item.s.length - 1 : 0) + Math.floor(Math.random() * (SEARCH_SIZE - Math.abs(dr) * (item.s.length - 1)));
       const c0 = Math.floor(Math.random() * (SEARCH_SIZE - dc * (item.s.length - 1)));
       const cells = [...item.s].map((ch, i) => [r0 + dr * i, c0 + dc * i, ch]);
       if (cells.every(([r, c, ch]) => grid[r][c] === "" || grid[r][c] === ch)) {
@@ -382,7 +468,8 @@ function startSearch() {
   const g = wgOpen("search");
   Object.assign(g, { grid, placed, sec: 0, hints: 2, hinted: new Set() });
   const main = document.getElementById("wg-main");
-  main.innerHTML = '<div class="search-grid"></div><div class="search-clues"></div>';
+  main.innerHTML = '<div class="search-status" role="status">Проведи по слову или нажми его концы</div><div class="search-grid"></div><div class="search-clues"></div>';
+  g.status = main.querySelector(".search-status");
   const gridEl = main.querySelector(".search-grid");
   gridEl.style.gridTemplateColumns = `repeat(${SEARCH_SIZE}, 1fr)`;
   grid.forEach((row, r) =>
@@ -401,7 +488,7 @@ function startSearch() {
     chip.appendChild(wgClue(p.w, "small"));
     const word = document.createElement("span");
     word.className = "search-word";
-    word.textContent = "?".repeat(p.s.length);
+    word.textContent = "· ".repeat(p.s.length).trim();
     chip.appendChild(word);
     p.chip = chip;
     p.color = i % 6;
@@ -436,12 +523,17 @@ function searchSelection(g, gridEl) {
   };
   const paint = () => {
     gridEl.querySelectorAll(".search-cell.sel").forEach((c) => c.classList.remove("sel"));
+    if (path.length) g.status.textContent = path.map(key => {
+      const [r, c] = key.split(",");
+      return g.grid[r][c];
+    }).join(" ");
     path.forEach((rc) => gridEl.querySelector(`[data-rc="${rc}"]`).classList.add("sel"));
   };
   gridEl.addEventListener("pointerdown", (e) => {
     const rc = cellAt(e.clientX, e.clientY);
     if (!rc || g.over) return;
     e.preventDefault();
+    gridEl.setPointerCapture(e.pointerId);
     start = anchor || rc;
     path = line(start, rc) || [rc.join(",")];
     paint();
@@ -469,6 +561,7 @@ function searchSelection(g, gridEl) {
     path = [];
     paint();
     if (!hit) {
+      g.status.textContent = "Такого слова в задании нет · попробуй ещё";
       gridEl.classList.add("shake");
       setTimeout(() => gridEl.classList.remove("shake"), 300);
     }
@@ -485,12 +578,17 @@ function searchCheck(g, path) {
   const key = path.join(";");
   const back = [...path].reverse().join(";");
   const p = g.placed.find((x) => !x.found && (x.cells.join(";") === key || x.cells.join(";") === back));
-  if (!p) return path.length < 2; // короткий тап — не ошибка
+  if (!p) {
+    if (path.length < 2) g.status.textContent = "Выбери первую букву";
+    return path.length < 2;
+  } // короткий тап — не ошибка
   p.found = true;
+  g.status.textContent = "✓ " + p.w.tr + " — " + p.w.ru;
+  p.chip.classList.remove("hint");
   p.cells.forEach((rc) => document.querySelector(`.search-cell[data-rc="${rc}"]`).classList.add("found", `c${p.color}`));
   p.chip.classList.add("found", `c${p.color}`);
   p.chip.querySelector(".search-word").textContent = p.w.tr;
-  if (!g.hinted.has(p.s)) bumpWordStreak(p.w.tr, true);
+  if (!g.hinted.has(p.s)) wgRecord(g, p.w, true);
   speak(p.w.tr);
   const n = g.placed.filter((x) => x.found).length;
   wgProgress("Найдено", `${n}/${g.placed.length}`);
@@ -513,6 +611,8 @@ function searchHint(g) {
   if (!p) return;
   g.hints--;
   g.hinted.add(p.s);
+  g.review.set(p.w.tr, p.w);
+  g.status.textContent = p.w.ru + " · первая буква " + p.s[0];
   wgHintButton(g.hints, () => searchHint(g));
   const cell = document.querySelector(`.search-cell[data-rc="${p.cells[0]}"]`);
   cell.classList.add("hint");
@@ -652,7 +752,7 @@ function startCross() {
     '<div class="cross-keys"></div>' +
     '<div class="cross-clues"></div>';
   const gridEl = main.querySelector(".cross-grid");
-  const size = Math.min(40, Math.floor((Math.min(window.innerWidth, 640) - 32) / cw.w));
+  const size = Math.min(40, Math.floor((Math.min(main.clientWidth || window.innerWidth, 640) - 24 - 2 * cw.w) / cw.w));
   gridEl.style.gridTemplateColumns = `repeat(${cw.w}, ${size}px)`;
   gridEl.style.gridAutoRows = `${size}px`;
   gridEl.style.fontSize = `${Math.round(size * 0.55)}px`;
@@ -745,6 +845,8 @@ function crossPaint(g) {
     x.row.classList.toggle("current", i === g.cur);
     x.row.classList.toggle("done", crossWordDone(g, x));
   });
+  if (g.lastClue === p) return;
+  g.lastClue = p;
   const curEl = document.querySelector(".cross-current");
   curEl.innerHTML = `<span class="cross-clue-num">${p.num} ${p.dir === "across" ? "→" : "↓"}</span>`;
   curEl.appendChild(wgClue(p.w, "small"));
@@ -753,21 +855,32 @@ function crossPaint(g) {
 function crossKey(g, ch) {
   if (g.over) return;
   const p = g.placed[g.cur];
+  if (crossWordDone(g, p)) return;
   if (ch === "⌫") {
     const key = p.cells[g.pos];
     if (!g.locked.has(key) && g.entry.get(key)) g.entry.delete(key);
     else if (g.pos > 0) {
-      g.pos--;
-      if (!g.locked.has(p.cells[g.pos])) g.entry.delete(p.cells[g.pos]);
+      let i = g.pos - 1;
+      while (i >= 0 && g.locked.has(p.cells[i])) i--;
+      if (i >= 0) g.entry.delete(p.cells[g.pos = i]);
     }
     return crossPaint(g);
   }
   const key = p.cells[g.pos];
-  if (!g.locked.has(key)) g.entry.set(key, ch);
-  // Дальше — следующая незапертая клетка.
+  if (g.locked.has(key)) {
+    const free = p.cells.findIndex(k => !g.locked.has(k) && !g.entry.get(k));
+    if (free < 0) return;
+    g.pos = free;
+  }
+  g.entry.set(p.cells[g.pos], ch);
+  // Дальше — следующая пустая клетка.
   let next = g.pos + 1;
-  while (next < p.cells.length && g.locked.has(p.cells[next])) next++;
+  while (next < p.cells.length && g.entry.has(p.cells[next])) next++;
   if (next < p.cells.length) g.pos = next;
+  else {
+    const free = p.cells.findIndex(k => !g.locked.has(k) && !g.entry.get(k));
+    if (free >= 0) g.pos = free;
+  }
   crossPaint(g);
   crossCheck(g, p);
 }
@@ -779,7 +892,7 @@ function crossCheck(g, p) {
       g.locked.add(k);
       g.entry.set(k, g.grid.get(k));
     });
-    if (!g.missed.has(p.s)) bumpWordStreak(p.w.tr, true);
+    if (!g.missed.has(p.s)) wgRecord(g, p.w, true);
     speak(p.w.tr);
     const done = g.placed.filter((x) => crossWordDone(g, x)).length;
     wgProgress("Слов", `${done}/${g.placed.length}`);
@@ -790,9 +903,13 @@ function crossCheck(g, p) {
     g.mistakes++;
     if (!g.missed.has(p.s)) {
       g.missed.add(p.s);
-      bumpWordStreak(p.w.tr, false);
+      wgRecord(g, p.w, false);
     }
-    p.cells.forEach((k) => {
+    const errors = p.cells.filter(k => g.entry.get(k) !== g.grid.get(k));
+    errors.forEach(k => g.entry.delete(k));
+    g.pos = p.cells.indexOf(errors[0]);
+    crossPaint(g);
+    errors.forEach((k) => {
       const cell = document.querySelector(`.cross-cell[data-rc="${k}"]`);
       cell.classList.add("bad");
       setTimeout(() => cell.classList.remove("bad"), 700);
@@ -812,9 +929,17 @@ function crossHint(g) {
   g.locked.add(key);
   g.entry.set(key, g.grid.get(key));
   g.missed.add(p.s);
-  crossPaint(g);
+  g.review.set(p.w.tr, p.w);
+  crossSelect(g, g.cur, 0);
   crossCheck(g, p);
 }
+document.addEventListener("keydown", e => {
+  if (wg?.id !== "cross" || wg.over || !wgAlive(wg.token) || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const key = e.key === "Backspace" ? "⌫" : wgUpper(e.key);
+  if (key.length !== 1 || !CROSS_KEYS.some(row => row.includes(key))) return;
+  e.preventDefault();
+  crossKey(wg, key);
+});
 function crossEnd(g) {
   crossPaint(g);
   const score = Math.max(10, 400 - g.sec - g.mistakes * 15 - (3 - g.hints) * 30);
@@ -835,39 +960,72 @@ const LISTEN_LIVES = 3;
 
 function startListenGame() {
   const game = WORD_GAMES[3];
-  if (!("speechSynthesis" in window)) {
-    wgOpen("listen");
-    return wgFinish({ emoji: "🔇", title: "Нет озвучки", text: "Этот браузер не умеет произносить слова — игра на слух недоступна.", counts: false });
-  }
-  // Картинка запоминается лучше перевода — если слов с картинками хватает, только они.
-  const hasPic = (w) => w.icon || COLOR_WORDS[w.tr] || NUMBER_VALUES[w.tr];
-  const pics = getActiveDeck().filter(hasPic);
-  const usePics = new Set(pics.map((w) => w.ru)).size >= 12;
-  const words = wgPick(LISTEN_ROUND, (w) => w.ru && (!usePics || hasPic(w)));
-  const all = usePics ? pics : getActiveDeck();
-  if (words.length < game.min) return wgNotEnough(game);
-  if (muted) {
-    muted = false;
-    document.getElementById("mute-btn").textContent = "🔊";
-  }
+  const all = getMahjongDeck().filter(w => w.ru && w.tr);
+  const words = wgPick(LISTEN_ROUND, w => w.ru);
+  if (words.length < game.min || new Set(all.map(w => w.ru)).size < 2) return wgNotEnough(game);
   const g = wgOpen("listen");
   Object.assign(g, { words, all, idx: 0, lives: LISTEN_LIVES, right: 0 });
-  document.getElementById("wg-main").innerHTML =
-    '<button type="button" class="listen-play">🔊 Послушать ещё раз</button><div class="listen-options"></div>';
-  document.querySelector(".listen-play").addEventListener("click", () => speak(g.target.tr));
+  const main = document.getElementById("wg-main");
+  main.innerHTML = `
+    <div class="listen-controls">
+      <button type="button" class="listen-play">▶ Повторить</button>
+      <button type="button" class="listen-slow">Медленнее</button>
+      <button type="button" class="listen-show">Текст</button>
+    </div>
+    <div class="listen-feedback">
+      <div class="listen-status" role="status"></div>
+      <button type="button" class="listen-next" hidden>Дальше →</button>
+    </div>
+    <div class="listen-options"></div>`;
+  g.play = main.querySelector(".listen-play");
+  g.slow = main.querySelector(".listen-slow");
+  g.show = main.querySelector(".listen-show");
+  g.next = main.querySelector(".listen-next");
+  g.status = main.querySelector(".listen-status");
+  g.play.onclick = () => listenSpeak(g, 0.85);
+  g.slow.onclick = () => listenSpeak(g, 0.62);
+  g.show.onclick = () => listenReveal(g);
+  g.next.onclick = () => {
+    if (!g.over && g.answered) {
+      clearTimeout(g.advance);
+      listenNext(g);
+    }
+  };
   wgStat("Счёт", 0);
   wgLives(g.lives, LISTEN_LIVES);
   listenNext(g);
+}
+function listenReveal(g) {
+  if (g.answered) return;
+  g.status.textContent = g.target.tr;
+  g.show.disabled = true;
+}
+function listenSpeak(g, rate) {
+  clearTimeout(g.advance);
+  const idx = g.idx;
+  wgSay(g.target.tr, rate, () => {
+    if (wgAlive(g.token) && g.idx === idx && !g.over) listenReveal(g);
+  });
+}
+function listenPrompt(g) {
+  const audio = !muted && wgCanSpeak();
+  g.slow.disabled = g.play.disabled = !audio;
+  if (g.answered) return;
+  g.show.disabled = false;
+  if (!audio) return listenReveal(g);
+  g.status.textContent = "Выбери перевод";
+  listenSpeak(g, 0.85);
 }
 function listenNext(g) {
   if (g.idx >= g.words.length || g.lives <= 0) return listenEnd(g);
   g.target = g.words[g.idx++];
   g.answered = false;
+  g.next.hidden = true;
   g.started = performance.now();
   wgProgress("Слово", `${g.idx}/${g.words.length}`);
   // Обманки — по возможности из той же темы, с другим переводом.
   const same = shuffle(g.all.filter((w) => w.theme === g.target.theme && w.ru !== g.target.ru && w.tr !== g.target.tr));
-  const other = shuffle(g.all.filter((w) => w.theme !== g.target.theme && w.ru !== g.target.ru));
+  const other = shuffle(g.all.filter((w) => w.theme !== g.target.theme && w.ru !== g.target.ru && w.tr !== g.target.tr));
   const opts = [g.target];
   for (const w of [...same, ...other]) {
     if (opts.length >= 6) break;
@@ -883,16 +1041,18 @@ function listenNext(g) {
     b.addEventListener("click", () => listenAnswer(g, w, b));
     box.appendChild(b);
   });
-  setTimeout(() => wgAlive(g.token) && speak(g.target.tr), 250);
+  listenPrompt(g);
 }
 function listenAnswer(g, w, btn) {
   if (g.answered || g.over) return;
   const ok = w.tr === g.target.tr;
   const right = [...document.querySelectorAll(".listen-option")].find((b) => b.querySelector(".wg-ru").textContent === g.target.ru);
-  if (right) {
-    right.classList.add("correct");
-    right.insertAdjacentHTML("beforeend", `<span class="listen-tr">${escapeHtml(g.target.tr)}</span>`);
-  }
+  if (right) right.classList.add("correct");
+  g.show.disabled = true;
+  g.status.textContent = (ok ? "✓ " : "Верно · ") + g.target.tr + " — " + g.target.ru;
+  g.next.hidden = false;
+  g.next.textContent = g.idx === g.words.length || (!ok && g.lives === 1) ? "Итог →" : "Дальше →";
+  document.querySelectorAll(".listen-option").forEach(b => b.disabled = true);
   if (ok) {
     g.answered = true;
     wgCombo(true);
@@ -900,17 +1060,17 @@ function listenAnswer(g, w, btn) {
     const fast = performance.now() - g.started < 3000;
     g.score += 10 + (fast ? 5 : 0) + Math.floor(wg.combo / 3) * 5;
     wgStat("Счёт", g.score);
-    bumpWordStreak(g.target.tr, true);
-    setTimeout(() => wgAlive(g.token) && listenNext(g), 900);
+    wgRecord(g, g.target, true);
+    g.advance = setTimeout(() => wgAlive(g.token) && !document.hidden && listenNext(g), 1750);
   } else {
     g.answered = true;
     btn.classList.add("wrong");
     wgCombo(false);
-    bumpWordStreak(g.target.tr, false);
+    wgRecord(g, g.target, false);
     g.lives--;
     wgLives(g.lives, LISTEN_LIVES);
-    speak(g.target.tr);
-    setTimeout(() => wgAlive(g.token) && listenNext(g), 1600);
+    wgSay(g.target.tr);
+    // После ошибки ждём «Дальше», чтобы можно было повторить озвучку.
   }
 }
 function listenEnd(g) {
@@ -918,7 +1078,7 @@ function listenEnd(g) {
   wgFinish({
     emoji: g.lives > 0 ? "👂" : "🙉",
     title: g.lives > 0 ? "Раунд пройден!" : "Три ошибки — раунд окончен",
-    text: `Узнала на слух ${g.right} из ${g.idx}. Счёт: ${g.score}${best ? " — новый рекорд" : ""}. Лучшая серия: 🔥 ${wg.bestCombo}.`,
+    text: `Правильных ответов — ${g.right} из ${g.idx}. Счёт: ${g.score}${best ? " — новый рекорд" : ""}. Лучшая серия: 🔥 ${wg.bestCombo}.`,
   });
 }
 
@@ -951,7 +1111,12 @@ function initWordGames() {
     muted = !muted;
     document.getElementById("wg-mute-btn").textContent = muted ? "🔇" : "🔊";
     document.getElementById("mute-btn").textContent = muted ? "🔇" : "🔊";
+    wgVoiceId++;
     if (muted && "speechSynthesis" in window) speechSynthesis.cancel();
+    if (wg && !wg.over) {
+      if (wg.id === "rain") rainClue(wg);
+      if (wg.id === "listen") listenPrompt(wg);
+    }
   });
   renderWordGamesStrip();
 }
