@@ -174,8 +174,9 @@ const Iznik = (() => {
     const max=el.querySelector('.iz-trace')?43:62;
     let size=parseFloat(label.style.fontSize);
     while(size>7.5&&(label.scrollHeight>max||label.scrollWidth>54)){
-      size-=.5;label.style.fontSize=size+'px'
+      size=Math.max(7.5,size-.5);label.style.fontSize=size+'px'
     }
+    if(label.scrollWidth>54) label.style.overflowWrap="anywhere";
   }
   let statusPort;
   function checkOffline(){
@@ -201,7 +202,7 @@ const Iznik = (() => {
       el.textContent=data===true ? "✓ Маджонг доступен без интернета" : "Для загрузки слов и картинок нужен интернет";
       channel.port1.close();
     };
-    sw.controller?.postMessage("iznik-status-v39",[channel.port2]);
+    sw.controller?.postMessage("iznik-status-v40",[channel.port2]);
   }
   return {deck,art,label,fit,checkOffline,preferCustom};
 })();

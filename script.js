@@ -873,6 +873,7 @@ apiKeyInput.addEventListener("change", () => setApiKey(apiKeyInput.value));
 
 tileCountSlider.addEventListener("input", () => {
   tileCountLabel.textContent = tileCountSlider.value;
+  renderShapeButtons();
   updateDeckSummary();
 });
 
@@ -885,19 +886,24 @@ function renderShapeButtons() {
   shapeButtons.forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.shape === selectedShape);
     btn.setAttribute("aria-pressed",String(btn.dataset.shape === selectedShape));
-    if (btn.querySelector("svg")) return;
-    const points = generateShape(80,btn.dataset.shape)
-      .sort((a,b)=>a.z-b.z)
-      .map(({x,y,z})=>({x:x*5+z*1.2, y:y*6-z*2, z}));
-    const xs=points.map(p=>p.x), ys=points.map(p=>p.y);
-    const left=Math.min(...xs)-1, top=Math.min(...ys)-1;
-    const box=[left,top,Math.max(...xs)-left+11,Math.max(...ys)-top+13];
+    const count = Number(tileCountSlider.value);
+    const portrait = window.innerHeight > window.innerWidth;
+    const key = count + "-" + portrait;
+    if (btn.dataset.preview === key) return;
+    btn.dataset.preview = key;
+    btn.querySelector("svg")?.remove();
+    const positions = generateShape(count,btn.dataset.shape).sort((a,b)=>a.z-b.z);
+    const views = boardLayouts(positions);
+    const {coords,w,h} = views[portrait && views.length>1 ? 1 : 0];
+    const points=coords.map(([x,y],i)=>({x:x/6,y:y/6,z:positions[i].z}));
+    const box=[-1,-1,w/6+2,h/6+2];
     const colors=["#70b4b0","#badfd1","#ffd48e","#fff8e4"];
-    const rects=points.map(p=>`<rect x="${p.x}" y="${p.y}" width="9.6" height="11.6" rx="1.6" fill="${colors[Math.min(3,p.z)]}" stroke="#0c3c44" stroke-width=".8"/>`).join("");
+    const rects=points.map(p=>`<rect x="${p.x}" y="${p.y}" width="9.6" height="13" rx="1.6" fill="${colors[Math.min(3,p.z)]}" stroke="#0c3c44" stroke-width=".8"/>`).join("");
     btn.insertAdjacentHTML("afterbegin",`<svg aria-hidden="true" viewBox="${box.join(" ")}">${rects}</svg>`);
   });
 }
 renderShapeButtons();
+window.addEventListener("resize",renderShapeButtons);
 
 shapeButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
