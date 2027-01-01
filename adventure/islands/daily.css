@@ -1,0 +1,67 @@
+.daily #play{justify-content:flex-start}
+.daily .pin{font: bold clamp(15px,1.5vw,21px) Georgia,serif}
+.daily .pin.here{background:var(--golden)}
+.daily .where{pointer-events:none}
+.dayLinks,.dayGroup,.dayLetters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dayLinks{justify-content:space-between;margin:5px 6px}
+.dayGroup{width:100%;padding:12px 0;border-top:1px solid var(--line);color:#dae4e7;font-size:15px;text-align:left}
+.dayGroup b{color:var(--gold);min-width:48px;font-variant-numeric:tabular-nums}
+.dayGroup small{margin-left:auto;color:var(--muted)}
+.dayGroup.now{color:#ffdc96;font-weight:bold}
+.dayGroup.done b{color:var(--mint)}
+.dayMeta{color:#9fdace;font-size:14px;margin-bottom:15px}
+.dayTiles{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.daily .tile{border-radius:12px;padding:13px 8px;min-height:49px;color:#362d22;background:linear-gradient(#fffbef,#f5dfb3);box-shadow:0 3px 0 #ae7d47,0 7px 9px #02192380;font:600 17px Georgia,serif;overflow-wrap:anywhere;transition:transform .22s,opacity .22s}
+.daily .tile.picked,.daily .tile:hover:not(:disabled){background:var(--golden);transform:translateY(-2px)}
+.daily .tile:disabled{opacity:.26;transform:scale(.94)}
+.daily .incorrect{background:#734038;color:white}
+.dayWord{font:normal clamp(33px,4vw,55px) Georgia,serif;margin:32px 0 18px;color:#ffdf9d;overflow-wrap:anywhere}
+.dayTask .task{font:22px/1.35 Georgia,serif;margin:18px 0}
+.dayTask .stop{min-height:48px;line-height:1.4}
+.dayTask .quiet{margin:10px 0 24px}
+.dayAnswer{min-height:63px;color:var(--gold);font:24px Georgia,serif;padding:12px 0;border-bottom:1px dashed var(--edge);margin-bottom:24px}
+.dayLetters .tile{min-width:42px;padding:12px 10px;margin-bottom:6px}
+.dayPhoto{width:100%;display:block;border-radius:15px;margin-top:12px}
+.daily dialog .phrase .words{font:21px/1.45 Georgia,serif}
+.daily .dayMap .pin{width:clamp(33px,3.6vw,49px)}
+.daily .dayLinks .noteLink{margin:5px 0}
+@media(max-width:900px){
+ .daily[data-view="play"] .dayMap{display:none}
+ .daily[data-view="play"] #art{order:2}
+ .daily .dayGroup{padding:10px 0;font-size:14px}
+ .daily .dayLinks{margin:4px 0}
+ .daily .dayLinks .noteLink{font-size:13px}
+ .daily .dayMap .pin{width:clamp(30px,8vw,42px)}
+ .daily .where{font-size:13px;padding-bottom:2%}
+}
+.dayCafe{aspect-ratio:2;box-sizing:border-box;padding:6% 5%;border-radius:20px;background:linear-gradient(90deg,#03172080,transparent 72%),url(../cabinet/coffee.webp) center/cover;box-shadow:inset 0 0 0 1px var(--edge);display:flex;align-items:flex-start;justify-content:center;flex-direction:column}
+.dayCafe .desc{max-width:40%;font-size:18px;text-shadow:0 2px 6px #001}
+.dayCafe h2{color:#fff6da;max-width:47%;font-size:clamp(26px,3vw,43px)}
+.dayMeter{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:16px 0}
+.dayMeter button{color:#c3d7dc;min-height:39px;border-radius:12px;border:1px solid var(--line);font-weight:bold}
+.dayMeter .now{background:var(--golden);color:#201805}
+.dayMeter .done{background:#20635d}
+@media(max-width:900px){.dayCafe,.dayMeter{display:none}}
+.daily .list[hidden]{display:none}
+
+.daily footer{flex-wrap:wrap;gap:7px}
+.daily footer button,.daily .noteLink,.daily nav button{min-height:44px}
+@media(max-width:900px){
+ .daily main{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+ .daily .dayLinks{gap:4px}
+ .daily .dayGroup{min-height:44px}
+ .daily .dayTask .tile{min-height:48px}
+ .daily .dayTask .dayWord{margin:12px 0}
+ .daily .dayTask .quiet{margin:4px 0 12px;min-height:44px}
+ .daily dialog{max-height:90vh;max-height:90dvh;overscroll-behavior:contain}
+}
+@media(max-width:900px){
+ .daily[data-view="map"] #play .dayGroup{order:2}
+ .daily[data-view="map"] #play .dayMeta{margin-bottom:0}
+ .daily[data-view="play"] #journey:has(.dayTask>.dayWord) #art{display:contents}
+ .daily[data-view="play"] #journey:has(.dayTask>.dayWord) .dayLinks{order:2}
+ .daily[data-view="play"] #journey:has(.dayTask>.dayWord) .dayCafe{display:flex;max-height:190px;aspect-ratio:2.4;padding:4%}
+ .daily .dayCafe h2{font-size:21px;margin:4px 0}
+ .daily .dayCafe .caps{font-size:9px;letter-spacing:1px}
+ .daily .dayCafe .desc{font-size:14px;max-width:47%;line-height:1.2;margin:4px 0}
+}

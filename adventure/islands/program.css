@@ -1,0 +1,43 @@
+.storyCover{position:relative;aspect-ratio:2;border-radius:20px;overflow:hidden;background:url(../phrase-preview/casebook.webp) center/202.6% 517% no-repeat;box-shadow:0 7px 32px #00111b55}
+.storyCover.islandArt{background-image:url(scenes.jpg);background-size:202% 269%}
+.storyCover.skyline{background:url(../phrase-preview/coast.webp) center/cover}
+.storyCover:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffdf9b69;pointer-events:none}
+.coverLabel{position:absolute;inset:auto 0 0;padding:16% 5% 4%;background:linear-gradient(transparent,#011323ee);text-shadow:0 1px 8px #03131c}
+.coverLabel h2{margin:4px 0 0}
+.synopsis{margin:20px 4px 14px;max-width:66ch}
+.episodes{display:grid;gap:6px}
+.episodes .stop{padding:7px 12px;background:#082334a1;border-color:#477b884a}
+.episodes .stop.active{background:linear-gradient(120deg,#214957,#12303c);border-color:var(--edge)}
+.episodes .stop b{font:500 15px var(--serif);height:30px;width:30px}
+.episodes .stop span{font-size:15px}
+.storyMode .journey{flex-wrap:wrap}
+.storyMode #play{align-self:start}
+.storyMode .intent{font:22px/1.3 var(--serif);margin:-9px 0 17px;color:var(--gold)}
+.storyMode .list .caps{margin:12px 0 1px}
+.storyMode .stop small{line-height:1.3}
+.storyMode .stop span{overflow-wrap:anywhere}
+.storyMode .hearing button{min-height:48px;text-align:left;line-height:1.32;padding:12px}
+.storyMode .hearing button.bad{color:#ffb59d;border-color:#db927b}
+.storyMode .stars{padding:0 9px}
+.storyMode #feedback{scroll-margin-bottom:14px}
+.storyMode .ticks i.on{background:var(--mint)}
+.storyMode .ticks i.next{background:var(--gold)}
+@media(min-width:881px){.storyMode nav button{padding-inline:10px}.storyMode #journey{grid-template-columns:minmax(0,1.2fr) minmax(380px,1fr)}}
+@media(max-width:880px){
+ .storyMode header{flex-wrap:wrap}.storyMode nav{width:100%;justify-content:space-between}
+ .storyMode #journey{grid-template-columns:minmax(0,1fr)}
+ .storyMode nav button{flex:auto;padding:0 5px;font-size:13px}
+ .storyMode nav .icon:not(.stars .icon){display:none}
+ .storyMode .stars{font-size:13px;padding:0 6px;gap:2px}
+ .storyMode .synopsis{font-size:15px;margin:12px 3px}
+ .storyMode .episodes{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px}
+ .episodes .stop{width:auto;min-width:49%;scroll-snap-align:start;gap:6px;padding:6px 8px}
+ .episodes .stop span{font-size:13px}.episodes .stop em{display:none}
+ .storyMode[data-view=play] .storyCover{aspect-ratio:auto;background:none;box-shadow:none;border-radius:0}
+ .storyMode[data-view=play] .coverLabel{position:relative;padding:0;background:none}
+ .storyMode[data-view=play] .coverLabel h2,.storyMode[data-view=play] .storyCover:after{display:none}
+ .storyMode .journey{font-size:12px;gap:5px;margin-top:7px}
+ .storyMode .chat .words{font-size:15px}
+ .storyMode .chat .bar{gap:7px}.storyMode .chat .quiet{font-size:12px}
+}
+@media(max-width:390px){.storyMode nav button{font-size:12px;padding:0 2px}.storyMode nav{gap:1px}.storyMode .stars{font-size:12px;padding:0 2px}.storyMode .stop{gap:7px}.storyMode .stop b{width:26px;height:26px}}

@@ -1,0 +1,1493 @@
+[
+  {
+    "id": "znakomstvo",
+    "topic": "Знакомство",
+    "title": "Свободное место",
+    "lead": "В квартиру по соседству вчера кто-то въехал. Познакомься с новой соседкой и узнай, на каком этаже она живёт. А на курсах турецкого помоги освоиться новой ученице.",
+    "episodes": [
+      {
+        "name": "За соседней дверью",
+        "ids": [
+          "znakomstvo-a1-sosedka",
+          "znakomstvo-a1-sosedka-chay",
+          "znakomstvo-a1-sportzal-pervyy-den",
+          "znakomstvo-a1-sportzal-sosedka"
+        ],
+        "decision": [
+          "Выбери утренний маршрут Ольги из Кадыкёя.",
+          "Пароход и чай на борту",
+          "Метро и кофе по пути",
+          "Автобус до офиса"
+        ]
+      },
+      {
+        "name": "Первые дни в офисе",
+        "ids": [
+          "znakomstvo-a1-novaya-kollega",
+          "znakomstvo-a1-kollega-obed",
+          "znakomstvo-ofis-sabah",
+          "znakomstvo-meslek",
+          "znakomstvo-kompaniya",
+          "znakomstvo-semya-kollegi"
+        ],
+        "decision": [
+          "Кого сегодня нет рядом с семьёй коллеги? Где девочка?",
+          "У бабушки",
+          "В кино",
+          "С подругой на курсах"
+        ]
+      },
+      {
+        "name": "В незнакомой компании",
+        "ids": [
+          "znakomstvo-v-poezdke",
+          "znakomstvo-yazisma",
+          "znakomstvo-kayboldum",
+          "znakomstvo-vecherinka",
+          "znakomstvo-ne-anliyorum",
+          "znakomstvo-sigara",
+          "znakomstvo-turistka"
+        ],
+        "decision": [
+          "Туристка просит помочь с планами. На сколько дней она приехала?",
+          "На неделю",
+          "На выходные",
+          "На месяц"
+        ]
+      },
+      {
+        "name": "За чашкой кофе",
+        "ids": [
+          "znakomstvo-leyla-podruga",
+          "znakomstvo-kofe-leyla",
+          "znakomstvo-sestra",
+          "znakomstvo-aile",
+          "znakomstvo-sport",
+          "znakomstvo-sevdikler"
+        ],
+        "decision": [
+          "Что собеседник предлагает прислать Ольге для знакомства с музыкой?",
+          "Пару песен",
+          "Билет на концерт",
+          "Список музыкальных школ"
+        ]
+      },
+      {
+        "name": "После вечеринки",
+        "ids": [
+          "znakomstvo-vezhlivyy-otkaz",
+          "znakomstvo-dogum-gunu",
+          "znakomstvo-posle-svidaniya",
+          "znakomstvo-eshche-svidanie",
+          "znakomstvo-novyy-god",
+          "znakomstvo-korporativ"
+        ],
+        "decision": [
+          "Куда позвать новую знакомую с корпоратива, чтобы разделить общее увлечение?",
+          "В кино",
+          "На теннис",
+          "На урок танцев"
+        ]
+      },
+      {
+        "name": "Снова за партой",
+        "ids": [
+          "znakomstvo-a1-kurs-pervyy-urok",
+          "znakomstvo-a1-kurs-posle-uroka",
+          "znakomstvo-a1-kurs-novenkaya"
+        ]
+      }
+    ],
+    "final": [
+      "Впиши в блокнот, откуда приехала Айгерим.",
+      "Алматы",
+      "Анкара",
+      "Москва"
+    ]
+  },
+  {
+    "id": "obscheprinyatye-slova",
+    "topic": "Общепринятые слова",
+    "title": "Встретимся у воды",
+    "lead": "Сначала открой дверь Денизу. По пути к Лейле загляни за хлебом, разберись с зонтом и помоги соседке.",
+    "episodes": [
+      {
+        "name": "От двери до лавки",
+        "ids": [
+          "obscheprinyatye-slova-deniz-u-dveri",
+          "obscheprinyatye-slova-bakkal-hleb",
+          "obscheprinyatye-slova-prodavets-zontov"
+        ],
+        "decision": [
+          "Торговец снова предлагает два зонта. Что пора сделать Ольге?",
+          "Спешить на пароход",
+          "Выбрать второй зонт",
+          "Попросить скидку"
+        ]
+      },
+      {
+        "name": "Соль и чайный сад",
+        "ids": [
+          "obscheprinyatye-slova-nuran-za-solyu",
+          "obscheprinyatye-slova-leyla-uskudar"
+        ]
+      }
+    ],
+    "final": [
+      "Лейла ждёт в Ускюдаре. Где сейчас Эфе с папой?",
+      "В парке",
+      "На пароходе",
+      "В булочной"
+    ]
+  },
+  {
+    "id": "moy-den",
+    "topic": "Мой день",
+    "title": "Между двумя берегами",
+    "lead": "Один пропущенный пароход меняет всё расписание. Разберись с работой, перезвони близким и найди свободный вечер для Лейлы.",
+    "episodes": [
+      {
+        "name": "Опоздание на работу",
+        "ids": [
+          "moy-den-utro-deniz",
+          "moy-den-vapur-tuba",
+          "moy-den-ofis-utro",
+          "moy-den-obed",
+          "moy-den-vecher-deniz"
+        ],
+        "decision": [
+          "В какой город завтра уезжает Дениз к семье?",
+          "Анкара",
+          "Измир",
+          "Бодрум"
+        ]
+      },
+      {
+        "name": "Неделя на бегу",
+        "ids": [
+          "moy-den-leyla-vyhodnye",
+          "moy-den-na-pristani",
+          "moy-den-rano-v-ofise",
+          "moy-den-leyla-seychas",
+          "moy-den-anya-toplanti",
+          "moy-den-ponedelnik"
+        ],
+        "decision": [
+          "С чего договорились начать рабочий понедельник?",
+          "Выпить кофе",
+          "Выйти в парк",
+          "Позвонить клиенту"
+        ]
+      },
+      {
+        "name": "Чужие расписания",
+        "ids": [
+          "moy-den-a2-markus-kurs",
+          "moy-den-a2-ozge-duzen",
+          "moy-den-a2-erken-cikmak",
+          "moy-den-a2-deniz-budni",
+          "moy-den-a2-anya-vyhodnye"
+        ],
+        "decision": [
+          "Куда сёстры планируют поехать вместе в июле?",
+          "В Бодрум",
+          "В Анкару",
+          "В Карс"
+        ]
+      },
+      {
+        "name": "Окно для встречи",
+        "ids": [
+          "moy-den-a2-tuba-deti-utro",
+          "moy-den-a2-kuzey-kak-obychno",
+          "moy-den-a2-isil-sportzal",
+          "moy-den-a2-leyla-kogda-vstretimsya"
+        ]
+      }
+    ],
+    "final": [
+      "На какой день поставить встречу с Лейлой?",
+      "Четверг",
+      "Среда",
+      "Суббота"
+    ]
+  },
+  {
+    "id": "vremya",
+    "topic": "Время",
+    "title": "Пять минут до отплытия",
+    "lead": "Сверь часы с прохожим, успей на пароход и договорись о концерте. Теперь объясни опоздавшему Маркусу, как назвать время.",
+    "episodes": [
+      {
+        "name": "Минуты на счету",
+        "ids": [
+          "vremya-skolko-vremeni",
+          "vremya-opazdyvayu-na-parohod",
+          "vremya-tuba-soveshchanie"
+        ],
+        "decision": [
+          "У Тубы совещание. Что вписать в календарь Ольги на 15:00?",
+          "Работа с Озге",
+          "Встреча с немецкими клиентами",
+          "Урок турецкого"
+        ]
+      },
+      {
+        "name": "После работы",
+        "ids": [
+          "vremya-leyla-koncert",
+          "vremya-markus-opozdal"
+        ]
+      }
+    ],
+    "final": [
+      "Маркус говорит «sekiz buçuk». Что поставить на часах?",
+      "08:30",
+      "07:30",
+      "08:15"
+    ]
+  },
+  {
+    "id": "voprositelnye-slova",
+    "topic": "Вопросительные слова",
+    "title": "Посылка для Ани",
+    "lead": "Найди почту и отправь посылку сестре. Вернись в офис к отчёту и загляни за кофе. В каждом месте пригодится свой вопрос.",
+    "episodes": [
+      {
+        "name": "До почты и обратно",
+        "ids": [
+          "voprositelnye-slova-gde-pochta",
+          "voprositelnye-slova-posylka-ane"
+        ],
+        "decision": [
+          "Какой срок доставки в Москву назвать Ане?",
+          "10 дней",
+          "4 дня",
+          "2 недели"
+        ]
+      },
+      {
+        "name": "Перерыв в офисе",
+        "ids": [
+          "voprositelnye-slova-ozge-otchyot",
+          "voprositelnye-slova-kuzey-kofe"
+        ]
+      }
+    ],
+    "final": [
+      "Кузей уже принял заказ. Как Ольга будет платить?",
+      "Картой",
+      "Наличными",
+      "Переводом"
+    ]
+  },
+  {
+    "id": "o-pogode",
+    "topic": "О погоде",
+    "title": "Зонт на двоих",
+    "lead": "В Стамбуле то солнце, то холодный ветер. Реши, стоит ли идти на пикник, а потом узнай у Ани, что за окном в Москве.",
+    "episodes": [
+      {
+        "name": "Прогноз на выходные",
+        "ids": [
+          "o-pogode-nuran-horoshaya-pogoda",
+          "o-pogode-ochered-holodno",
+          "o-pogode-leyla-piknik"
+        ],
+        "decision": [
+          "Лейла готовит бёрек. Что положить в сумку Ольги на пикник?",
+          "Кофе и клубнику",
+          "Чай и яблоки",
+          "Кофе и бёрек"
+        ]
+      },
+      {
+        "name": "Жара и снег",
+        "ids": [
+          "o-pogode-bodrum-zhara",
+          "o-pogode-anya-moskva-sneg"
+        ]
+      }
+    ],
+    "final": [
+      "Что Аня просит Ольгу не забыть?",
+      "Зонт",
+      "Солнцезащитные очки",
+      "Шарф"
+    ]
+  },
+  {
+    "id": "v-gorode",
+    "topic": "В городе",
+    "title": "Куда ведёт эта линия",
+    "lead": "Найди метро, доберись до пристани и научись уточнять пересадки. В Анкаре придётся сориентироваться у незнакомого вокзала.",
+    "episodes": [
+      {
+        "name": "От метро к пристани",
+        "ids": [
+          "v-gorode-dorogu-k-metro",
+          "v-gorode-uskudar-iskele",
+          "v-gorode-avtobus-taksim",
+          "v-gorode-kadikoy-iskele"
+        ],
+        "decision": [
+          "Ты пропустила пароход. Выбери следующий рейс в Эминёню.",
+          "11:30",
+          "11:15",
+          "12:30"
+        ]
+      },
+      {
+        "name": "Вместе по Стамбулу",
+        "ids": [
+          "v-gorode-metro-anya",
+          "v-gorode-taksi-deniz",
+          "v-gorode-taksi-iskele",
+          "v-gorode-leyla-marmaray"
+        ],
+        "decision": [
+          "Сколько времени заложить от станции до Ускюдара без дороги пешком?",
+          "10 минут",
+          "5 минут",
+          "20 минут"
+        ]
+      },
+      {
+        "name": "В другом городе",
+        "ids": [
+          "v-gorode-bodrum-otobus",
+          "v-gorode-ankara-gar"
+        ]
+      }
+    ],
+    "final": [
+      "Ты выходишь с вокзала в Анкаре. Где стоянка такси?",
+      "Справа на улице",
+      "Слева на улице",
+      "За кассами"
+    ]
+  },
+  {
+    "id": "semya",
+    "topic": "Семья",
+    "title": "Семейный альбом",
+    "lead": "Аня звонит из Москвы. Расскажи Денизу, кто на семейной фотографии, подготовься к приезду мамы и познакомься с близкими друзей.",
+    "episodes": [
+      {
+        "name": "Лица на снимке",
+        "ids": [
+          "semya-zvonok-ane",
+          "semya-deniz-foto",
+          "semya-leyla-ablasi",
+          "semya-tuba-deti",
+          "semya-sosedka-v-parke"
+        ],
+        "decision": [
+          "Кому Ольга пишет каждый день, когда скучает по семье?",
+          "Сестре",
+          "Отцу",
+          "Бабушке"
+        ]
+      },
+      {
+        "name": "Мама собирается в гости",
+        "ids": [
+          "semya-metin-bey-mama",
+          "semya-kuzen-leyly",
+          "semya-leyla-pro-anyu",
+          "semya-tuba-na-svyazi",
+          "semya-stazherka-melis"
+        ],
+        "decision": [
+          "Стажёрка заполняет семейный альбом. Как подписать фото мамы Ольги?",
+          "Учительница",
+          "Инженер",
+          "Врач"
+        ]
+      },
+      {
+        "name": "Истории из детства",
+        "ids": [
+          "semya-a2-detstvo-olgi",
+          "semya-a2-sestry",
+          "semya-a2-markus-prazdniki",
+          "semya-a2-mama-deniza",
+          "semya-a2-efe-shkola"
+        ],
+        "decision": [
+          "Куда Эфе приглашает Ольгу в воскресенье?",
+          "В парк",
+          "В школу",
+          "На стадион"
+        ]
+      },
+      {
+        "name": "Домашние традиции",
+        "ids": [
+          "semya-a2-tuba-trabzon",
+          "semya-a2-deniz-ankara",
+          "semya-a2-ozge-skuchaet",
+          "semya-a2-nuran-deti"
+        ]
+      }
+    ],
+    "final": [
+      "Какой день Ольга оставляет для звонка маме?",
+      "Воскресенье",
+      "Понедельник",
+      "Пятница"
+    ]
+  },
+  {
+    "id": "pokupki-servis",
+    "topic": "Покупки, сервис",
+    "title": "Список в кармане",
+    "lead": "Начни с лавки у дома. Постепенно список вырастет от пары яблок до подарков, срочных поручений и отправки ковра в Москву.",
+    "episodes": [
+      {
+        "name": "Лавка и рынок",
+        "ids": [
+          "pokupki-a1-bakkal-sut",
+          "pokupki-a1-bakkal-kart",
+          "pokupki-a1-pazar-elma",
+          "pokupki-a1-pazar-leyla",
+          "pokupki-bakkal",
+          "pokupki-pazar",
+          "pokupki-supermarket"
+        ],
+        "decision": [
+          "Для оливье нужна горчица. Рядом с чем искать её на полке?",
+          "С кетчупом",
+          "С молоком",
+          "С оливками"
+        ]
+      },
+      {
+        "name": "Что надеть",
+        "ids": [
+          "pokupki-a1-elbise-beden",
+          "pokupki-a1-kazak-renk",
+          "pokupki-a1-deniz-gomlek",
+          "pokupki-primerka",
+          "pokupki-pamuklu",
+          "pokupki-sandalet",
+          "pokupki-degisim"
+        ],
+        "decision": [
+          "Когда продавец обещал позвонить?",
+          "Когда появится зелёный свитер",
+          "Когда начнётся распродажа",
+          "Как только вернут деньги"
+        ]
+      },
+      {
+        "name": "По магазинам с Лейлой",
+        "ids": [
+          "pokupki-leyla-plan",
+          "pokupki-avm",
+          "pokupki-sadece-bakiyorum",
+          "pokupki-deri-canta",
+          "pokupki-oyuncak",
+          "pokupki-kuyumcu"
+        ],
+        "decision": [
+          "Что попросить упаковать в подарок Лейле?",
+          "Серьги",
+          "Кольцо",
+          "Цепочку"
+        ]
+      },
+      {
+        "name": "Охота за словарём",
+        "ids": [
+          "pokupki-kitapci-tavsiye",
+          "pokupki-sozluk",
+          "pokupki-kirtasiye",
+          "pokupki-muzik",
+          "pokupki-elektrik",
+          "pokupki-tutun"
+        ],
+        "decision": [
+          "Какой аксессуар продавец предложил для папы?",
+          "Серебряную зажигалку",
+          "Кожаный ремень",
+          "Золотые часы"
+        ]
+      },
+      {
+        "name": "Плёнка, очки и часы",
+        "ids": [
+          "pokupki-vesikalik",
+          "pokupki-fotograf-makinesi",
+          "pokupki-film",
+          "pokupki-gozluk-kirildi",
+          "pokupki-gunes-gozlugu",
+          "pokupki-saatci"
+        ],
+        "decision": [
+          "На какой день поставить напоминание забрать часы мамы?",
+          "Пятница",
+          "Суббота",
+          "Среда"
+        ]
+      },
+      {
+        "name": "Срочные дела",
+        "ids": [
+          "pokupki-kuru-temizleme",
+          "pokupki-camasir-hazir-mi",
+          "pokupki-kuafor-randevu",
+          "pokupki-kuafor",
+          "pokupki-nobetci-eczane",
+          "pokupki-eczane"
+        ],
+        "decision": [
+          "Где Ольга собирается держать маленькую аптечку?",
+          "В офисе",
+          "Дома",
+          "В машине"
+        ]
+      },
+      {
+        "name": "Ковёр для Ани",
+        "ids": [
+          "pokupki-halici",
+          "pokupki-hali-anya",
+          "pokupki-postane-saat",
+          "pokupki-postane-paket"
+        ],
+        "decision": [
+          "Что ещё купить для письма Ане, не отходя от окошка?",
+          "Марку",
+          "Коробку",
+          "Открытку"
+        ]
+      },
+      {
+        "name": "Сел телефон",
+        "ids": [
+          "pokupki-telefon-sarj",
+          "pokupki-telefon-rusya",
+          "pokupki-telefon-sekreter",
+          "pokupki-telefon-duyamiyorum"
+        ],
+        "decision": [
+          "Когда ждать счёт от Кемаля?",
+          "В пятницу",
+          "В среду",
+          "Сегодня вечером"
+        ]
+      },
+      {
+        "name": "На обратном пути",
+        "ids": [
+          "pokupki-a1-firin-simit",
+          "pokupki-a1-firin-ekmek"
+        ]
+      }
+    ],
+    "final": [
+      "Пересчитай сдачу в пекарне. Ольга дала 300 лир за покупку на 220.",
+      "80 лир",
+      "20 лир",
+      "120 лир"
+    ]
+  },
+  {
+    "id": "restoran",
+    "topic": "Ресторан",
+    "title": "Столик на террасе",
+    "lead": "Сделай заказ за коллег, исправь ошибку в счёте и устрой сюрприз Денизу. В конце Лейла зовёт на чай прямо на пароходе.",
+    "episodes": [
+      {
+        "name": "Кофе для коллег",
+        "ids": [
+          "restoran-a1-kahveci-ofis",
+          "restoran-a1-kahveci-ikinci-gun",
+          "restoran-a1-leyla-cay",
+          "restoran-a1-leyla-evde",
+          "restoran-a1-tezgah",
+          "restoran-a1-tuba-ogle",
+          "restoran-a1-tuba-hesap"
+        ],
+        "decision": [
+          "Как договорились разделить счёт в 400 лир?",
+          "По 200 лир",
+          "300 и 100 лир",
+          "Всё оплатит Туба"
+        ]
+      },
+      {
+        "name": "Бронь у окна",
+        "ids": [
+          "restoran-tavsiye",
+          "restoran-telefon",
+          "restoran-kapida",
+          "restoran-teras",
+          "restoran-yerli-yemek"
+        ],
+        "decision": [
+          "Какие напитки официант должен поставить на стол?",
+          "Минеральную воду и сок",
+          "Кофе и воду",
+          "Сок и чай"
+        ]
+      },
+      {
+        "name": "У каждого свой заказ",
+        "ids": [
+          "restoran-acele",
+          "restoran-kahvalti",
+          "restoran-vejetaryen",
+          "restoran-rejim",
+          "restoran-bira"
+        ],
+        "decision": [
+          "Как принести дополнительную порцию пива?",
+          "В бутылке",
+          "В стакане",
+          "В кувшине"
+        ]
+      },
+      {
+        "name": "Ошибка на кухне",
+        "ids": [
+          "restoran-yanlis-siparis",
+          "restoran-tuzlu",
+          "restoran-sef-garson",
+          "restoran-hesap-yanlislik",
+          "restoran-sefe-tesekkur"
+        ],
+        "decision": [
+          "Счёт на 450 лир. Сколько Ольга оставила на чай?",
+          "50 лир",
+          "100 лир",
+          "Нисколько"
+        ]
+      },
+      {
+        "name": "Сюрприз для Дениза",
+        "ids": [
+          "restoran-leyla",
+          "restoran-deniz-rezervasyon",
+          "restoran-deniz-garson",
+          "restoran-deniz-aksam"
+        ],
+        "decision": [
+          "Блюдо оказалось слишком острым. Что сразу предложили выпить?",
+          "Воду",
+          "Айран",
+          "Чай"
+        ]
+      },
+      {
+        "name": "Чай на палубе",
+        "ids": [
+          "restoran-a1-vapur-cay",
+          "restoran-a1-vapur-leyla"
+        ]
+      }
+    ],
+    "final": [
+      "Что подруги собираются съесть в Эминёню?",
+      "Балык-экмек",
+      "Баклаву",
+      "Менемен"
+    ]
+  },
+  {
+    "id": "zhaloby-problemy",
+    "topic": "Жалобы и проблемы",
+    "title": "Неделя сюрпризов",
+    "lead": "В квартире холодно, мастер опаздывает, а заказ пришёл не тот. Добейся решения каждой проблемы и расскажи Лейле, чем всё закончилось.",
+    "episodes": [
+      {
+        "name": "Когда придёт мастер",
+        "ids": [
+          "zhaloby-problemy-kombi-bozuldu",
+          "zhaloby-problemy-usta-gelmedi",
+          "zhaloby-problemy-hakki-usta"
+        ],
+        "decision": [
+          "Кому мастер выставит счёт за котёл?",
+          "Рахми-бею",
+          "Ольге",
+          "Нуран-ханым"
+        ]
+      },
+      {
+        "name": "Как договориться с соседями",
+        "ids": [
+          "zhaloby-problemy-tadilat-nuran",
+          "zhaloby-problemy-tadilat-komsu"
+        ],
+        "decision": [
+          "С какого часа Ольга просит разрешить шумные работы в будни?",
+          "С девяти утра",
+          "С семи утра",
+          "С полудня"
+        ]
+      },
+      {
+        "name": "Вернуть своё",
+        "ids": [
+          "zhaloby-problemy-yanlis-beden",
+          "zhaloby-problemy-iade-magaza",
+          "zhaloby-problemy-elektrik-faturasi",
+          "zhaloby-problemy-teslimat-gecikti"
+        ],
+        "decision": [
+          "Кому курьер может оставить посылку, если Ольги не будет дома?",
+          "Соседке сверху",
+          "Охраннику",
+          "Коллеге"
+        ]
+      },
+      {
+        "name": "За себя и за Дениза",
+        "ids": [
+          "zhaloby-problemy-restoran-hizmet",
+          "zhaloby-problemy-oto-servis",
+          "zhaloby-problemy-leyla-kotu-hafta"
+        ]
+      }
+    ],
+    "final": [
+      "Кто в конце неудачной недели угощает кофе?",
+      "Ольга",
+      "Лейла",
+      "Дениз"
+    ]
+  },
+  {
+    "id": "zdorove",
+    "topic": "Здоровье",
+    "title": "Звонок в клинику",
+    "lead": "Лейла помогает Ольге найти врача. Научись объяснять, что случилось, понимать вопросы на приёме и говорить от имени близких.",
+    "episodes": [
+      {
+        "name": "Пока Ольга дома",
+        "ids": [
+          "zdorove-leyla-zvonit",
+          "zdorove-randevu",
+          "zdorove-terapevt",
+          "zdorove-eczane-antibiyotik",
+          "zdorove-deniz-ilac",
+          "zdorove-anya"
+        ],
+        "decision": [
+          "Что Ольга с гордостью рассказала Ане о визите к врачу?",
+          "Весь разговор прошёл на турецком",
+          "Врач говорил по-русски",
+          "Дениз всё перевёл"
+        ]
+      },
+      {
+        "name": "Как объяснить, что беспокоит",
+        "ids": [
+          "zdorove-vrach-ryadom",
+          "zdorove-uykusuzluk",
+          "zdorove-kompyuter",
+          "zdorove-hastayim"
+        ],
+        "decision": [
+          "Какую встречу нужно перенести из-за болезни?",
+          "С немецкими клиентами",
+          "С фотографом",
+          "С Аней"
+        ]
+      },
+      {
+        "name": "Звонок среди ночи",
+        "ids": [
+          "zdorove-deniz-otravlenie",
+          "zdorove-otravlenie-priem",
+          "zdorove-eczane-raznoe",
+          "zdorove-vrach-na-dom"
+        ],
+        "decision": [
+          "В какую квартиру направить врача на улице Чынар?",
+          "Дом 12, квартира 5",
+          "Дом 5, квартира 12",
+          "Дом 12, квартира 3"
+        ]
+      },
+      {
+        "name": "На улице и дома",
+        "ids": [
+          "zdorove-solnechnyy-udar",
+          "zdorove-travmpunkt",
+          "zdorove-sobaka",
+          "zdorove-porezala-ruku"
+        ],
+        "decision": [
+          "Как Дениз и Ольга решили провести следующий вечер после неприятностей на кухне?",
+          "Пойти в ресторан",
+          "Готовить вместе",
+          "Ужинать у Лейлы"
+        ]
+      },
+      {
+        "name": "Помощь рядом",
+        "ids": [
+          "zdorove-park-rebenok",
+          "zdorove-skoraya",
+          "zdorove-leyla-koshka",
+          "zdorove-kollega-diabet"
+        ],
+        "decision": [
+          "О чём коллега попросила Ольгу в конце разговора?",
+          "Не пропускать обед",
+          "Перенести встречу",
+          "Позвонить маме"
+        ]
+      },
+      {
+        "name": "Запись к стоматологу",
+        "ids": [
+          "zdorove-zub-apteka",
+          "zdorove-stomatolog"
+        ]
+      }
+    ],
+    "final": [
+      "Что именно Ольга услышала в конце приёма у стоматолога?",
+      "Сегодня не есть горячего",
+      "Завтра прийти утром",
+      "Позвонить в аптеку"
+    ]
+  },
+  {
+    "id": "kak-deystvovat-v-ekstrennoy-situacii",
+    "topic": "Как действовать в экстренной ситуации",
+    "title": "Сумка исчезла",
+    "lead": "Восстанови маршрут, объясни, что потеряла, и позвони Лейле. В следующих сценах уже кто-то рядом рассчитывает на твою помощь.",
+    "episodes": [
+      {
+        "name": "Где остались вещи",
+        "ids": [
+          "ekstren-kayip-cuzdan",
+          "ekstren-telefon-taksi",
+          "ekstren-sokakta-hirsiz"
+        ],
+        "decision": [
+          "В участке спросят имя свидетеля. Что ответить?",
+          "Корай",
+          "Тахсин",
+          "Дениз"
+        ]
+      },
+      {
+        "name": "Поиски с Лейлой",
+        "ids": [
+          "ekstren-karakol",
+          "ekstren-leyla-pomogi",
+          "ekstren-canta-bulundu"
+        ],
+        "decision": [
+          "Что подтвердил полицейский к концу звонка?",
+          "Сумку нашли, вора ещё ищут",
+          "Вора нашли, сумку ещё ищут",
+          "Уже нашли и вора, и сумку"
+        ]
+      },
+      {
+        "name": "Кому позвонить",
+        "ids": [
+          "ekstren-kayboldum-deniz",
+          "ekstren-bas-donmesi",
+          "ekstren-dusen-adam",
+          "ekstren-duman-komsu"
+        ]
+      }
+    ],
+    "final": [
+      "Почему соседка забыла кастрюлю на плите?",
+      "Говорила по телефону с дочерью",
+      "Ушла в магазин",
+      "Искала кошку"
+    ]
+  },
+  {
+    "id": "rabota",
+    "topic": "Работа",
+    "title": "Отгул на июль",
+    "lead": "Обсуди отпуск с начальником и планы с друзьями. К концу главы Айгерим с курсов попросит помочь с первым шагом в карьере.",
+    "episodes": [
+      {
+        "name": "Свои планы",
+        "ids": [
+          "rabota-ozge-pervye-mesyacy",
+          "rabota-otpusk-v-iyule",
+          "rabota-deniz-probki",
+          "rabota-markus-kafe",
+          "rabota-anya-povyshenie"
+        ],
+        "decision": [
+          "Кто угощает в Бодруме по случаю повышения?",
+          "Аня",
+          "Ольга",
+          "Мама"
+        ]
+      },
+      {
+        "name": "Решение о работе",
+        "ids": [
+          "rabota-sobesedovanie",
+          "rabota-tuba-dedlayn",
+          "rabota-leyla-kariera",
+          "rabota-metin-degerlendirme"
+        ],
+        "decision": [
+          "Какой навык Метин-бей советует улучшить?",
+          "Деловую переписку по-турецки",
+          "Публичные выступления на английском",
+          "Работу с таблицами"
+        ]
+      },
+      {
+        "name": "Как попросить о помощи",
+        "ids": [
+          "rabota-ozge-otgul",
+          "rabota-tuba-iz-doma",
+          "rabota-aygerim-staj"
+        ]
+      }
+    ],
+    "final": [
+      "Что обещала Айгерим, если найдёт стажировку?",
+      "Угостить большим тортом",
+      "Пригласить в кино",
+      "Купить учебник"
+    ]
+  },
+  {
+    "id": "biznes-vstrechi-i-ofis",
+    "topic": "Бизнес: встречи и офис",
+    "title": "До встречи двадцать минут",
+    "lead": "У Ольги выставка в Измире и презентация для клиентов. Всё готово, пока не выясняется, что на переговорную две брони.",
+    "episodes": [
+      {
+        "name": "План на понедельник",
+        "ids": [
+          "biznes-ozge-pazartesi-toplantisi",
+          "biznes-toplanti-baslangic",
+          "biznes-toplanti-ozet"
+        ],
+        "decision": [
+          "Чьего ответа ждёт Ольга, прежде чем написать Метин-бею?",
+          "Фотографа",
+          "Бухгалтера",
+          "Переводчика"
+        ]
+      },
+      {
+        "name": "Стенд в Измире",
+        "ids": [
+          "biznes-kartvizit-korhan",
+          "biznes-stand-maliyet",
+          "biznes-izmir-plan",
+          "biznes-fuar-konferans",
+          "biznes-kahve-molasi",
+          "biznes-fuar-basari"
+        ],
+        "decision": [
+          "О каком событии Ольга должна сразу сообщить начальнику?",
+          "Поступил заказ от Корхан-бея",
+          "Назначена следующая выставка",
+          "Туба вернулась в офис"
+        ]
+      },
+      {
+        "name": "Перед презентацией",
+        "ids": [
+          "biznes-ozge-yeni-sistem",
+          "biznes-telefon-musteri",
+          "biznes-toplanti-erteleme",
+          "biznes-sunum-provasi",
+          "biznes-toplanti-odasi"
+        ]
+      }
+    ],
+    "final": [
+      "Бетюль переходит в маленькую комнату. Что разрешила забрать Ольга?",
+      "Проектор",
+      "Большой экран",
+      "Ноутбук клиента"
+    ]
+  },
+  {
+    "id": "kak-pomenyat-dengi",
+    "topic": "Как поменять деньги",
+    "title": "Конверт для мамы",
+    "lead": "Сначала разберись с деньгами перед поездкой в Москву. Потом помоги Ане с переводом и маме с обменом перед рынком.",
+    "episodes": [
+      {
+        "name": "Перед отъездом",
+        "ids": [
+          "kak-pomenyat-dengi-gde-obmennik",
+          "kak-pomenyat-dengi-obmennik-dollary",
+          "kak-pomenyat-dengi-schet-v-evro"
+        ],
+        "decision": [
+          "Какую валюту выбрать для нового счёта?",
+          "Евро",
+          "Доллары",
+          "Лиры"
+        ]
+      },
+      {
+        "name": "Перевод от Ани",
+        "ids": [
+          "kak-pomenyat-dengi-anya-perevod",
+          "kak-pomenyat-dengi-dengi-iz-moskvy",
+          "kak-pomenyat-dengi-anya-bodrum",
+          "kak-pomenyat-dengi-popolnit-schet"
+        ],
+        "decision": [
+          "Какой остаток назвал сотрудник после пополнения?",
+          "12 000 лир",
+          "2 000 лир",
+          "20 000 лир"
+        ]
+      },
+      {
+        "name": "По дороге на рынок",
+        "ids": [
+          "kak-pomenyat-dengi-melkie-kupyury",
+          "kak-pomenyat-dengi-mama-rubli-evro",
+          "kak-pomenyat-dengi-mama-obmennik"
+        ]
+      }
+    ],
+    "final": [
+      "Какими купюрами Ольга попросила выдать деньги для мамы?",
+      "По 50 лир",
+      "По 100 лир",
+      "По 200 лир"
+    ]
+  },
+  {
+    "id": "na-tamozhne",
+    "topic": "На таможне",
+    "title": "По обе стороны границы",
+    "lead": "Подготовь маму к первому прилёту в Стамбул. Теперь твоя очередь отвечать на вопросы о багаже и объяснять Ане, что сказать на таможне.",
+    "episodes": [
+      {
+        "name": "Первые штампы",
+        "ids": [
+          "na-tamozhne-vylet-moskva",
+          "na-tamozhne-mama-repeticiya",
+          "na-tamozhne-spravochnaya",
+          "na-tamozhne-mama-priletela"
+        ],
+        "decision": [
+          "Сколько времени мама сможет смотреть на Стамбул из окна такси по дороге домой?",
+          "Около часа",
+          "Десять минут",
+          "Два часа"
+        ]
+      },
+      {
+        "name": "Чемодан подарков",
+        "ids": [
+          "na-tamozhne-vozvrashchenie",
+          "na-tamozhne-podarki",
+          "na-tamozhne-deniz-bodrum",
+          "na-tamozhne-anya-bodrum"
+        ]
+      }
+    ],
+    "final": [
+      "Как Ане объяснить, для чего она везёт вещи?",
+      "Для личного пользования",
+      "На продажу",
+      "Для выставки"
+    ]
+  },
+  {
+    "id": "puteshestvie",
+    "topic": "Путешествие",
+    "title": "Билеты в разные стороны",
+    "lead": "У каждой поездки своя задача. Найди свой вагон до Карса, встреть Аню и выбери дорогу к вокзалу, где ждёт Дениз.",
+    "episodes": [
+      {
+        "name": "На Принцевы острова",
+        "ids": [
+          "puteshestvie-leyla-adalar",
+          "puteshestvie-vapur-bilet",
+          "puteshestvie-vapurda"
+        ],
+        "decision": [
+          "Гюлер встаёт и просит пропустить её. Что делать Ольге?",
+          "Остаться на борту до Бююкады",
+          "Выйти за Гюлер на Хейбелиаде",
+          "Пересесть на другой пароход"
+        ]
+      },
+      {
+        "name": "К клиенту в Анкару",
+        "ids": [
+          "puteshestvie-bilet-ankara",
+          "puteshestvie-tren-ankara",
+          "puteshestvie-emanet-ankara",
+          "puteshestvie-taksi-ankara",
+          "puteshestvie-adres-ankara",
+          "puteshestvie-taksi-cagirin"
+        ],
+        "decision": [
+          "Перед отъездом нужно забрать чемодан. Куда направить такси?",
+          "К вокзалу, в камеру хранения",
+          "К гостинице",
+          "К офису клиента"
+        ]
+      },
+      {
+        "name": "Восточный экспресс",
+        "ids": [
+          "puteshestvie-bilet-kars",
+          "puteshestvie-gar-ankara",
+          "puteshestvie-peron-kars",
+          "puteshestvie-kondukter",
+          "puteshestvie-leyla-erzurum"
+        ],
+        "decision": [
+          "Что подруги собираются сделать в Карсе первым делом?",
+          "Пойти в крепость",
+          "Купить сыр",
+          "Найти чайную"
+        ]
+      },
+      {
+        "name": "Рейс в Москву",
+        "ids": [
+          "puteshestvie-ajans-moskova",
+          "puteshestvie-rezervasyon",
+          "puteshestvie-leyla-havaalani",
+          "puteshestvie-check-in",
+          "puteshestvie-ucakta"
+        ],
+        "decision": [
+          "Когда в самолёте начнут подавать еду?",
+          "Через час после взлёта",
+          "Сразу после взлёта",
+          "Перед посадкой"
+        ]
+      },
+      {
+        "name": "Встреча в аэропорту",
+        "ids": [
+          "puteshestvie-hamal",
+          "puteshestvie-deniz-havaalani",
+          "puteshestvie-bodrum-havaalani",
+          "puteshestvie-bodrum-otobus",
+          "puteshestvie-son-otobus"
+        ],
+        "decision": [
+          "Автобус наконец приехал. Сколько ехать до центра?",
+          "15 минут",
+          "5 минут",
+          "Полчаса"
+        ]
+      },
+      {
+        "name": "Паром в Датчу",
+        "ids": [
+          "puteshestvie-bodrum-sehir",
+          "puteshestvie-mavi-yolculuk",
+          "puteshestvie-datca-feribot",
+          "puteshestvie-yanlis-yol",
+          "puteshestvie-otopark"
+        ],
+        "decision": [
+          "Куда местный житель советует сходить в Акьяке?",
+          "К реке",
+          "К крепости",
+          "На вокзал"
+        ]
+      },
+      {
+        "name": "В дороге с Денизом",
+        "ids": [
+          "puteshestvie-benzin",
+          "puteshestvie-ariza",
+          "puteshestvie-izmir-yolu",
+          "puteshestvie-taksi-havaalani",
+          "puteshestvie-taksi-eve"
+        ],
+        "decision": [
+          "Что попросить таксиста сделать у магазина?",
+          "Подождать пять минут",
+          "Выгрузить все чемоданы",
+          "Вернуться через час"
+        ]
+      },
+      {
+        "name": "Вокзал Эскишехира",
+        "ids": [
+          "puteshestvie-deniz-istasyon",
+          "puteshestvie-eskisehir-yol"
+        ]
+      }
+    ],
+    "final": [
+      "На улице Исмета Инёню показался светофор. Как идти к вокзалу?",
+      "Направо, потом второй поворот направо",
+      "Налево, потом второй поворот направо",
+      "Прямо до третьего поворота"
+    ]
+  },
+  {
+    "id": "v-otele",
+    "topic": "В отеле",
+    "title": "Ключ от номера",
+    "lead": "Сравни цены в Бодруме, поменяй номер и встреть Аню. В командировке уже самой придётся договариваться о досрочном выезде.",
+    "episodes": [
+      {
+        "name": "Есть ли свободные номера",
+        "ids": [
+          "v-otele-bodrum-ceny",
+          "v-otele-bodrum-bron",
+          "v-otele-bodrum-zaselenie",
+          "v-otele-bodrum-drugoy-nomer",
+          "v-otele-bodrum-ne-gotov"
+        ],
+        "decision": [
+          "Сколько времени можно провести за кофе, пока готовят номер?",
+          "Полчаса",
+          "Десять минут",
+          "Два часа"
+        ]
+      },
+      {
+        "name": "Аня в Бодруме",
+        "ids": [
+          "v-otele-bodrum-anya-v-nomere",
+          "v-otele-bodrum-uslugi",
+          "v-otele-bodrum-gornichnaya",
+          "v-otele-bodrum-vyselenie"
+        ],
+        "decision": [
+          "К какому часу прислать сотрудника за багажом?",
+          "К полудню",
+          "К десяти утра",
+          "К двум дня"
+        ]
+      },
+      {
+        "name": "Командировка в Измир",
+        "ids": [
+          "v-otele-izmir-net-mest",
+          "v-otele-izmir-bron",
+          "v-otele-izmir-zaselenie",
+          "v-otele-izmir-seyf-taksi"
+        ],
+        "decision": [
+          "Ольга вернётся поздно. До какого времени работает стойка регистрации?",
+          "Круглосуточно",
+          "До полуночи",
+          "До десяти вечера"
+        ]
+      },
+      {
+        "name": "У стойки администратора",
+        "ids": [
+          "v-otele-izmir-klyuch-soobshcheniya",
+          "v-otele-izmir-goryachaya-voda",
+          "v-otele-izmir-leyla-v-lobbi",
+          "v-otele-izmir-schet"
+        ],
+        "decision": [
+          "На какое время заказать такси в аэропорт на завтра?",
+          "На 08:00",
+          "На 09:00",
+          "На 07:30"
+        ]
+      },
+      {
+        "name": "Пансион и срочный выезд",
+        "ids": [
+          "v-otele-kapadokya-deniz",
+          "v-otele-kapadokya-pansiyon",
+          "v-otele-ankara-srochno"
+        ]
+      }
+    ],
+    "final": [
+      "Через сколько минут такси будет у входа в отель в Анкаре?",
+      "Через пять",
+      "Через пятнадцать",
+      "Через тридцать"
+    ]
+  },
+  {
+    "id": "osmotr-dostoprimechatelnostey",
+    "topic": "Осмотр достопримечательностей",
+    "title": "Билет в крепость",
+    "lead": "Покажи маме любимый Стамбул. Затем отправляйся в Каппадокию и помоги Ане выбрать экскурсию в Бодруме.",
+    "episodes": [
+      {
+        "name": "Стамбул с мамой",
+        "ids": [
+          "osmotr-mama-kadikoy",
+          "osmotr-mama-gulhane",
+          "osmotr-dolmabahce-kassa",
+          "osmotr-dolmabahce-rehber"
+        ],
+        "decision": [
+          "Чьё имя подписать под фотографией картины во дворце?",
+          "Айвазовский",
+          "Репин",
+          "Шишкин"
+        ]
+      },
+      {
+        "name": "Дорога в Селиме",
+        "ids": [
+          "osmotr-kapadokya-tur",
+          "osmotr-kapadokya-yol",
+          "osmotr-kapadokya-selime"
+        ],
+        "decision": [
+          "Как называлась большая комната, куда разрешили заглянуть Ольге?",
+          "Кухня",
+          "Спальня",
+          "Трапезная"
+        ]
+      },
+      {
+        "name": "Бодрум с Аней",
+        "ids": [
+          "osmotr-bodrum-anya",
+          "osmotr-bodrum-agentstvo",
+          "osmotr-bodrum-mozole",
+          "osmotr-bodrum-kale-kassa"
+        ]
+      }
+    ],
+    "final": [
+      "Где искать каталог на русском языке?",
+      "В магазине внутри крепости",
+      "На выходе из отеля",
+      "У гида в автобусе"
+    ]
+  },
+  {
+    "id": "razvlecheniya-otdyh",
+    "topic": "Развлечения, отдых",
+    "title": "После заката",
+    "lead": "Уговори Дениза выбраться в кино, найди места в театре и спланируй отдых на побережье. Вечером узнай, когда начнётся шоу.",
+    "episodes": [
+      {
+        "name": "Два места рядом",
+        "ids": [
+          "razvl-kino-deniz",
+          "razvl-tiyatro-kasa",
+          "razvl-tiyatro-salon"
+        ],
+        "decision": [
+          "Где встретиться за чаем в антракте?",
+          "Внизу у гардероба",
+          "На балконе",
+          "На улице у входа"
+        ]
+      },
+      {
+        "name": "День на пляже",
+        "ids": [
+          "razvl-plaj-deniz",
+          "razvl-plaj-kiralama",
+          "razvl-plaj-koy"
+        ],
+        "decision": [
+          "Где в окрестностях Датчи искать удочку?",
+          "В магазине в деревне",
+          "На стойке отеля",
+          "В прокате на пляже"
+        ]
+      },
+      {
+        "name": "Игра на стадионе",
+        "ids": [
+          "razvl-spor-mac-plan",
+          "razvl-spor-stadyum",
+          "razvl-spor-merkezi"
+        ],
+        "decision": [
+          "Выбери правильную бронь теннисного корта.",
+          "Воскресенье, 09:00, корт 2",
+          "Суббота, 09:00, корт 2",
+          "Воскресенье, 10:00, корт 1"
+        ]
+      },
+      {
+        "name": "Музыка до полуночи",
+        "ids": [
+          "razvl-konser-leyla",
+          "razvl-konser-betul",
+          "razvl-bale-kasa",
+          "razvl-gece-otel",
+          "razvl-gece-kulup"
+        ]
+      }
+    ],
+    "final": [
+      "К какому времени возвращаться на огненное шоу?",
+      "К полуночи",
+      "К десяти вечера",
+      "К часу ночи"
+    ]
+  },
+  {
+    "id": "mneniya",
+    "topic": "Мнения",
+    "title": "Своими словами",
+    "lead": "Поспорь о кино, выслушай друзей и помоги Озге решиться на новый проект. В финале вы вместе готовитесь к важной презентации.",
+    "episodes": [
+      {
+        "name": "Согласиться или возразить",
+        "ids": [
+          "mneniya-film-leyla",
+          "mneniya-deniz-ankara",
+          "mneniya-leyla-sovet",
+          "mneniya-markus-aygerim"
+        ],
+        "decision": [
+          "Что решил Маркус после разговора с Айгерим?",
+          "На кухне говорить только по-турецки",
+          "Общаться только по-английски",
+          "Отложить занятия"
+        ]
+      },
+      {
+        "name": "Взгляд со стороны",
+        "ids": [
+          "mneniya-tuba-iz-doma",
+          "mneniya-mama-moskva",
+          "mneniya-ozge-proekt"
+        ],
+        "decision": [
+          "Как Озге решила ответить Метин-бею завтра?",
+          "Согласиться на проект",
+          "Попросить неделю на раздумья",
+          "Отказаться от проекта"
+        ]
+      },
+      {
+        "name": "Чем всё закончилось",
+        "ids": [
+          "mneniya-markus-dizi",
+          "mneniya-markus-dizi-sonra",
+          "mneniya-anya-yilbasi",
+          "mneniya-ozge-proekt-sonra"
+        ]
+      }
+    ],
+    "final": [
+      "Какую встречу записать в календарь перед презентацией?",
+      "18:00 в переговорной",
+      "16:00 в кафе",
+      "18:00 у входа в офис"
+    ]
+  }
+]

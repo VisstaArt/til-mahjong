@@ -1,0 +1,25 @@
+.map,.photo{border-radius:20px;aspect-ratio:1.5;position:relative;overflow:hidden;isolation:isolate}
+.map{background:url(map.jpg) center/cover}
+.photo:before{content:'';position:absolute;inset:0 0 auto;aspect-ratio:1.5;background:url(scenes.jpg) no-repeat;background-size:200% 200%;background-position:inherit;z-index:-1}
+nav .stars{position:relative}
+.gain{position:absolute;top:100%;right:0;z-index:2;white-space:nowrap;background:#fff1c9;color:#14403a;border-radius:20px;padding:6px 13px;box-shadow:0 3px 14px #072f3544;animation:gain 1.65s both}
+@keyframes gain{0%{opacity:0;transform:translateY(5px)}15%,78%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-6px)}}
+.p0{background-position:0 0}.p1{background-position:100% 0}.p2{background-position:0 100%}.p3{background-position:100% 100%}
+.where{position:absolute;bottom:12px;left:12px;gap:7px;background:#031721ea;color:#fff8e7;border-radius:18px;border:1px solid #edcb8b;padding:6px 13px;font-size:13px;font-weight:600}
+.where svg{color:var(--gold)}
+.track,.track svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.track{filter:drop-shadow(0 1px 2px #032225)}
+.track path{stroke:#ffe4a1;fill:none;stroke-width:.6;stroke-linecap:round}
+.track .future{stroke-dasharray:.55 1.18;stroke:#fff8de}
+.track .detour{stroke:#ffa580;stroke-dasharray:1 1}
+.track .sailed{stroke:#ffcc59;stroke-dasharray:80;animation:sail 1.1s ease-out}
+@keyframes sail{from{stroke-dashoffset:80}to{stroke-dashoffset:0}}
+.pin{display:grid;place-items:center;position:absolute;translate:-50% -50%;border:2px solid #ffdd9a;border-radius:50%;width:clamp(36px,4.1vw,58px);aspect-ratio:1;background:#092332ed;color:#fff6dc;box-shadow:0 3px 8px #00211b99}
+.pin .icon{width:53%;height:53%}
+.pin span{position:absolute;top:92%;white-space:nowrap;border-radius:21px;border:1px solid var(--edge);font-weight:650;font-size:14px;line-height:1.3;padding:4px 11px;color:#fffbed;background:#051d2bf5}
+.pin.here,.pin.here span,.pin.place{background:#ffedc9;color:#272110;border-color:#fffbee}
+.pin.here:before,.pin.place:before{content:'';position:absolute;inset:-6px;border:1px solid #fff2ba;border-radius:inherit;animation:shine 2.2s infinite alternate ease-in-out}
+@keyframes shine{from{box-shadow:0 0 5px #ffe19880}to{box-shadow:0 0 16px 3px #ffd063d9}}
+.pin.past{background:#168169}
+.pin.place,.pin.lost{aspect-ratio:auto;padding:10px 15px;width:auto;min-height:42px;border-radius:22px;font-weight:650}
+.pin.lost{background:#883c26}
