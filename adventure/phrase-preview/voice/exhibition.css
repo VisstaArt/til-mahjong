@@ -1,0 +1,55 @@
+.pinakothek{padding-top:4px}
+.pinakothek header{margin-bottom:5px}
+.pinakothek header button{font-size:14px}
+.artLead{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.artLead h2,.museumBody h2{font-size:clamp(22px,5vw,28px);margin:4px 0}
+.artLead #artCount{flex:none;font:22px Georgia;color:var(--gold)}
+.artProgress,.masterArt,.miniArchive span,.sceneChoices button,.captionChoices .vignette{display:block;position:relative;isolation:isolate;overflow:hidden;border-radius:7px;border:2px solid #cc9a49;box-shadow:0 0 0 1px #ffedb1a1,0 0 0 3px #603a26,0 7px 19px #0007;background-color:#03202d}
+.artProgress,.masterArt{aspect-ratio:9/4;margin:12px 2px 16px}
+.oil,.screens,.screens i:before,.sceneChoices button:not(.clockChoice)>i{position:absolute;inset:0}
+.screens{display:flex}
+.screens>i{position:relative;flex:1;transition:opacity .65s;border-right:1px solid #e8c98c82;background:linear-gradient(110deg,#06171dc9,#08313acf);backdrop-filter:blur(6px)}
+.screens i:before{content:'✦';display:grid;place-items:center;color:#f2cd8588;box-shadow:inset 3px 1px 15px #0219207d}
+.screens i.lifted{opacity:0}
+.screens .lifted+ i:not(.lifted):before,.screens i:first-child:not(.lifted):before{color:var(--gold);text-shadow:0 0 13px #faad12;font-size:26px}
+.pinakothek .prompt{font-size:15px;margin:0 auto 9px;color:#fff1d3}
+.pinakothek .row{display:grid;grid-template-columns:1.45fr 1fr;margin:0}
+.pinakothek .row button{width:100%;min-width:0}
+.pinakothek #artTask{display:grid;margin:16px 1px 9px;gap:10px}
+.sceneChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sceneChoices button{padding:0;aspect-ratio:1;align-self:start}
+.sceneChoices button>span{position:absolute;left:0;right:0;bottom:0;padding:5px 2px;color:#fff9db;font-size:13px;font-weight:550;background:#011d2ce8;line-height:1.2;overflow-wrap:anywhere}
+.sceneChoices:not(.withHints) button:not(.clockChoice) span{display:none}
+.sceneChoices button.currency{background:radial-gradient(circle at 45% 40%,#2a605f,#04232b 76%);font:clamp(46px,11vw,65px) Georgia;color:var(--gold);text-shadow:0 2px 0 #6c4e1f,0 4px 8px #041321}
+.sceneChoices button.clockChoice{display:flex;justify-content:center;align-items:flex-start;min-width:0;background:#113336;aspect-ratio: .8}
+.clockChoice i{position:relative;display:block;flex:none;width:80%;aspect-ratio:1;max-height:70%;margin-top:5%;border-radius:50%;border:3px double #d7a74b;background:radial-gradient(#ffefc3 57%,transparent 58%),repeating-conic-gradient(#264045 0deg 2deg,#fcdfac 2deg 30deg)}
+.clockChoice u{position:absolute;left:48%;bottom:50%;width:5%;height:29%;border-radius:3px;background:#052534;transform-origin:50% 100%}
+.clockChoice u+u{height:38%;width:3%;background:#a2391c}
+.captionChoices{grid-template-columns:minmax(70px,29%) minmax(0,1fr);align-items:center}
+.captionChoices .vignette{grid-row:1/4;aspect-ratio:1;margin-right:3px}
+.captionChoices button{text-align:left;line-height:1.23;font-size:16px;padding:10px 12px;border-radius:11px;color:#fff2d4;border-color:#cbac726b;overflow-wrap:anywhere}
+#artTask button.missed{border-color:#ff8676;opacity:.53;filter:grayscale(.7)}
+#artTask button.matched{opacity:1;border-color:var(--jade);box-shadow:0 0 0 2px #5dedc5,0 0 17px #69f4d873}
+.sceneChoices .matched:after,.sceneChoices .missed:after{position:absolute;content:'✓';right:3px;top:3px;border-radius:50%;font-size:18px;color:var(--jade);background:#062d34;padding:0 6px}
+.sceneChoices .missed:after{content:'×';color:#ffb4a4}
+#artAnswer{text-align:center;padding:9px 3px 0}
+#artAnswer strong{font:22px/1.15 Georgia;color:var(--gold)}
+#artAnswer p{font-size:16px;margin-top:4px}
+.pinakothek #feedback:empty{display:none}
+.pinakothek #revealTR{display:block;margin:2px auto}
+.pinakothek #feedback{margin:10px 0 6px}
+.pinakothek #next{margin:5px 0 18px}
+.masterArt canvas{display:block;width:100%;cursor:pointer}
+.artTip,.artMeta{text-align:center;margin:14px auto}
+.artMeta{color:var(--gold);font-size:14px}
+#modal.artArchive{background:#06242d;border:1px solid #b89153;border-radius:18px;color:#fceccf;width:min(94vw,520px);padding:16px;max-height:92dvh;overflow:auto}
+#modal.artArchive::backdrop{background:#010d15db}
+.miniArchive{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}
+.miniArchive button{font:16px Georgia;padding:2px;background:none;border:none}
+.miniArchive span{margin:3px 1px 8px;aspect-ratio:9/4}
+.miniArchive p{grid-column:1/-1}
+@media(max-height:730px){.artProgress{max-width:295px;margin:10px auto 13px}.pinakothek .artLead h2{font-size:21px}}
+@media(max-width:360px){.captionChoices button{font-size:15px;padding:9px}.pinakothek .row button{padding:9px 4px;font-size:15px}}
+@media(prefers-reduced-motion:no-preference){.masterArt{animation:opening .7s ease-out both}}
+@media(prefers-reduced-motion:reduce){.screens>i{transition:none}}
+.sceneChoices .clockChoice span{font-size:14px}

@@ -298,6 +298,7 @@ function route(){
  if(location.hash==='#radio-demo'){previewRadio();return}
  if(location.hash==='#paper-demo'){previewPaper();return}
  if(mode===-1){menu();return}
+ if(mode===1&&visit?.material?.lines?.length>=3)return galleryPage(visit);
  const old=state(mode,chapter);
  reviewIds=[];
  if(pathTopic){

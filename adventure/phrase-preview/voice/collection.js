@@ -1,0 +1,166 @@
+'use strict';
+// Each row of a sheet has four paintings, numbered from the top left.
+// For concepts that cannot be identified visually, we ask for the caption.
+const GalleryDeck=(()=>{
+ const rooms={
+  'kak-deystvovat-v-ekstrennoy-situacii':[64,65,66,67,2,0],
+  'kak-pomenyat-dengi':[33,34,32,36,40,35],
+  'na-tamozhne':[4,5,6,14,76,77],
+  'nekotorye-poleznye-nadpisi-i-vyveski':[104,105,11,60],
+  'o-pogode':[48,49,50,51,59,52],
+  'obscheprinyatye-slova':[25,63,77,104,78,105],
+  'osmotr-dostoprimechatelnostey':[52,53,54,55,61,11],
+  'pokupki-servis':[16,17,18,19,80,81,82,83,84,85,86],
+  privetstvie:[25,24,78,26,63,87,79],
+  puteshestvie:[76,6,72,10,9,4,7,5,73,74],
+  'razvlecheniya-otdyh':[56,57,58,59,95,53],
+  restoran:[20,21,22,23,88,89,90,91,92,93,94],
+  'ustoychivye-vyrazheniya-so-slovom-allah':[61,62,24,48,52,26,96,98],
+  'v-gorode':[8,7,11,75,72,9,108,109,105],
+  'v-otele':[12,13,14,15,23,110,111],
+  'voprositelnye-slova':[11,105,60,55,67,77],vremya:[60,77,28,79],
+  zdorove:[2,3,1,68,69,70,71,0],
+  znakomstvo:[78,25,27,24,26,87,59,100],
+  'biznes-vstrechi-i-ofis':[38,36,37,101,44,47],
+  'biznes-peregovory':[37,38,36,43],
+  'biznes-investicii':[41,43,38,37,40],
+  'biznes-marketing':[46,45,43,38,101],
+  'biznes-strategiya-i-politika':[38,41,43,47],
+  'biznes-upravlenie-personalom':[39,47,38,101],
+  'biznes-nalogi':[40,42,36,34], 'biznes-buhgalteriya':[40,43,36,101],
+  'biznes-yurisprudenciya':[42,36,37,38],
+  semya:[26,96,97,98,99,27], 'moy-den':[28,23,29,30,102,100,101,79],
+  'zhaloby-problemy':[31,111,110,87,44,30],rabota:[38,101,39,44,47,36],
+  mneniya:[78,63,87,38,101,25],
+  'bank-atm':[32,33,106,40],'bank-mobile':[35,106,43,40,44],
+  'bank-help':[34,44,32,35,106], 'biznes-seo':[45,43,101,46,38]
+ };
+ const daily=[
+  [90,117,118,119,20,22],[23,117,116,90,118,93],[116,117,93,84,23,118],[117,90,122,121,123,136],
+  [119,120,121,84,23,93],[126,93,124,125,84,33],[112,115,19,84,33,124],[113,114,112,115,19,33],
+  [7,9,77,108,60,109],[9,127,60,11,52,77],[76,9,77,11,7,60],[9,23,117,116,90,127]
+ ];
+ const captions=[
+ 'Скорая помощь|Болит голова|Осмотр врача|Аптека|Паспорт|Чемодан|Самолёт|Такси|Трамвай|Паром|Поезд|Карта города|Стойка отеля|Номер|Носильщик|Лифт',
+ 'Платье|Обувь|Парикмахер|Фрукты|Официант|Кебаб|Вода|Завтрак|Объятия|Приветствие|Семья|День рождения|Пробуждение|Готовит еду|Уборка|Сантехник',
+ 'Банкомат|Наличные|В банке|Мобильный банк|Подписание|Договорённость|Совещание|Собеседование|Расчёты|Инвестиции|Право|Аналитика|Поддержка|Поиск|Реклама|Команда',
+ 'Солнце|Дождь|Снег|Гроза|Галатская башня|Музей|Фотоаппарат|Гид|Концерт|Кино|Бассейн|Пляж|Часы|Мечеть|Молитва|Одобрение',
+ 'Полиция|Пожар|Кража|Заблудился|Стоматолог|Болит живот|Температура|Перелом|Автобус|Прокат машин|Бензин|Метро|Билеты|Ожидание|Беседа подруг|Сон',
+ 'Украшения|Книги|Духи|Цветы|Покупка|Глажка|Ателье|Телефон|Меню|Вино|Кофе|Торт|Приборы|Хлеб|Рыба|Стадион',
+ 'Мать и дочь|Отец и сын|Бабушка и дедушка|Свадьба|Учёба|Работа за компьютером|Бег|Газета|Вывеска|Указатель|Безопасность|Письмо|Пробка|Вызов такси|Душ|Розетка',
+ 'Яблоко|Клубника|Черешня|Весы|Симит|Чай|Сахар|Молоко|Яйца|Сыр|Оливки|Помидоры|Оплата картой|Чек|Вода в бутылках|Компас',
+ 'Приветствие|Благодарность|Слёзы|Не знаю|Прощание|Тишина|Плохо слышно|Недовольство|Встреча за чаем|Подарок|В гости|Ужин|Прогулка|Кашель|Горло|Сон'
+ ].join('|').split('|');
+ // Avoid treating a word in a multiple-choice/slash translation as a unique scene.
+ const keys=[
+ [0,/скорую помощь|машин[ау] скорой/],[1,/болит голова|головн.{1,5}бол/],[68,/стоматолог|зубн.{1,5}врач|болит зуб/],[69,/болит живот|болит желудок|в животе/],[70,/температур|градусник/],[71,/перелом|сломал.{0,5}рук/],[2,/(?<!зубного )врач|доктор/],[3,/аптек|лекарств|таблет/],
+ [64,/полиц/],[65,/пожар/],[66,/украли|краж|держите вора/],[67,/заблудил/],
+ [4,/паспорт/],[5,/чемодан|багаж/],[6,/самол[её]т|аэропорт|авиарейс/],[7,/такси(?!м)/],[8,/трамва/],[9,/паром|пароход|пристан|теплоход/],[10,/поезд[аеуоы]?($|[^а-я])|вагон|железнодорож/],[11,/на карте|карт[уа] город|план город/],[12,/регистратур|ресеп[шц]|стойк.{1,5}регистрац/],[13,/кроват|постельн.{1,4}бель/],[14,/носильщик/],[15,/лифт/],
+ [16,/плать[ея]|одежд/],[17,/ботин|туфл|обув/],[18,/парикмах|стрижк|пострич|стриг|волос/],[19,/фрукт(?!ов[ыо])|апельсин|мандарины/],[20,/официант/],[21,/кебаб|шашлык/],[23,/завтрак/],[22,/(^| )вод[ауы]( |$|[?.,!])/],
+ [27,/день рождени|дн[яеё]м? рождени/],[28,/просып|проснул/],[29,/готовить ед|готовлю|приготовить ужин/],[30,/пылесос|уборк/],[31,/водопровод|сантехник|протекает кран/],
+ [32,/банкомат|вставьте карту/],[33,/наличн|банкнот|снять деньг/],[34,/отделени.{1,5}банк|ближайший банк/],[35,/мобильн.{1,5}банк/],[36,/распишит|подпис(ать|ыва|ан|ал)/],[38,/совещани|собрани/],[39,/собеседован/],[40,/калькулятор|квитанци/],[42,/судебн|в суд|адвокат/],[44,/оператор|служб.{1,5}поддержк/],[45,/поисков|в поиске/],[46,/реклам/],
+ [48,/солнечно|будет хорошая погода/],[49,/(^| )дожд/],[50,/снег/],[51,/гроз[ау]/],[52,/галатск/],[53,/музе|галере/],[54,/фотограф|снимок|фотоаппарат/],[55,/гид[аыу]?($|[^а-я])|экскурс/],[56,/концерт|скрип/],[57,/кино|фильм/],[58,/бассейн/],[59,/пляж/],[61,/мечет/],
+ [72,/автобус/],[73,/прокат|аренд.{1,6}(машин|автомобил)/],[74,/бензин|заправ/],[75,/(^| )метро($|[ ?,.!])/],[76,/билет(?!н)/],[77,/опаздыва|спешу/],[79,/хочу спать|ложусь спать/],
+ [80,/украшени|ювелир|серьг/],[81,/кни[гж]/],[82,/парфюм|духи|косметик/],[83,/цветочн|цветы/],[85,/поглад|утюг/],[86,/портн[оы]|ателье/],[87,/позвон|телефон/],[88,/(^| )меню($|[ ?,.!])/],[89,/(^| )вин[аоу]( |$|[?.,!])/],[90,/кофе/],[91,/торт|пирожн/],[92,/вилк|ложк|столов.{1,5}прибор/],[93,/хлеб/],[94,/ рыбу на гриле|рыбное блюдо/],[95,/стадион|футбол/],
+ [98,/бабушк|дедушк/],[99,/свадьб|поженил/],[100,/студент|университет/],[101,/компьютер/],[102,/бегаю|пробежк/],[103,/газет/],[106,/пароль|пин-код/],[107,/почтов.{1,5}ящик|конверт/],[108,/пробк/],[110,/(^| )душ(евая|а|е)?($|[^а-я])/],[111,/розетк/]
+ ];
+ const times={'saat beş':'05:00','altıyı on geçiyor':'06:10','yediye beş var':'06:55','sekiz buçuk':'08:30','ikiye çeyrek var':'01:45','onu çeyrek geçiyor':'10:15'};
+ const coins=['$','€','£'];
+ function subject([tr,ru]){
+  const t=tr.toLocaleLowerCase('tr').replace(/[!?.,]+$/,'');
+  if(Object.hasOwn(times,t))return times[t];
+  if(/доллар/i.test(ru))return '$';
+  if(/евро(?!п)/i.test(ru))return '€';
+  if(/стерлинг/i.test(ru))return '£';
+  if(/(багаж.{1,18}такси|билет.{1,25}на самол|автобус.{1,22}аэропорт|душев|раковин|постельный режим|главное меню|меню денеж|я не хочу|я не студент|порыбачить|вы не могли бы меня подождать|отменю|горячей воды|вода слишком|счёт за воду|автобус.{0,5}трамва)/i.test(ru))return;
+  if(/дождь.снег|хорошая.ужасная|холодно.жарко/i.test(ru))return;
+  const hits=keys.filter(([,re])=>re.test(ru.toLowerCase())).map(([i])=>i);
+  if(hits.includes(126)&&hits.every(i=>i===126||i===22))return 126;
+  if(hits.length===1)return hits[0]
+ }
+ const works=[
+  ['Galata’da akşam','Вечер в Галате'],['İznik laleleri','Тюльпаны Изника'],['Çay vakti','Время чая'],
+  ['Kapadokya’da şafak','Рассвет в Каппадокии'],['Ebru','Эбру'],['Kapalıçarşı','Гранд-базар'],
+  ['İstiklal’de yağmur','Дождь на Истикляль'],['Ölüdeniz','Олюдениз'],['Bankalar Caddesi','Улица банков'],
+  ['Levent’te gün batımı','Закат в Левенте'],['Mor salkımlar','Глициния'],['Hamam','Хаммам'],
+  ['Boğaz’da akşam','Вечер на Босфоре']
+ ];
+ function opening(id){
+  if(/bank|dengi|invest|nalog|buhgal/.test(id))return 8;
+  if(/biznes|rabota/.test(id))return 9;
+  if(/putesh|tamozh/.test(id))return 3;
+  if(/pokupki|vyveski/.test(id))return 5;
+  if(/restoran|privet/.test(id))return 2;
+  if(/zdorov|otele/.test(id))return 11;
+  if(/pogod|gorode/.test(id))return 6;
+  if(/otdyh/.test(id))return 7;
+  if(/semya|znakom/.test(id))return 10;
+  if(/allah|mneniya/.test(id))return 4;
+  if(/den|slova/.test(id))return 1;
+  return 0
+ }
+ const overlaps=[[4,76],[5,14],[7,109],[6,76],[19,112,113,114,115],[22,126],[25,128,132],[32,124],[33,124],[42,36],[56,57],[79,143],[23,117,121,122,123],[2,3,68],[27,91],[10,75],[77,60],[28,143],[26,96,97,98],[35,106],[101,43,45]];
+ function supports([,ru],pool,fallback){
+  const prefer=[
+   [/тариф|банк|карт[ауые]|операци|перевод|плат.ж|комисси|пин.код|денег|деньг/, [32,35,34,33,106,40,44,124]],
+   [/документ|контракт|подпи|договор/,[36,42,37,38]], [/встреч|обсуди|говор|общен|приглаш/,[78,38,37,26,25]],
+   [/поиск|сайт|маркетинг|ключев|аналитик|показател|отч.т/,[45,43,101,46]], [/инвест|доход|актив|затрат|сумм/,[41,40,43,34]],
+   [/мам|матер|доч/,[96,26]],[/отец|пап|сын/,[97,26]],[/муж|жен[уыа]|замуж/,[99,26]],
+   [/кофе|чай|сахар/,[90,117,23,118,78]],[/заказ|платить|сч.т|столик|ресторан/,[20,88,84]],
+   [/помощь|забол|лекар|больниц/,[2,0,3]],[/номер|этаж|отель|гостиниц/,[13,12,15]],[/путешеств|поездк|вокзал/,[76,6,10,5]],
+   [/буду|жд|время|час/,[60,77]],[/здесь|куда|туда|где |направ/,[11,105,55]],
+   [/погода|прогноз/,[48,49,50,51]]
+  ];
+  for(const [re,list] of prefer)if(re.test(ru.toLowerCase())){
+   const hit=list.find(i=>pool.includes(i));if(hit!=null)return hit
+  }
+  return fallback
+ }
+ const hash=text=>Array.from(text).reduce((h,c)=>(h*31+c.codePointAt(0))>>>0,7);
+ const read=(id,fallback)=>{try{return JSON.parse(localStorage.getItem(activeCourse.key('lq.art.'+id)))??fallback}catch{return fallback}};
+ const write=(id,data)=>{try{localStorage.setItem(activeCourse.key('lq.art.'+id),JSON.stringify(data))}catch{}};
+ const owned=()=>{const ids=read('album',[]);return works.map((_,i)=>i).filter(i=>Array.isArray(ids)&&ids.includes(i))};
+ function create(material,story=false,sample=false){
+  const lines=material.lines,id=(story?'day.':'topic.')+material.id;
+  const current=sample?{}:read(id,{});
+  const offset=Number.isSafeInteger(current.at)&&current.at>=0?current.at:0;
+  const round=Number.isSafeInteger(current.round)?current.round:0;
+  const first=(story?[2,10,5,1,5,3,10,1,6,0,7,12][material.day]:null)??opening(material.id),have=owned();
+  const sequence=works.map((_,i)=>(first+i*5)%works.length);
+  const work=sample?first:sequence.find(i=>!have.includes(i))??sequence[round%works.length];
+  // A stable shuffle per topic makes a complete tour before repeating any phrase.
+  const scored=lines.map((line,i)=>({line,i,h:hash(id+'|'+line[0]),pic:subject(line)}));
+  const sorted=scored.slice().sort((a,b)=>a.h-b.h);
+  const visual=sorted.filter(a=>a.pic!=null),verbal=sorted.filter(a=>a.pic==null),deck=[];
+  const imageCount=visual.length;
+  while(visual.length||verbal.length){
+   if(visual.length&&!verbal.length||visual.length&&imageCount*deck.length>=(imageCount-visual.length)*sorted.length)deck.push(visual.pop());
+   else deck.push(verbal.pop())
+  }
+  const pool=story&&daily[material.day]||rooms[material.id]||[52,25,78,11,54,24];
+  const count=Math.min(6,deck.length);
+  const questions=Array.from({length:count},(_,n)=>{
+   const a=deck[(offset+n)%deck.length],others=shuffle(scored.filter(b=>b.line[0]!==a.line[0]&&b.line[1]!==a.line[1]));
+   const pictures=[...new Set([...pool,...others.map(b=>b.pic).filter(Number.isInteger)])];
+   let choices,kind='caption',target=a.line[1];
+   if(a.pic!=null){
+    kind='image';target=a.pic;
+    const set=Number.isInteger(target)?pictures:coins.includes(target)?coins:Object.values(times);
+    const reject=p=>p===target||overlaps.some(row=>row.includes(target)&&row.includes(p));
+    const wrong=shuffle(set.filter(p=>!reject(p)));
+    if(wrong.length<2)for(const p of [83,102,6,70,57])if(!reject(p)&&!wrong.includes(p))wrong.push(p);
+    choices=[target,...wrong.slice(0,2)]
+   }else{
+    const alternatives=[...new Set(others.map(b=>b.line[1]))];
+    choices=[target,...alternatives.slice(0,2)]
+   }
+   return {line:a.line,kind,target,choices:shuffle(choices),scene:supports(a.line,pool,pool[(offset+n)%pool.length])}
+  });
+  let done=false;
+  return {questions,work,finish(){
+   if(done||sample)return;
+   done=true;write(id,{at:(offset+count)%deck.length,round:round+1});write('album',[...new Set([...owned(),work])])
+  }}
+ }
+ return {create,rooms,works,captions,subject,owned}
+})();

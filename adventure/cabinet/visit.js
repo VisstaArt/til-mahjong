@@ -265,7 +265,7 @@ const Visit=(()=>{
    if(!delay){found();return}
    change.textContent='Награда →';change.classList.add('earned');
    change.onclick=found;
-   rewardTimer=setTimeout(found,delay)
+   if(id!=='gallery')rewardTimer=setTimeout(found,delay)
   }
   function record(tr,ok){
    if(!current()||sample)return;
@@ -279,7 +279,7 @@ const Visit=(()=>{
    const word=material.chosen?.find(([tr])=>start.startsWith(tr+' '));
    if(word)record(word[0],ok)
   }
-  const session={id,material,prefs,record,rateLine,history:()=>sample?{}:TripMaterial.history(),scene,win,free:!!free,story:!free,sender:CityStory.sender[d],adaptDialogue:original=>free?original:CityStory.dialogue(d,original),leave:()=>leave(),question:(k,words)=>TripMaterial.question(material,k,words)};
+  const session={id,material,prefs,sample:!!sample,record,rateLine,history:()=>sample?{}:TripMaterial.history(),scene,win,free:!!free,story:!free,sender:CityStory.sender[d],adaptDialogue:original=>free?original:CityStory.dialogue(d,original),leave:()=>leave(),question:(k,words)=>TripMaterial.question(material,k,words)};
   if(id==='chess'){
    session.chessLevel=chessLevel;
    if(sample?.twelfth&&!sample.shown){sample.shown=true;session.previewChess=true}
@@ -312,7 +312,7 @@ const Visit=(()=>{
    };
    frame.src='../../adventure/phrase-preview/index.html?v=75'
   }else if(scene>=0)frame.src='../../adventure/regatta-grammar/Yor.html?v=75';
-  else if(voices.includes(id))frame.src='../../adventure/phrase-preview/voice/index.html?v=76#'+id;
+  else if(voices.includes(id))frame.src='../../adventure/phrase-preview/voice/index.html?v=77#'+id;
   else if(id==='talk')frame.src='../../adventure/islands/index.html?story=1&v=75';
   else if(id==='chess'||id==='rubble')frame.src='../../adventure/play/v1/'+(id==='chess'?'chess.html?v=75':'cistern.html?v=75');
   else frame.src='../../practice.html?section='+id+'&v=75';

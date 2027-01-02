@@ -157,22 +157,19 @@ const TopicGames=(()=>{
    const notes={
     radio:'Расшифруй 6 сигналов телеграфа',
     message:'Собери 6 фраз и спаси письмо от огня',
-    gallery:'6 картин со своими фразами',
+    gallery:'Узнай фразы на слух и открой картину',
     mirror:'Повтори 12 фраз за голосом',
     garden:'Произнеси 12 фраз и оживи сад',
     safe:'Произнеси 12 фраз и забери сокровище'
    };
-   // The six descriptions in the gallery are tied to its illustrations.
-   // It can be played even while a different phrase collection is loading.
    for(const group of (key==='audio'?['ears','speak']:[key])){
     const band=document.createElement('section');
     band.innerHTML='<h2 class="smalltitle">'+(group==='ears'?'На слух':'Вслух')+'</h2><div class="voiceTiles"></div>';
     for(const id of groups[group].split(' ')){
      const [name,art]=Visit.games[id];
      const b=document.createElement('button');
-     b.className='gameTile';b.disabled=id!=='gallery';
+     b.className='gameTile';b.disabled=true;
      b.innerHTML='<i aria-hidden="true" class="art '+art+'"></i><span><strong>'+name+'</strong><span>'+notes[id]+'</span></span>';
-     if(id==='gallery')b.onclick=()=>playVoice(b,id,{title:'6 картин',id:'gallery',lines:[]});
      cards.set(id,b);band.querySelector('.voiceTiles').append(b)
     }
     shelf.append(band)
@@ -189,7 +186,7 @@ const TopicGames=(()=>{
   async function choose(){
    const turn=++version,slug=select.value,title=select.selectedOptions[0].text;
    if(vocal){
-    for(const [id,b] of cards)if(id!=='gallery'){b.disabled=true;b.onclick=null}
+    for(const b of cards.values()){b.disabled=true;b.onclick=null}
    }else shelf.replaceChildren();
    status.textContent='Готовлю подборку…';
    try{
@@ -210,13 +207,17 @@ const TopicGames=(()=>{
     if(ids.includes(code))ids.unshift(...ids.splice(ids.indexOf(code),1));
     for(const id of ids){
      const [name,art,description]=Visit.games[id];
-     if(id==='gallery')continue;
      const b=vocal?cards.get(id):document.createElement('button');b.className='gameTile';
      const grid=id==='search'||id==='cross',limit=id==='search'?8:9;
      const usable=grid?rows.filter(w=>{const s=activeCourse.upper(w.tr);return s.length>=3&&s.length<=limit&&activeCourse.alphabet.test(s)}):rows;
      b.disabled=usable.length<(words?6:3);
      if(!vocal)b.innerHTML='<i aria-hidden="true" class="art '+art+'"></i><span><strong>'+name+'</strong><span>'+(b.disabled?'В этой теме мало коротких слов':description)+'</span></span>';
      b.onclick=()=>{
+      if(id==='gallery'){
+       // Equal translations can have different Turkish originals.
+       const lines=source.phrases.filter(r=>r.tr?.trim()&&r.ru?.trim()).map(r=>[r.tr.trim(),r.ru.trim()]);
+       return playVoice(b,id,{title,id:slug,words:[],lines})
+      }
       const pool=usable.slice();
       for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
       if(words)pool.sort((a,b)=>Number(history[b.tr]?.due<=now)-Number(history[a.tr]?.due<=now));
