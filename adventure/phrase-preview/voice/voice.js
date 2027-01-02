@@ -119,6 +119,7 @@ function signal(){
  $('charge').setAttribute('aria-label','Осталось попыток '+(3-faults)+' из 3');
 }
 function accident(){
+ if(mode===0||mode===2)visit?.rateLine?.(q[0],false);
  flagListening();
  faults=Math.min(3,faults+1);save();signal();
  if(mode===0)stopAudio();
@@ -336,7 +337,7 @@ function show(burnStart,broken=false){
  '<p class="prompt">'+objectives[mode]+'</p><div id="spoken"></div><div class="row"><button class="primary" id="play">▶ Послушать</button><button id="slow">Медленно</button></div><div id="task"></div><p role="status" aria-live="polite" id="feedback"></p><button class="primary" id="next" hidden></button>');
  $('reset').onclick=()=>{startAttempt();show()};
  if(visit){
-  const back=app.querySelector('header .back');back.textContent='‹ К прогулке';
+  const back=app.querySelector('header .back');back.textContent=visit.free?'‹ К теме':'‹ К прогулке';
   back.onclick=e=>{e.preventDefault();visit.leave()};
   $('balance').textContent=mode===1?'Призовая игра':visit.story&&mode<3?'Отправитель · '+visit.sender:visit.material.title
  }
@@ -511,6 +512,7 @@ function pieces(){
 function complete(keepReview=false){
  if(solved)return;
  if(pathTopic&&mode>=3&&answerId>=10)window.PhraseTrail.reviewed(pathTopic.id,reviewIds[answerId-10]);
+ if(mode===0||mode===2)visit?.rateLine?.(q[0],true);
  solved=true;stopAudio();round++;misses=[];
  if(mode===0)receiver.update(round,faults,'print');
  if(!visit&&!pathTopic&&round===12&&(mode===3||mode===4)&&(!chapter||mode===3))unlockChapter(chapter?4:mode);

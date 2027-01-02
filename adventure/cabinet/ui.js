@@ -50,7 +50,7 @@ function row(to,title,desc,mark){
  return '<a class="row" href="#'+to+'">'+icon(mark)+'<div><b>'+title+'</b><p>'+desc+'</p></div>'+icon('chev')+'</a>'
 }
 function header(){
- return '<header><a class="brand" href="#welcome">'+icon('compass')+'LingQuest</a><a class="purse" href="#profile" aria-label="Монеты и профиль"><i></i>'+PhrasePurse.balance()+'</a><a class="avatar" href="#profile" aria-label="Профиль">Ю</a></header>'
+ return '<header><a class="brand" href="#welcome">'+icon('compass')+'LingQuest</a><a class="purse" href="#profile" aria-label="Монеты и профиль"><i></i>'+PhrasePurse.balance()+'</a><a class="avatar" href="#profile" aria-label="Профиль">'+icon('user')+'</a></header>'
 }
 function nav(page){
  return '<nav aria-label="Моё обучение">'+[['atlas','По программе','map'],['free','Самостоятельно','compass'],['profile','Профиль','user']].map(([id,title,img])=>'<a href="#'+id+'" '+((id==='atlas'?'today':id)===page?'aria-current="page"':'')+'>'+icon(img)+title+'</a>').join('')+'</nav>'
@@ -78,13 +78,15 @@ function free(){
 function category(id){
  const items=exhibits[id];
  const show=([code,title,hint,pic])=>card('go/'+code,title,hint,pic);
- return head(paths[id],'Самостоятельно')+show(items[0])+row('write/'+id,'Написать по памяти',WriteQuest.subtitle[id],'pen')+
+ return head(paths[id],'Самостоятельно')+show(items[0])+(id==='grammar'||id==='phrases'?row('go/mix','Одна фраза, разные слова','В примерочной и на рынке · грамматика, слух и речь','sound'):'')+row('write/'+id,'Написать по памяти',WriteQuest.subtitle[id],'pen')+
  '<div class="smalltitle">Тренировки</div><div class="grid">'+items.slice(1).map(show).join('')+'</div>'
 }
 function profile(){
  const d=Visit.load(false),r=WriteQuest.stats();
+ const vocab=Object.values(TripMaterial.history()),due=vocab.filter(w=>w.due<=Date.now()).length;
  return head('Мой маршрут','Мой профиль')+
  '<div class="profile">'+art('garden')+'<small>Турецкий · А1</small><h2>Каникулы в Стамбуле</h2><p>Пройдено дней · '+d.done+' из 12</p><p>Письмо · '+r.correct+' из '+r.total+'</p></div>'+
+ row('go/review','Мои повторения','В тренировках · '+vocab.length+'  /  К повторению · '+due,'book')+
  row('atlas','Карта путешествия','Каникулы в Стамбуле · 12 занятий','map')+row('writing','Мои письменные задания','Повторить слова и выражения','pen')+
  row('go/recording','Мои записи','Для личного архива нужен вход в аккаунт','sound')+
  row('entry','Входной тест','Подобрать старт внутри A1','book')+row('welcome','Выбрать способ занятий','По программе или самостоятельно','compass')+
@@ -100,9 +102,9 @@ function run(){
  document.querySelector('.pinStory[open]')?.close();
 
  if(id==='go'&&TopicGames.section(detail)){
-  const words=TopicGames.section(detail)==='words';
-  document.title=(words?'Слова':label[detail])+' · LingQuest';
-  app.innerHTML=header()+'<main>'+back(words?'words':'phrases',words?'Слова':'Фразы')+head(words?'Игры со словами':label[detail],'Самостоятельно')+'<section class="topicShelf"></section></main>'+nav('free');
+  const mix=detail==='mix',fromGrammar=mix&&originPage==='grammar',words=TopicGames.section(detail)==='words';
+  document.title=(words?'Слова':mix?'Слова в деле':label[detail])+' · LingQuest';
+  app.innerHTML=header()+'<main>'+back(words?'words':fromGrammar?'grammar':'phrases',words?'Слова':fromGrammar?'Грамматика':'Фразы')+head(words?'Игры со словами':mix?'Одна фраза, разные слова':label[detail],'Самостоятельно')+'<section class="topicShelf"></section></main>'+nav('free');
   releaseAtlas=TopicGames.open(app.querySelector('.topicShelf'),detail);window.scrollTo(0,0);return
  }
  if(id==='today'||id==='walk'||(id==='go'&&detail==='day')){

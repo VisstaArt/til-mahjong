@@ -86,7 +86,7 @@ if(host){
   $("context").hidden=false;
   $("topic").textContent=host.title;
   $("leave").onclick=host.leave;
-  if(window.parent.LingQuestVisit)$("leave").textContent="‹ К прогулке";
+  if(window.parent.LingQuestVisit)$("leave").textContent=window.parent.LingQuestVisit.free?"‹ К теме":"‹ К прогулке";
   lists[mode]=[];
 }
 
@@ -240,7 +240,7 @@ function stats(action=""){
   $("reward").textContent=mode?(done===10?"◆ Камень твой":"◆ "+done+" погашено"):"Серия "+s.streak+" / 5";
   $("tip").disabled=s.done||s.hits===3||s.hint;
   $("proceed").hidden=!(s.done&&s.n===9)&&s.hits<3;
-  $("proceed").textContent=s.hits===3?"Попробовать ещё раз":host?(window.parent.LingQuestVisit?"К прогулке":"К выбору игр"):"На слух →";
+  $("proceed").textContent=s.hits===3?"Попробовать ещё раз":host?(window.parent.LingQuestVisit?.story?"К прогулке":"К выбору игр"):"На слух →";
   scene(mode,done,s.hits,action);
 }
 const tokens=()=>splitPhrase(lists[mode][s.n][0]);

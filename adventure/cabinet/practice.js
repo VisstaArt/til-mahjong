@@ -11,7 +11,26 @@
    dayBlockDone=block=>{
     if(block==='words'&&(section==='mahjong'||(wg?.id===section&&wg.lives!==0)))visit.win()
    };
-   // Keep scores in this frame only, without writing any vocabulary history.
+   // Keep visit scores separate from the account. Ensure that the selected
+   // review words survive the base game's shuffle and its cap on new words.
+   const preferred=(deck,n)=>{
+    const h=visit.history(),now=Date.now();
+    const due=deck.filter(w=>h[w.tr]?.due<=now).sort((a,b)=>h[a.tr].due-h[b.tr].due);
+    const focus=(visit.material.chosen||[]).map(([tr])=>deck.find(w=>w.tr===tr)).filter(Boolean);
+    return [...new Set([...focus.slice(0,3),...due])].slice(0,Math.min(n,Math.max(3,Math.floor(n/3))))
+   };
+   const pick=wgPick;
+   wgPick=(n,filter=()=>true)=>{
+    const first=preferred(getMahjongDeck().filter(filter),n);
+    return first.concat(pick(n,filter).filter(w=>!first.some(x=>x.tr===w.tr))).slice(0,n)
+   };
+   const weighted=buildWeightedDeck;
+   buildWeightedDeck=(deck,n)=>{
+    const first=preferred(deck,Math.min(n,10));
+    if(!first.length)return weighted(deck,n);
+    const pool=shuffle(deck.filter(w=>!first.includes(w))).slice(0,10-first.length);
+    return shuffle(first.concat(weighted(first.concat(pool),n-first.length)))
+   };
    bumpWordStreak=(tr,ok)=>visit.record(tr,ok);
    const best=new Map();
    wgBest=id=>best.get(id)||0;

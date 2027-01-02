@@ -77,13 +77,13 @@ const TripMaterial=(()=>{
  function history(){
   try{return JSON.parse(localStorage.getItem(historyKey()))||{}}catch{return {}}
  }
- function record(tr,ok){
+ function record(tr,ok,ru){
   if(!tr||typeof tr!=='string')return;
   const h=history(),prev=h[tr],now=Date.now();
   // Multiple matches in one game are one encounter, never instant mastery.
   if(ok&&prev&&now-prev.at<600000)return;
   const level=ok?Math.min(5,(prev?.level||0)+1):0;
-  h[tr]={level,at:now,due:now+[0,1,3,7,14,30][level]*86400000};
+  h[tr]={level,ru:ru||prev?.ru,at:now,due:now+[0,1,3,7,14,30][level]*86400000};
   try{localStorage.setItem(historyKey(),JSON.stringify(h))}catch{}
  }
  function rotate(pool,n){
@@ -148,5 +148,31 @@ const TripMaterial=(()=>{
   const pool=[...new Set(others.flatMap(row=>parts(row[0])))].filter(w=>w&&!used.has(w));
   return [tr,ru,...pool.slice(0,5)]
  }
- return {forDay,question,record,history}
+ // Inflected forms are checked explicitly. They are never dictionary entries.
+ const clothes=[
+  'elbise|платье|Elbise-yi|платье','ceket|пиджак|Ceket-i|пиджак','mont|куртка|Mont-u|куртку','etek|юбка|Eteğ-i|юбку',
+  'pantolon|брюки|Pantolon-u|брюки','gömlek|рубашка|Gömleğ-i|рубашку','bluz|блузка|Bluz-u|блузку','kazak|свитер|Kazağ-ı|свитер',
+  'şapka|шляпа|Şapka-yı|шляпу','hırka|кардиган|Hırka-yı|кардиган','kaban|пальто|Kaban-ı|пальто','tişört|футболка|Tişört-ü|футболку'
+ ].map(s=>s.split('|'));
+ const fruitForms=['Portakal-ı|апельсин','Mandalina-yı|мандарин','Armud-u|грушу','Elma-yı|яблоко','Çileğ-i|клубнику','Kiraz-ı|черешню','Şeftali-yi|персик','Kayısı-yı|абрикос','Üzüm-ü|виноград','Eriğ-i|сливу','İncir-i|инжир','Nar-ı|гранат'];
+ function workshop(slug){
+  const store=history(),isFruit=slug==='fruits';
+  const rows=isFruit?baskets[2].map(([tr],i)=>[tr,'',...fruitForms[i].split('|')]):clothes;
+  const base=rotate(rows,Math.floor(Math.random()*rows.length)).sort(([a],[b])=>(store[a]?.due??Infinity)-(store[b]?.due??Infinity));
+  const items=base.map(([tr,ru,form,obj],i)=>{
+   const model=isFruit?[
+    form+' al-ıyor-um.|Я покупаю '+obj+'.',form+' seç-iyor-um.|Я выбираю '+obj+'.',
+    form+' ist-iyor-um.|Я хочу '+obj+'.',form+' al-ıyor mu-sun?|Ты берёшь '+obj+'?'
+   ]:[
+    form+' den-iyor-um.|Я примеряю '+obj+'.',form+' al-ıyor-um.|Я покупаю '+obj+'.',
+    form+' beğen-iyor-um.|Мне нравится '+ru+'.',form+' den-iyor mu-sun?|Ты примеряешь '+obj+'?'
+   ];
+   const item=grammar(model[i%4].replace('нравится брюки','нравятся брюки'));
+   item.focus=tr;item.note=tr+' → '+form.replace('-','')+' · '+(isFruit?'выбираем конкретный продукт':'говорим о конкретной вещи');
+   return item
+  });
+  const words=base.map(([tr,ru,,obj])=>({tr,ru:isFruit?({armut:'груша',çilek:'клубника',kiraz:'черешня',erik:'слива'}[tr]||obj):ru}));
+  return {title:isFruit?'У прилавка с фруктами':'В примерочной',id:slug,items,words,lines:items.map(t=>[t.tr,t.ru]),chosen:words.map(w=>[w.tr,w.ru])}
+ }
+ return {forDay,question,record,history,workshop}
 })();

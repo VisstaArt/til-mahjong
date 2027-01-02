@@ -95,7 +95,7 @@ const Visit=(()=>{
   }
   function leave(choose=false){
    if(!current())return;
-   dispose();returnToDay(advanced,choose&&!finished)
+   dispose();returnToDay(free?finished:advanced,choose&&!finished)
   }
   function win(){
    if(!current()||finished)return;
@@ -104,10 +104,22 @@ const Visit=(()=>{
    if(advanced)panel.querySelector('b').textContent='Карта · '+(index+1)+' / 6';
    change.textContent=advanced?(index===5?'Открытка →':'Дальше →'):'К прогулке';
    change.classList.add('earned');exit.textContent=advanced?'✓ Пройдено':free?'‹ К теме':'‹ К прогулке';
-   if(free)change.textContent='К играм';
+   if(free)change.textContent='✓ К играм';
    change.onclick=()=>leave()
   }
-  const session={id,material,record(tr,ok){if(current()&&!sample)TripMaterial.record(tr,ok)},scene,win,free:!!free,story:!free,sender:CityStory.sender[d],adaptDialogue:original=>CityStory.dialogue(d,original),leave:()=>leave(),question:(k,words)=>TripMaterial.question(material,k,words)};
+  function record(tr,ok){
+   if(!current()||sample)return;
+   const word=material.words.find(w=>w.tr===tr);
+   if(word)TripMaterial.record(word.tr,ok,word.ru)
+  }
+  function rateLine(line,ok){
+   const item=material.items?.find(it=>it.tr===line);
+   if(item?.focus)return record(item.focus,ok);
+   const start=line?.toLocaleLowerCase('tr')+' ';
+   const word=material.chosen?.find(([tr])=>start.startsWith(tr+' '));
+   if(word)record(word[0],ok)
+  }
+  const session={id,material,record,rateLine,history:()=>sample?{}:TripMaterial.history(),scene,win,free:!!free,story:!free,sender:CityStory.sender[d],adaptDialogue:original=>free?original:CityStory.dialogue(d,original),leave:()=>leave(),question:(k,words)=>TripMaterial.question(material,k,words)};
   window.LingQuestVisit=session;
   exit.onclick=session.leave;change.onclick=()=>leave(true);
   if(mode>=0){
@@ -116,8 +128,8 @@ const Visit=(()=>{
     course:activeCourse,mode,sailing:free?'':d===11?'Кадыкёй → Эминёню':'Почта Босфора',bonus:mode===2,title:mode===2?'Призовое дело':material.title,leave:session.leave,soundOff:false,
     retry(){if(current()&&!finished){n=0;pending=false;frame.contentWindow.location.reload()}},
     next(){pending=true;return session.question(n,mode===1||mode>=3)},
-    miss(){},
-    done(){if(!current()||!pending||finished)return '';pending=false;n++;if(n===10)win();return n+' / 10'}
+    miss(){if(pending)rateLine(material.lines[n%material.lines.length][0],false)},
+    done(helped){if(!current()||!pending||finished)return '';pending=false;if(!helped)rateLine(material.lines[n%material.lines.length][0],true);n++;if(n===10)win();return n+' / 10'}
    };
    frame.src='../../adventure/phrase-preview/index.html'
   }else if(scene>=0)frame.src='../../adventure/regatta-grammar/Yor.html';
@@ -162,7 +174,7 @@ const Visit=(()=>{
    const place=atlas.places[d][3];
    const rehearsal=selected!==step;
    const rec=CityStory.rec(d,selected),scene=CityStory.scenes[d];
-   const stageText=[scene[0],'В конверте из '+['кофейни','киоска','булочной','альбома','лавки','лавки','фруктового ряда','парка','такси','мастерской','кассы','каюты'][d]+' есть подсказка. '+scene[1],CityStory.line(d,rec),CityStory.sender[d]+' передаёт сообщение. '+CityStory.line(d,rec),CityStory.line(d,rec),scene[3]];
+   const stageText=[scene[0],'В записке из '+['кофейни','киоска','булочной','альбома','лавки','лавки','фруктового ряда','парка','такси','мастерской','кассы','каюты'][d]+' есть подсказка. '+scene[1],CityStory.line(d,rec),CityStory.sender[d]+' передаёт сообщение. '+CityStory.line(d,rec),CityStory.line(d,rec),scene[3]];
    const fragment=done?6:step;
    const last=data.days[d]?.at(-1);
    const display=finish?(d===11?'Каникулы завершены':'Карта собрана!'):done&&!choosing?'Прогулка завершена':choosing?stops[selected][0]:games[rec][0];
@@ -183,7 +195,7 @@ const Visit=(()=>{
     box.append(back)
    }
    if(finish){
-    box.innerHTML='<p>'+atlas.memories[d]+'</p>'+puzzle(d,6,true,true)+'<p>'+(d===11?'В альбоме Ольги собраны все 12 мест. Лейла ждёт на берегу с балык-экмеком.':'Дальше — '+atlas.places[d+1][3]+'. '+CityStory.scenes[d+1][0])+'</p>';
+    box.innerHTML='<p>'+atlas.memories[d]+'</p>'+puzzle(d,6,true,true)+'<p>'+(d===11?'Из двенадцати открыток сложилась роза ветров. Лейла вручает Ольге отремонтированный компас. На обороте гравировка «Artık burası da senin evin» — «Теперь и здесь твой дом».':'Дальше — '+atlas.places[d+1][3]+'. '+CityStory.scenes[d+1][0])+'</p>';
     mapButton()
    }else if(choosing){
     box.innerHTML='<p>'+subtitle[selected]+(selected<5?' · Выбери одну игру':'')+'</p><div class="gameShelf">'+stops[selected][1].split(' ').map(card).join('')+'</div>'+

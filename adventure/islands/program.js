@@ -22,7 +22,7 @@ const program=(()=>{
  const due=ep=>ep.decision&&ep.ids.every(complete)&&!state.stamps[ep.ids.at(-1)];
  const pending=()=>due(episode)?episode:routeOf().episodes.find(due);
  const point=id=>state.at[id]||0;
- const lineId=i=>(visit?'holiday-':'')+dialogue.id+'@'+i;
+ const lineId=i=>(visit?.story?'holiday-':'')+dialogue.id+'@'+i;
  const get=(url)=>fetch(url).then(r=>{if(!r.ok)throw Error('missing');return r.json()});
  const routeOf=()=>routes[chapter];
  function save(){
@@ -258,7 +258,7 @@ const program=(()=>{
   elem(paper,'h2','',d.title);
   elem(paper,'div','reward',icon('check')+d.turns.length+' из '+d.turns.length+' реплик');
   DialogueAwards.receipt(paper,state.scores[d.id]?.last);
-  if(visit){primary(paper,'К итогам прогулки',visit.leave);return}
+  if(visit){primary(paper,visit.free?'К теме':'К итогам прогулки',visit.leave);return}
   if(dailyId){
    primary(paper,'Последнее задание дня',Daily.back);
    btn(paper,'noteLink','Прочитать разговор',notebook);return
@@ -324,11 +324,11 @@ const program=(()=>{
  function draw(){
   if(!ready)return;
   stop();discardRecording();nav.replaceChildren();paper.replaceChildren();art.replaceChildren();
-  document.querySelector('header .caps').textContent=visit?'Каникулы в Стамбуле · Диалог':dailyId?'LingQuest  /  Шаг 11 из 12  ·  Диалог':'LingQuest  /  Диалоги  ·  Глава '+pad(chapter+1);
+  document.querySelector('header .caps').textContent=visit?.free?'LingQuest · Диалог':visit?'Каникулы в Стамбуле · Диалог':dailyId?'LingQuest  /  Шаг 11 из 12  ·  Диалог':'LingQuest  /  Диалоги  ·  Глава '+pad(chapter+1);
   document.querySelector('h1').textContent=visit?visit.material.title:routeOf().title;
   document.body.dataset.audio=trip.prefs?.listen===false?'off':'on';
   document.body.dataset.view=trip.scene;
-  if(dailyId)btn(nav,'pill',icon('map')+'К занятию',visit?visit.leave:Daily.back);
+  if(dailyId)btn(nav,'pill',icon('map')+(visit?.free?'К теме':'К занятию'),visit?visit.leave:Daily.back);
   else btn(nav,'pill',icon('map')+'Главы',catalog);
   if(!dailyId)btn(nav,'pill','Карта',()=>go('map')).setAttribute('aria-pressed',trip.scene==='map');
   btn(nav,'pill',icon('mic')+'Голос',()=>voiceSettings(false));

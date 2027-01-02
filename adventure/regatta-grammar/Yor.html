@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061f2b">
-<title>LingQuest · Настоящее время −yor</title>
+<title>Тил · Настоящее время −yor</title>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
 :root{color-scheme:dark;--gold:#ffda8d;--sea:#0b2930;--soft:#c1dcd7;--cream:#fff3dd}
@@ -246,7 +246,7 @@ function paint(emit,g,t,reduce=false){
  rect(500,43,1012,86,deep);
  txt(typeof outing!=='undefined'&&outing?'БОСФОР':'ИЗМИР',30,42,34,gold,1,0);
  for(let i=0;i<3;i++){
-  const x=195+40*i,active=i<g.series||boost&&lit;
+  const x=238+40*i,active=i<g.series||boost&&lit;
   rect(x,43,22,22,active?gold:'55767c',1,4,.785);
   if(!active)rect(x,43,14,14,deep,1,3,.785);
  }
@@ -1044,13 +1044,13 @@ function start(i,fresh=false){
   assisted=saved?.assisted||false;
   if(fresh)delete prefs.saves[i];
   prefs.last=i;save();
-  $('#counter').textContent=outing?'Каникулы в Стамбуле · Грамматика':i===24?'−yor · Повторение':'−yor · '+(i<12?'Этап ':'Практика ')+(i%12+1)+' / 12';
+  $('#counter').textContent=outing?(outing.free?'Грамматика · 12 фраз':'Каникулы в Стамбуле · Грамматика'):i===24?'−yor · Повторение':'−yor · '+(i<12?'Этап ':'Практика ')+(i%12+1)+' / 12';
   $('#name').textContent=stage.title+'  ·  '+names[scene];
   canvas.height=scene?875:720;
   loaded=false;
   const token=++serial;
   images=assets[scene].images.map((src,k)=>{
-    if(outing&&scene===2&&k===0)src='../cabinet/pier.webp';
+    if(outing?.story!==false&&outing&&scene===2&&k===0)src='../cabinet/pier.webp';
     if(!src)return null;
     const img=new Image();img.src=src;return img;
   });
@@ -1145,6 +1145,7 @@ function checkAnswer(){
   if(!out)return;
   feedback=out;view('card');
   const ok=out.bad<0,item=task.item;
+  if(!assisted)outing?.rateLine?.(item.tr,ok);
   stats.tries++;
   if(!ok&&!stats.wrong.includes(at))stats.wrong.push(at);
   if(assisted&&!stats.helped.includes(at))stats.helped.push(at);
@@ -1188,7 +1189,7 @@ function next(){
       'Без ошибок и подсказок — '+clean()+' из 12. '+(index===11&&path.slice(0,12).every((_,i)=>prefs.best[i]!=null)?'Основной путь пройден. Впереди практика четырёх форм.':'');
     if(outing){
      if(!lost)outing.win();
-     $('#continue').hidden=lost;$('#continue').textContent='К прогулке';return
+     $('#continue').hidden=lost;$('#continue').textContent=outing.free?'К теме':'К прогулке';return
     }
     $('#continue').hidden=lost||index>=path.length-1;
     $('#continue').textContent=index===11?'К практике':'Следующий этап';
@@ -1277,7 +1278,7 @@ function mapPage(tab=Math.floor(index/12)){
   settings(body);
 }
 $('#map').onclick=$('#route').onclick=outing?outing.leave:()=>mapPage();
-if(outing){$('#map').setAttribute('aria-label','К прогулке');$('#route').textContent='К прогулке';KIND_LABELS.case='окончание'}
+if(outing){const back=outing.free?'К теме':'К прогулке';$('#map').setAttribute('aria-label',back);$('#route').textContent=back;KIND_LABELS.case='окончание'}
 $('#close').onclick=()=>sheet.close();
 $('#rule').onclick=rulesPage;
 $('#voice').onclick=()=>{
