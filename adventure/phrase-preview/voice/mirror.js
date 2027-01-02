@@ -111,6 +111,11 @@ function mirrorTask(){
     empty:'Не расслышала. Повтори фразу.',failed:'Не удалось проверить речь. '+(result||'Попробуй ещё раз.'),
     cancel:'Запись остановлена.',offline:'Нет сети. Запись не сохранена.'
    }[state]||''));
+  if(retry&&mode===3&&result?.words?.length){
+   Living.crack(true);
+   msg.textContent='На стекле трещина. Повтори фразу, чтобы её затянуть.';
+   $('scene')?.scrollIntoView({block:'nearest'})
+  }
   if(ok||retry){
    const line=elem(verdict,'p','transcript');elem(line,'small','','Браузер услышал');
    for(const {w,hit} of result.words){
@@ -135,13 +140,13 @@ function mirrorTask(){
   }
   if(ok)complete(true);
   else if(!hasMic||manualClip)btn(review,'good',manualClip?'Продолжить без сохранения':'Я произнесла вслух',()=>complete());
-  if((ok&&mode===3)||retry||manualClip)verdict.scrollIntoView({block:'nearest'})
+  if((retry&&mode!==3)||manualClip)verdict.scrollIntoView({block:'nearest'})
  }
  render('idle')
 }
 window.addEventListener('offline',()=>{
  if(modal.open)modal.close();
- if(mode>=3&&!location.hash.endsWith('-demo')){
+ if(mode>=3&&!location.hash.split('/')[0].endsWith('-demo')){
   stop();closeMirror?.();
   if(!solved&&!$('end'))show();
   else if($('task')){$('task').replaceChildren();notice('Без сети запись недоступна.')}
@@ -149,6 +154,6 @@ window.addEventListener('offline',()=>{
  document.querySelectorAll('.libraryLink').forEach(b=>b.hidden=true)
 });
 window.addEventListener('online',()=>{
- if(mode>=3&&!location.hash.endsWith('-demo')&&!solved&&!$('end'))show();
+ if(mode>=3&&!location.hash.split('/')[0].endsWith('-demo')&&!solved&&!$('end'))show();
  document.querySelectorAll('.libraryLink').forEach(b=>b.hidden=false)
 });

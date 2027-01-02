@@ -100,7 +100,7 @@ function flagListening(){
  if(pathTopic)window.PhraseTrail.difficulty(pathTopic.id,answerId<10?answerId:reviewIds[answerId-10],runId+':'+round)
 }
 function startAttempt(){
- round=0;order=visit?.story&&mode<3&&mode!==1?deck(mode):shuffle(deck(mode));
+ Living.select();round=0;order=visit?.story&&mode<3&&mode!==1?deck(mode):shuffle(deck(mode));
  // Freeze both review slots until the run ends, including across reloads.
  reviewIds=pathTopic?window.PhraseTrail.reviews(pathTopic.id,mode===2?6:10):[];
  if(pathTopic&&mode>=3){
@@ -154,6 +154,7 @@ const memory={};
 function save(){
  if(visit)return;
  const data={round,order,faults,runId,misses};
+ if((mode===3||mode===4)&&Living.view)data.view=Living.view.code;
  if(pathTopic){
   data.cleared=round===rounds(mode)||!!state(mode)?.cleared;
   data.reviewIds=reviewIds
@@ -288,13 +289,13 @@ function route(){
  mode=games.findIndex(g=>g[0]===(pathTopic?game:hash));
  if(pathTopic&&!stages(pathTopic).includes(mode))mode=-1;
  chapter=0;
- if(location.hash==='#mirror-demo'){previewPassage();return}
+ if(hash==='mirror-demo'||hash==='garden-demo'){Living.demo(hash==='mirror-demo');return}
  if(chapterTarget.includes(location.hash)){
   mode=chapterTarget.indexOf(location.hash)+3;
   if(unlockedChapter(mode))chapter=1;
   else{location.hash=games[mode][0];return}
  }
- if(['#garden-demo','#autumn-demo','#safe-demo'].includes(location.hash)){previewGarden();return}
+ if(['#autumn-demo','#safe-demo','#moon-demo'].includes(location.hash)){Living.select();previewGarden();return}
  if(location.hash==='#radio-demo'){previewRadio();return}
  if(location.hash==='#paper-demo'){previewPaper();return}
  if(mode===-1){menu();return}
@@ -312,7 +313,7 @@ function route(){
  const ids=deck(mode);
  if(!pathTopic&&mode>=3&&Array.isArray(old?.order)&&old.order.length===6&&old.round>=0&&old.round<=6)
   old.order.push(...shuffle(ids.slice(6)));
- if(Array.isArray(old?.order)&&old.order.length===ids.length&&new Set(old.order).size===ids.length&&old.order.every(i=>ids.includes(i))&&Number.isInteger(old.round)&&old.round>=0&&old.round<=ids.length){round=old.round;order=old.order;faults=old.faults||0;runId=old.runId||purse.stamp();misses=old.misses||[];save()}
+ if(Array.isArray(old?.order)&&old.order.length===ids.length&&new Set(old.order).size===ids.length&&old.order.every(i=>ids.includes(i))&&Number.isInteger(old.round)&&old.round>=0&&old.round<=ids.length){round=old.round;order=old.order;faults=old.faults||0;runId=old.runId||purse.stamp();misses=old.misses||[];Living.select(old.view);save()}
  else startAttempt()
  show()
 }
@@ -354,8 +355,14 @@ function show(burnStart,broken=false){
   }
  }
  if(mode===4)$('scene').classList.toggle('autumn',chapter===1);
+ if(mode===3||mode===4)Living.mount($('scene'),end);
  if(chapter)document.querySelector('h2').firstChild.textContent=passageName[mode-3];
- if(mode===3&&!end)document.querySelector('.prompt').textContent=pathTopic?'Повтори 12 фраз, чтобы открыть прогулку к Галатской башне.':'Повтори 12 фраз, чтобы открыть путь '+(chapter?'к Янтарному озеру.':'в Город над облаками.');
+ if(mode===3&&!end)document.querySelector('.prompt').textContent='Повтори 12 фраз, чтобы пройти сквозь зеркало.';
+ if(mode===4&&!end)document.querySelector('.prompt').textContent=round?'Прочитай фразу вслух.':'Разбуди пейзаж своим голосом.';
+ if(end&&(mode===3||mode===4)){
+  document.querySelector('#end .result').textContent=mode===3?'Hoş geldin!':'Harika!';
+  document.querySelector('#end p').textContent=(mode===3?'Добро пожаловать! ':'Отлично! ')+Living.view.ru+' · 12 из 12';
+ }
  progress(round);
  if(!visit&&mode>=3&&end)journalLink(document.querySelector('h2'));
  if(mode===0){
@@ -376,7 +383,7 @@ function show(burnStart,broken=false){
    $('retry').textContent=pathTopic?'К теме':'К другим играм';$('retry').onclick=()=>location.hash=pathTopic?.id||'listen';return
   }
   if(visit){
-   visit.win();$('finish').textContent=visit.free?'К теме':mode===1?'К прогулке':'Дальше по улице →';$('finish').onclick=visit.leave;$('retry').hidden=true;return
+   visit.win();$('finish').textContent=(mode===3||mode===4)?'Посмотреть награду':visit.free?'К теме':mode===1?'К прогулке':'Дальше по улице →';$('finish').onclick=visit.leave;$('retry').hidden=true;return
   }
   if(purse.hasClaim(runId)){
    const award=document.createElement('div');award.className='prize';
@@ -434,6 +441,8 @@ function progress(n){
  if(mode===4){
   if(solved)startGarden(n);
   if(gardenStep!==n){gardenStep=n;gardenStart=-Infinity}
+  $('scene').style.setProperty('--color',String(.43+.52*Math.min(1,n/3)+n*.012));
+  $('scene').style.setProperty('--light',String(.58+.38*Math.min(1,n/3)+.005*n));
   $('scene').style.setProperty('--sleep',.49*(1-n/12));
   $('scene').setAttribute('aria-label',gardenTitle(n))
  }
@@ -525,6 +534,13 @@ function complete(keepReview=false){
  if(!visit&&!pathTopic&&round===12&&(mode===3||mode===4)&&(!chapter||mode===3))unlockChapter(chapter?4:mode);
  if(!visit&&round===rounds(mode)){purse.earn(runId);$('balance').innerHTML=coins()}
  $('helpDock')?.remove();save();progress(round);
+ if(mode===3)Living.crack(false);
+ const arrival=(mode===3||mode===4)&&round===rounds(mode);
+ if(arrival){
+  Living.finish();
+  if(mode===3)Living.arrive($('scene'));
+  if(visit){visit.win();$('reset').hidden=true}
+ }
  if(mode>=3)$('spoken').querySelector('button')?.remove();
  if(mode<3||keepReview!==true)app.querySelectorAll('#task button').forEach(b=>b.disabled=true);
  if(mode===5)document.querySelector('.model').textContent=q[0];
@@ -536,10 +552,16 @@ function complete(keepReview=false){
  notice(['Сигнал принят','Снимок проявляется','Сообщение собрано','Зеркало прояснилось',mode===4?gardenTitle(round):'','Замок повернулся'][mode]);
  if(mode>=3){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)animate();
-  if(mode>=4)$('scene').scrollIntoView({block:'nearest',behavior:'instant'})
+  $('scene').scrollIntoView({block:'nearest',behavior:'instant'})
  }
  $('next').hidden=false;$('next').textContent=round===rounds(mode)?'Посмотреть итог':'Следующая фраза ›';
- if(!visit&&mode===3&&round===12){if(pathTopic)readyPassage($('scene'),enterGalata);else chapterEnd()}
+ if(arrival){
+  document.querySelector('.prompt').hidden=true;
+  notice(mode===3?'Hoş geldin! Добро пожаловать!':gardenTitle(round));
+  if(visit){$('next').textContent='Посмотреть награду →';$('next').onclick=visit.leave}
+  else if(mode===3&&pathTopic){$('next').textContent='К Галатской башне →';$('next').onclick=enterGalata}
+  return
+ }
  if(mode>=3&&keepReview===true){
   notice(mode===4?gardenTitle(round):mode===5&&round===12?rewards[vaultPrize]:'');
   return

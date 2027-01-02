@@ -29,7 +29,7 @@ const Visit=(()=>{
   radio:['Тайный перехват','radio','Расшифруй сигнал телеграфа'],
   message:['Восстанови сообщение','paper','Спаси письмо от огня'],
   mirror:['Магическое зеркало','mirror','Открой проход за стеклом'],
-  garden:['Пробуждение','garden','Оживи спящий сад'],
+  garden:['Пробуждение','garden','Разбуди пейзаж Турции'],
   safe:['Голосовой сейф','safeArt','Открой замок и забери сокровище'],
   talk:['История Ольги','talk','Пройди разговор до конца'],
   chess:['Коты Галаты','chess','12 ходов для этапа. Можно доиграть до конца'],
@@ -265,7 +265,7 @@ const Visit=(()=>{
    if(!delay){found();return}
    change.textContent='Награда →';change.classList.add('earned');
    change.onclick=found;
-   if(id!=='gallery')rewardTimer=setTimeout(found,delay)
+   if(!['gallery','mirror','garden'].includes(id))rewardTimer=setTimeout(found,delay)
   }
   function record(tr,ok){
    if(!current()||sample)return;
@@ -312,7 +312,7 @@ const Visit=(()=>{
    };
    frame.src='../../adventure/phrase-preview/index.html?v=75'
   }else if(scene>=0)frame.src='../../adventure/regatta-grammar/Yor.html?v=75';
-  else if(voices.includes(id))frame.src='../../adventure/phrase-preview/voice/index.html?v=80#'+id;
+  else if(voices.includes(id))frame.src='../../adventure/phrase-preview/voice/index.html?v=81#'+id;
   else if(id==='talk')frame.src='../../adventure/islands/index.html?story=1&v=75';
   else if(id==='chess'||id==='rubble')frame.src='../../adventure/play/v1/'+(id==='chess'?'chess.html?v=75':'cistern.html?v=75');
   else frame.src='../../practice.html?section='+id+'&v=75';

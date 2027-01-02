@@ -1,6 +1,6 @@
 'use strict';
 let chapter=0,portalTimer;
-const passageName=['Город над облаками','Янтарное озеро'];
+const passageName=['Ещё одна встреча в Стамбуле','Новый пейзаж'];
 const chapterTarget=['#mirror-city','#garden-autumn'];
 const chapterKey=(i,ch)=>ch?i+'.chapter2':i;
 const badges=new Set();
@@ -42,42 +42,9 @@ function readyPassage(scene,go){
  glass.disabled=false;glass.onclick=go;scene.classList.add('ready');
 }
 function chapterEnd(){
- if(mode===3){
-  const name=passageName[chapter];
-  const go=()=>enterPassage(()=>location.hash=chapterTarget[chapter]);
-  readyPassage($('scene'),go);
-  if($('end')){
-   document.querySelector('#end .result').textContent='Путь открыт';
-   document.querySelector('#end p').textContent='Коснись зеркала, чтобы перейти в следующую главу.';
-   $('finish').textContent='Войти · '+name;
-   $('finish').onclick=go
-  }else{
-   $('next').textContent='Войти · '+name;
-   $('next').onclick=go
-  }
+ if(mode===3||mode===4&&!chapter){
+  const destination=mode===3?chapterTarget[chapter]:chapterTarget[1];
+  $('finish').textContent=destination===chapterTarget[0]?'Следующее зеркало →':'Новый пейзаж →';
+  $('finish').onclick=()=>location.hash=destination
  }
- if(mode===4&&$('end')){
-  if(chapter){
-   document.querySelector('#end .result').textContent='Озеро проснулось';
-   document.querySelector('#end p').textContent='Солнце озарило воду, а над лилиями закружились бабочки.'
-  }else{
-   document.querySelector('#end p').textContent='За лунным садом открылось Янтарное озеро.';
-   $('finish').textContent='К Янтарному озеру ›';
-   $('finish').onclick=()=>location.hash='#garden-autumn'
-  }
- }
-}
-// Quick tour, entirely separate from the saved plays and coins.
-function previewPassage(){
- mode=3;round=12;
- const sceneHTML='<div class="scene s3" id="scene"><div class="art s3"></div><div class="shade"></div><canvas width="1000" height="500"></canvas></div>';
- app.innerHTML='<div class="fire-demo"><header><a href="#speak" class="back">‹ Вслух</a><span class="tag">Просмотр перехода</span></header><h2>Магическое зеркало</h2>'+sceneHTML+'<div class="eyebrow">'+(chapter?'Глава 2 · Город над облаками':'Глава 1 · Лунный лес')+'</div><p class="prompt">Двенадцать фраз произнесены. Коснись зеркала.</p><button class="primary" id="enter"></button><a class="bare" href="#mirror">К заданию</a></div>';
- const scene=$('scene');
- preparePassage(scene);
- const go=()=>enterPassage(()=>{
-  if(chapter){location.hash='#autumn-demo';return}
-  cancelAnimationFrame(frame);chapter=1;previewPassage()
- });
- $('enter').textContent='Войти · '+passageName[chapter];$('enter').onclick=go;
- readyPassage(scene,go);animate()
 }

@@ -1,0 +1,48 @@
+.placeDemo select{width:100%;background:#0c3039;color:#ffe5ad;font-size:16px;border-radius:12px;border:1px solid #b692568f;padding:12px}
+.placeDemo .primary{margin-top:12px}
+.placeDemo h2{margin:8px auto 18px;text-align:center;font-size:clamp(24px,6vw,34px)}
+.placeDemo .row{flex-wrap:wrap}
+.placeDemo .row button{padding:12px 7px;font-size:15px}
+.placeDemo .prompt{min-height:46px}
+.placeDemo>.bare{display:block;text-align:center;margin-top:12px}
+.landmark:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 16px;flex-wrap:wrap}
+.landmark strong{display:block;font:normal clamp(21px,5vw,27px) Georgia,serif;color:#ffe4ad}
+.landmark small,.landmark details{color:#b3cfd2;font-size:13px}
+.landmark details[open]{flex-basis:100%;line-height:1.6}
+.landmark summary{padding:9px 0;cursor:pointer}
+.landmark a{color:var(--gold);text-decoration:underline}
+.scene.s4.placeView>.art{background-image:var(--landscape);background-size:cover;background-position:50% var(--focus);filter:saturate(var(--color,.5)) brightness(var(--light,.67))}
+.scene.s4.placeView .shade{opacity:1;background:linear-gradient(0deg,#012524c4,transparent 32%),linear-gradient(145deg,#00264c42,transparent);mix-blend-mode:normal}
+.scene.s3.placeView .portal{background:var(--landscape) center/cover no-repeat;opacity:1;transition:filter .8s;filter:brightness(1)}
+.scene.s3.placeView .shade{inset:15% 40% 28%}
+.scene.s3.placeView.city .shade{inset:17.5% 13% 25.5% 67%}
+.glassVein{position:absolute;pointer-events:none;left:40%;top:15%;width:20%;height:57%;border-radius:50%;overflow:hidden;z-index:5}
+.city .glassVein{left:67%;top:17.5%}
+.glassVein svg{width:100%;height:100%;fill:none;stroke:#fffff6;stroke-width:3;stroke-linecap:round;filter:drop-shadow(1px 1px 1px #001123) drop-shadow(0 0 3px #b9f6ff)}
+.glassVein path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .85s ease-in}
+.cracked .glassVein path{stroke-dashoffset:0;transition-duration:.43s}
+.scene.placeView.arrived{aspect-ratio:var(--viewRatio);max-height:64svh;background:#021923}
+.scene.s3.placeView.arrived .portal{z-index:7;clip-path:none;pointer-events:none;background-size:contain}
+.scene.s3.placeView.arrived :is(.art,.lookingGlass,.shade,canvas,.glassVein){visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .scene.placeView.journey{transition:aspect-ratio 1.6s .64s cubic-bezier(.37,0,.21,1)}
+ .scene.s3.placeView.journey .portal{animation:through 2.5s both;transform-origin:var(--gate,50% 43.5%)}
+ .scene.s3.placeView.journey .art{visibility:visible;animation:frameExit 1.66s both;transform-origin:50% 44%}
+ .scene.s3.city.placeView.journey .art{transform-origin:77% 46%}
+ .scene.s3.city.placeView.journey{--gate:77% 46%}
+ .journey+.landmark{animation:locationIn .8s 1.9s both}
+ @keyframes frameExit{0%,15%{opacity:1;transform:scale(1)}42%{transform:scale(1.45);opacity:1}100%{transform:scale(3.4);opacity:0}}
+ @keyframes through{
+  0%,10%{clip-path:ellipse(10% 28% at var(--gate,50% 43.5%));transform:scale(1);filter:brightness(1)}
+  28%{clip-path:ellipse(14% 39% at var(--gate,50% 43.5%));transform:scale(1.13);filter:brightness(1.5)}
+  64%{clip-path:ellipse(80% 106% at 50% 50%);transform:scale(1.15);filter:brightness(1.08)}
+  100%{clip-path:ellipse(85% 115% at 50% 50%);transform:scale(1);filter:brightness(1)}
+ }
+ @keyframes locationIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){.glassVein path,.scene.placeView *{transition:none!important;animation:none!important}}
+
+.placeDemo button.primary{width:100%;min-height:48px}
+.scene.s3.placeView.arrived .portal{background-color:#051c25}
+.scene.s3.placeView.placeMissing .portal{background:radial-gradient(ellipse,#e9dfae,#16877e 34%,#0b3039 80%)}
+.scene.s4.placeView.placeMissing>.art{background-image:url(garden.webp)}
