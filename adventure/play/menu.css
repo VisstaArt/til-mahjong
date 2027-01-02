@@ -52,3 +52,19 @@ html:has(#trip-dialog[open]){overflow:hidden}
  #trip-grid .trip-card:nth-child(even){animation-delay:.07s}
  @keyframes trip-arrive{from{opacity:0;transform:translateY(10px)}}
 }
+
+/* Direct access from the main collection and the adventures menu. */
+.lq-trips{display:grid;grid-template-columns:1.35fr 1fr;gap:9px}
+#trip-menu .lq-trips{margin-bottom:14px}
+.lq-trips a{display:flex;flex-direction:column;justify-content:center;position:relative;gap:5px;padding:13px 32px 13px 16px;border-radius:15px;border:1px solid #caa25c99;color:#fff2d4;font:normal clamp(19px,3.8vw,24px)/1.08 Georgia,serif;text-decoration:none;background:linear-gradient(118deg,#115057,#072732 78%);overflow:hidden}
+.lq-trips a:first-child{background:radial-gradient(ellipse at 90% 130%,#bb862b44,transparent 49%),linear-gradient(115deg,#134745,#062933)}
+.lq-trips a:after{content:'›';position:absolute;right:13px;top:50%;transform:translateY(-55%);color:#ffd68c;font-size:28px}
+.lq-trips span{font:600 11px/1.22 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#f0cf88}
+.lq-trips a:is(:hover,:focus-visible){border-color:#ffda91;box-shadow:inset 0 0 18px #edd08d18}
+@media(max-width:540px){
+ .lq-trips{gap:6px}
+ .lq-trips a{padding:10px 6px 10px 10px;font-size:18px}
+ .lq-trips a:after{display:none}
+ .lq-trips span{font-size:10px;letter-spacing:.012em}
+}
+@media(max-width:355px){.lq-trips a{font-size:16px}.lq-trips span{font-size:9px}}

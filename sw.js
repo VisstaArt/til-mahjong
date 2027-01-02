@@ -6,7 +6,7 @@
 // Чтобы приложение работало без интернета целиком, при установке кладём в кеш не
 // только код, но и все данные (слова, фразы, диалоги, грамматику) — списки файлов
 // берём из их manifest.json, так что новые темы попадают в кеш сами.
-const CACHE_NAME = "til-mahjong-v69";
+const CACHE_NAME = "til-mahjong-v70";
 
 const IZ_ART = Array.from({ length: 35 }, (_, i) => `./assets/iznik/mini-${i}.webp`);
 for(let i=35;i<40;i++) IZ_ART.push(`./assets/iznik/mini-${i}.jpg`);

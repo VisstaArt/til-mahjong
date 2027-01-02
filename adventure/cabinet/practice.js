@@ -46,7 +46,28 @@
    backToSetupBtn.textContent=back;backToSetupBtn.title='Вернуться к остановке';
    if(section==='mahjong'){
     setScreen('layout');layoutBackBtn.textContent='‹ '+back;
-    if(visit.story){tileCountSlider.value='40';tileCountSlider.dispatchEvent(new Event('input'));layoutPlayBtn.click()}
+    if(visit.story){
+     const board=visit.board||{shape:'pyramid',n:90};
+     selectedShape=board.shape;
+     const presets=document.createElement('div');
+     presets.className='boardSizes';
+     presets.setAttribute('role','group');presets.setAttribute('aria-label','Быстрый выбор количества костяшек');
+     for(const n of [40,80,90,100]){
+      const b=document.createElement('button');b.type='button';b.textContent=n;
+      b.onclick=()=>{tileCountSlider.value=n;tileCountSlider.dispatchEvent(new Event('input'))};
+      presets.append(b)
+     }
+     deckSummaryEl.before(presets);
+     const setLabel=()=>{
+      const n=Number(tileCountSlider.value);
+      for(const b of presets.children)b.setAttribute('aria-pressed',String(Number(b.textContent)===n));
+      layoutPlayBtn.textContent='Играть · '+nounCount(n/2,'пара','пары','пар')+' →'
+     };
+     tileCountSlider.addEventListener('input',setLabel);
+     tileCountSlider.value=board.n;
+     tileCountSlider.dispatchEvent(new Event('input'));
+     layoutPlayBtn.addEventListener('click',()=>board.save?.(selectedShape,Number(tileCountSlider.value)),true)
+    }
    }else startWordGame(section);
    return
   }

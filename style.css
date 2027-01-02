@@ -2937,3 +2937,10 @@ body[data-screen="game"] .match-card .match-icon.iz-no-art ~ .match-ru{
 @media(prefers-reduced-motion:reduce){
  #screen-word-game *,#screen-word-game *:before,#screen-word-game *:after{animation:none!important;transition:none!important}
 }
+#screen-layout .boardSizes{display:flex;gap:8px;width:100%;margin:0 0 8px}
+#screen-layout .boardSizes button{flex:1;min-height:44px;border-radius:12px;font-size:17px;border:1px solid #59868b;color:#effefa;background:#0e3941}
+#screen-layout .boardSizes [aria-pressed=true]{color:#142e33;border-color:#ffe7ad;background:linear-gradient(#ffe9b1,#eab763)}
+#screen-layout:has(.boardSizes) .manager-row label{width:100%}
+#screen-layout:has(.boardSizes) .screen-actions{flex-wrap:wrap;gap:8px}
+#screen-layout:has(.boardSizes) .screen-actions button{padding:10px;min-height:46px}
+#wg-card-title small{display:block;font:normal 15px/1.4 system-ui,sans-serif;color:#e4f0ed;margin-top:6px}

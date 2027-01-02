@@ -42,6 +42,10 @@
       <button id="trip-all" type="button" hidden>Все игры</button>
     </div>
     <div id="trip-menu">
+      <div class="lq-trips" role="navigation" aria-label="LingQuest">
+        <a href="adventure/cabinet/#atlas"><span>Маршрут · 12 дней</span>Каникулы в Стамбуле</a>
+        <a href="adventure/cabinet/#free"><span>Самостоятельно</span>Все игры</a>
+      </div>
       <div id="trip-grid"></div>
       <p>Открой игру с интернетом один раз. Отметка «Без сети» появится, когда игра сохранится на устройстве.</p>
     </div>
@@ -77,6 +81,10 @@
 
   <!-- ЭКРАН 1: каталог — плитки категорий, как разделы в интернет-магазине -->
   <section id="screen-catalog" class="screen manager-panel">
+    <div class="lq-trips" role="navigation" aria-label="LingQuest">
+        <a href="adventure/cabinet/#atlas"><span>Маршрут · 12 дней</span>Каникулы в Стамбуле</a>
+        <a href="adventure/cabinet/#free"><span>Самостоятельно</span>Все игры</a>
+      </div>
     <div class="iz-cover">
       <div><div class="iz-overline">Моя коллекция</div>
         <h2>Мои слова</h2>
@@ -507,8 +515,8 @@
 
   <div id="win-screen" class="win-screen hidden">
     <div class="win-card">
-      <h2>Все пары найдены!</h2>
-      <div lang="tr" class="iz-overline">Tebrikler!</div>
+      <h2 lang="tr">Harika! Tüm çiftleri buldun!</h2>
+      <div style="font-size:15px;color:#ffda91">Отлично! Все пары найдены!</div>
       <p id="win-stats"></p>
       <button id="play-again-btn">Играть снова</button>
     </div>

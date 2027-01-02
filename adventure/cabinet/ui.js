@@ -113,10 +113,11 @@ function run(){
  if(id==='today'||id==='walk'||(id==='go'&&detail==='day')){
   location.replace('#outing/'+Math.min(12,Visit.load(false).done+1));return
  }
- if(id==='show'||id==='visit'||id==='outing'){
+ if(id==='try'||id==='show'||id==='visit'||id==='outing'){
+  if(id==='try'&&!/^(?:[1-9]|1[0-2])$/.test(detail)){location.replace('#atlas');return}
   document.title='Каникулы в Стамбуле · LingQuest';
   app.innerHTML='<main id="visit"></main>';
-  releaseAtlas=Visit.open(app.querySelector('#visit'),detail,id!=='outing');return
+  releaseAtlas=Visit.open(app.querySelector('#visit'),detail,id==='try'?Number(detail):id!=='outing');return
  }
  if(id==='start'){write('started',true);location.replace('#atlas');return}
  if(id==='go'&&Object.hasOwn(links,detail)){

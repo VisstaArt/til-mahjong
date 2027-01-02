@@ -203,7 +203,15 @@ function wgFinish({ emoji, title, text, extra = "", counts = true }) {
   const ov = document.getElementById("wg-overlay");
   ov.dataset.outcome=wg.lives===0?"lost":!counts?"empty":"won";
   document.getElementById("wg-card-emoji").textContent="";
-  document.getElementById("wg-card-title").textContent = title;
+  const heading=document.getElementById("wg-card-title");
+  heading.textContent=title;
+  if(ov.dataset.outcome==="won"){
+    const tr=document.createElement("span"),ru=document.createElement("small");
+    tr.lang="tr";
+    tr.textContent=({search:"Harika! Tüm kelimeleri buldun!",cross:"Tebrikler! Bulmacayı çözdün!",listen:"Aferin! Turu tamamladın!",rain:"Harika! Yağmuru atlattın!"})[id]||"Tebrikler!";
+    ru.textContent=title;
+    heading.replaceChildren(tr,ru);
+  }
   document.getElementById("wg-card-text").textContent = text;
   document.getElementById("wg-card-extra").innerHTML = extra;
   wgReview(wg);

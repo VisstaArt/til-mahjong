@@ -231,24 +231,27 @@ const IstanbulAtlas=(()=>{
    for(const node of stage.querySelectorAll('[data-day],[data-place]'))node.setAttribute('aria-pressed',String(Number(node.dataset.day??node.dataset.place)===picked));
    const item=dayLessons[i],type=state(i,done),[tr,ru]=(journey?holidayLine(i):item.lines[0]).split('|');
    const returning=!sample&&i===0;
-   const status=type==='visited'?'✓ Уже была':type==='current'?'Ты здесь':'Впереди';
+   const status=i>done&&journey?.preview?'Проба без зачёта':type==='visited'?'✓ Уже была':type==='current'?'Ты здесь':'Впереди';
    const note=!journey&&i===0&&!sample&&lesson.started&&!lesson.finished?' · '+lesson.completed+' из '+lesson.total+' шагов':'';
    const tip=type==='visited'?memories[i]:journey&&typeof CityStory!=='undefined'?CityStory.scenes[i][0]:journey?intro(i):item.intro;
-   const action=journey?(i>done?'К текущему дню':i<done?'Повторить день '+(i+1):journey.step?'Продолжить день '+(i+1)+' · шаг '+(journey.step+1):'Начать день '+(i+1)):sample?(i!==Math.min(done,11)?'К текущему дню':done===12?'Посмотреть с начала':'Следующий день'):
+   const canTry=journey?.preview&&i>done;
+   const action=canTry?'Попробовать день '+(i+1):journey?(i>done?'К текущему дню':i<done?'Повторить день '+(i+1):journey.step?'Продолжить день '+(i+1)+' · шаг '+(journey.step+1):'Начать день '+(i+1)):sample?(i!==Math.min(done,11)?'К текущему дню':done===12?'Посмотреть с начала':'Следующий день'):
      returning?(lesson.finished?'Вернуться в Каракёй':lesson.started?'Продолжить прогулку':'Войти в Каракёй'):done===0?'К первому дню':'Вернуться в кофейню';
    const arrived=arrival&&i===Math.min(done,11);
    info.innerHTML=(arrived?'<div class="routeArrival" role="status">'+'✓ '+(done===12?'Каникулы завершены · 12 из 12':'День '+done+' пройден · открыт день '+(done+1))+'</div>':'')+'<div class="cityLocation"><div class="cityDay">'+section(i)[2]+' · '+(i+1)+' / 12'+note+'</div><h2>'+(pan?places[i][3]:title(i))+'</h2></div>'+
    '<div class="cityStatus '+type+'">'+status+'</div>'+
    (pan?'<div class="cityLocal" lang="tr">'+places[i][4]+'</div><p class="cityStory">'+chapters[i]+' · '+title(i)+'</p>':'<p class="cityStory">'+tip+'</p>')+
    '<button class="cityAction" type="button">'+action+'<span aria-hidden="true">→</span></button>'+
-   (journey&&i<=done?'<button class="watchVisit" type="button">Выбрать игру дня</button>':'')+
+   (canTry?'<button class="watchVisit" type="button">Вернуться к текущему дню</button>':journey&&i<=done?'<button class="watchVisit" type="button">Выбрать игру дня</button>':'')+
    (pan&&i<11?'<button class="cityNext" data-delta="1">Дальше · '+places[i+1][3]+' →</button>':'')+
    '<div class="cityMemory">'+relic(i)+'<div><div lang="tr">'+tr+'</div><span>'+ru+'</span></div></div>'+
    (sample?'<div class="cityNote">Пробный маршрут · без изменений в профиле</div>':!journey&&i>0?'<div class="cityNote">Пока можно пройти первый день.</div>':'')+
    '<div class="cityBrowse"><button data-delta="-1" aria-label="Предыдущая остановка" '+(!i?'disabled':'')+'>‹</button><span>День '+(i+1)+' из 12</span><button data-delta="1" aria-label="Следующая остановка" '+(i===11?'disabled':'')+'>›</button></div>'+
    (pan?'<div class="cityNote">Золотая линия ведёт до текущего дня. Пунктир показывает, куда идти дальше. Нажми на номер, чтобы приблизить место.</div>':'');
+   if(canTry)info.querySelector('.watchVisit').onclick=()=>select(done);
    if(journey&&i<=done)info.querySelector('.watchVisit').onclick=()=>journey.open(i,true);
    info.querySelector('.cityAction').onclick=()=>{
+    if(canTry)return journey.preview(i);
     if(journey)return i>done?select(done):journey.open(i,false);
     if(!sample){openFirst();return}
     if(i!==Math.min(done,11)){select(Math.min(done,11));return}
