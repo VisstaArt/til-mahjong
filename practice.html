@@ -1,0 +1,479 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><style>.topbar,.wg-strip,#iz-ready,#open-add-words-btn{display:none!important}body{background:#062830}</style><body data-screen="preview"><header class="topbar">
+    <h1><span class="app-logo" aria-hidden="true"></span> LingQuest</h1>
+    <div class="mode-switch">
+      <button id="mode-mahjong-btn" class="mode-btn active" type="button">🀄 Маджонг</button>
+      <button id="mode-phrases-btn" class="mode-btn" type="button">💬 Фразы</button>
+      <button id="mode-dialogues-btn" class="mode-btn" type="button">🎭 Диалоги</button>
+      <button id="mode-grammar-btn" class="mode-btn" type="button">🧩 Грамматика</button>
+    </div>
+    <div class="trip-links">
+      <button id="today-banner" class="today-banner" type="button">📅 Занятие дня</button>
+      <button id="trip-open" type="button" aria-haspopup="dialog" aria-controls="trip-dialog">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="16" cy="16" r="12"/><path d="M16 1v6m0 18v6M1 16h6m18 0h6M22.4 9.6l-4 8.8-8.8 4 4-8.8Z"/><path fill="currentColor" d="M22.4 9.6l-4 8.8-4.8-4.8Z"/></svg>
+        Приключения
+      </button>
+    </div>
+    <div id="account-box" class="account-box hidden">
+      <span id="account-email"></span>
+      <a href="adventure/islands/index.html#recordings" style="color:inherit">Мои записи</a>
+      <button id="account-logout-btn" class="secondary small">Выйти</button>
+    </div>
+  </header>
+  <dialog id="trip-dialog" aria-labelledby="trip-title">
+    <div class="trip-bar">
+      <button id="trip-back" type="button" autofocus>← Назад</button>
+      <h2 id="trip-title">Приключения</h2>
+      <button id="trip-all" type="button" hidden>Все игры</button>
+    </div>
+    <div id="trip-menu">
+      <div id="trip-grid"></div>
+      <p>Открой игру с интернетом один раз. Отметка «Без сети» появится, когда игра сохранится на устройстве.</p>
+    </div>
+    <div id="trip-stage" hidden></div>
+    <div id="trip-notice" hidden>
+      <p id="trip-status" role="status"></p>
+      <button id="trip-retry" type="button" hidden>Повторить</button>
+    </div>
+  </dialog>
+
+  <!-- ЭКРАН 0: вход/регистрация — показывается, пока не подтверждена сессия Supabase.
+       Блокирует доступ к остальным экранам (см. window.authReady в supabase-sync.js). -->
+  <section id="screen-catalog" class="screen manager-panel">
+    <div class="iz-cover">
+      <div><div class="iz-overline">Моя коллекция</div>
+        <h2>Мои слова</h2>
+        <div class="iz-mastered"><span id="catalog-mastered-count">0</span> выучено</div>
+        <div class="iz-small"><span id="catalog-available-count">0</span> в словаре</div>
+      </div>
+    </div>
+    <div class="manager-row word-level-picker">
+      <div class="iz-heading"><h3>Уровень слов</h3><button id="open-add-words-btn" type="button">＋ Свои слова</button></div>
+      <div id="word-level-buttons" class="level-buttons"></div>
+    </div>
+    <details class="wg-strip">
+      <summary>Игры со словами<span class="wg-rule" aria-hidden="true"></span><span class="wg-peek" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+      <div id="wg-buttons" class="wg-buttons"></div>
+    </details>
+    <div class="iz-heading"><h3>Темы</h3><span class="iz-small" id="topic-total"></span></div>
+    <input id="topic-search" type="search" placeholder="Найти тему или подгруппу" aria-label="Найти тему или подгруппу" autocomplete="off">
+    <div id="catalog-loading" class="catalog-loading">Загружаю словарь…</div>
+    <div id="catalog-grid" class="catalog-grid"></div>
+    <div class="screen-actions iz-dock">
+      <div>Выбрано <strong id="catalog-selected-count">0</strong><small>Загружено <span id="catalog-total-count">0</span></small></div>
+      <button id="catalog-next-btn">К раскладу →</button>
+    </div>
+  </section>
+
+  <section id="screen-category" class="screen manager-panel">
+    <div class="iz-heading">
+      <button id="category-back-btn" class="secondary small">← Темы</button>
+      <label class="iz-small">Уровень <select id="iz-cap" aria-label="Уровень слов"><option>A1</option><option value="A2">до A2</option><option value="B1">до B1</option><option value="B2">Все</option></select></label>
+    </div>
+    <div class="category-header-row"><span id="category-portrait" class="topic-picture"></span><div><h2 id="category-title"></h2><span id="category-size" class="iz-small"></span></div></div>
+    <div class="iz-small">Можно выбрать несколько подгрупп</div>
+    <div id="subgroups" aria-label="Подгруппы"></div>
+    <div class="iz-heading"><h3>Слова</h3><div class="select-row">
+      <button id="category-select-all-btn">Включить</button>
+      <button id="category-select-none-btn">Снять</button>
+    </div></div>
+    <input type="search" id="word-search" placeholder="Поиск по-русски или по-турецки" aria-label="Поиск по словам подборки" autocomplete="off">
+    <div id="category-word-list" class="word-select-list"></div>
+    <div class="screen-actions iz-dock">
+      <button id="category-done-btn" class="secondary">Все темы</button>
+      <button id="category-next-btn">К раскладу →</button>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 1б: добавить свои слова (генерация через ИИ) + служебные инструменты -->
+  <section id="screen-add-words" class="screen manager-panel">
+    <div class="manager-row">
+      <button id="add-words-back-btn" class="secondary small">← Каталог</button>
+    </div>
+
+    <div class="manager-row">
+      <label for="voice-select">Голос произношения</label>
+      <div class="topic-row">
+        <select id="voice-select" title="Выбрать голос произношения"></select>
+        <button id="test-voice-btn" title="Проверить голос">🔁 Тест голоса</button>
+      </div>
+    </div>
+
+    <div class="manager-row">
+      <label for="api-key-input">API-ключ OpenAI (хранится только в этом браузере)</label>
+      <input type="password" id="api-key-input" placeholder="sk-..." />
+    </div>
+
+    <div class="manager-row">
+      <label for="word-input">Свои турецкие слова (по одному в строке, перевод не нужен)</label>
+      <textarea id="word-input" rows="5" placeholder="yavaş&#10;masa&#10;deniz"></textarea>
+      <button id="generate-words-btn">Перевести и нарисовать</button>
+    </div>
+
+    <div class="manager-row">
+      <label for="topic-input">Или предложить слова по теме (AI подберёт, ты одобришь список — потом рисуются картинки)</label>
+      <div class="topic-row">
+        <input type="text" id="topic-input" placeholder="например: овощи" />
+        <input type="number" id="topic-count-input" min="3" max="30" value="10" title="Сколько слов предложить" />
+        <button id="suggest-topic-btn">Предложить слова</button>
+      </div>
+    </div>
+
+    <div id="topic-suggestions" class="topic-suggestions hidden">
+      <div class="label">Предложенные слова — сними галочки с ненужных, потом подтверди</div>
+      <div id="topic-suggestions-list" class="word-select-list-inner"></div>
+      <div class="select-row">
+        <button id="approve-suggestions-btn">Нарисовать одобренные</button>
+        <button id="cancel-suggestions-btn">Отмена</button>
+      </div>
+    </div>
+
+    <div id="generate-progress" class="generate-progress"></div>
+
+    <div class="manager-row">
+      <div class="label">Служебное (действует на все слова сразу)</div>
+      <div class="select-row">
+        <button id="select-all-btn">Выбрать все</button>
+        <button id="select-none-btn">Снять все</button>
+        <button id="export-words-btn">⬇️ Экспорт</button>
+        <button id="import-words-btn">⬆️ Импорт</button>
+        <button id="reclassify-btn">🏷 Разложить по категориям</button>
+        <button id="compress-icons-btn">🗜 Сжать картинки</button>
+        <input type="file" id="import-words-input" accept="application/json" hidden />
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 2: тип расклада -->
+  <section id="screen-layout" class="screen manager-panel">
+    <div class="iz-cover"><div><div class="iz-overline">Маджонг</div><h2 id="iz-round-name">Мои слова</h2><div class="iz-small" id="iz-round-count"></div></div></div>
+    <div class="manager-row">
+      <h3>Форма расклада</h3>
+      <span id="iz-ready" role="status" hidden></span>
+      <div class="shape-row">
+        <button type="button" class="shape-btn" data-shape="pyramid">Пирамида</button>
+        <button type="button" class="shape-btn" data-shape="turtle">Черепаха</button>
+        <button type="button" class="shape-btn" data-shape="fortress">Крепость</button>
+      </div>
+    </div>
+
+    <div class="manager-row">
+      <label>
+        Количество плиток в игре: <span id="tile-count-label">40</span>
+        <input type="range" id="tile-count-slider" min="20" max="144" step="2" value="40" />
+      </label>
+      <div id="deck-summary" class="deck-summary"></div>
+    </div>
+
+    <div class="screen-actions">
+      <button id="layout-back-btn" class="secondary">← Назад к каталогу</button>
+      <button id="layout-play-btn">Играть →</button>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 3: игра -->
+  <section id="screen-game" class="screen screen-game">
+    <div class="rotate-hint">🔄 Поверни телефон горизонтально — поле поместится крупнее</div>
+    <div class="game-bar">
+      <div class="stats">
+        <div class="stat"><span class="label">Пары</span><span id="pairs-left">20</span></div>
+        <div class="stat"><span class="label">Ходы</span><span id="moves">0</span></div>
+        <div class="stat"><span class="label">Время</span><span id="timer">00:00</span></div>
+      </div>
+      <div class="controls">
+        <button id="mute-btn" title="Выключить звук">🔊</button>
+        <button id="hint-btn" title="Показать доступную пару">💡 Подсказка</button>
+        <button id="shuffle-btn" title="Перемешать оставшиеся плитки, если нет хода">🔀 Перемешать</button>
+        <button id="restart-btn" title="Новая раскладка с теми же словами">🔄 Новая игра</button>
+        <button id="back-to-setup-btn" title="Изменить слова и расклад">⚙️ Настройки</button>
+      </div>
+    </div>
+    <main>
+      <div id="board-frame" class="board-frame">
+        <div id="board" class="board"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ЭКРАН 4: каталог тем — фразы -->
+  <section id="screen-phrases-catalog" class="screen manager-panel">
+    <div class="manager-row">
+      <div class="label label-mastered">🟡 <span id="phrases-learned-count">0</span> запомнилось · ⭐ <span id="phrases-mastered-count">0</span> выучено</div>
+      <div class="label"><span id="phrases-total-count">0</span> фраз всего в <span id="phrases-topic-count">0</span> темах</div>
+    </div>
+    <div id="phrases-catalog-loading" class="catalog-loading">⏳ Загружаем список тем…</div>
+    <div id="phrase-journey" class="journey"></div>
+    <div class="manager-row">
+      <div class="label label-secondary">Темы по отдельности — по уровням, от самого нужного. Можно отметить галочкой несколько тем и плыть по ним вместе.</div>
+    </div>
+    <div class="manager-row word-level-picker">
+      <div class="label">Уровень фраз для рейсов по темам — фразы выше него не попадают</div>
+      <div id="phrase-level-buttons" class="level-buttons"></div>
+    </div>
+    <div id="phrases-catalog-grid" class="phrase-sections"></div>
+    <div class="screen-actions">
+      <button id="phrases-catalog-play-btn" disabled>▶ Играть вместе (<span id="phrases-selected-count">0</span>)</button>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 4а: одна тема фраз — список фраз внутри неё (аналог screen-category) -->
+  <section id="screen-phrase-topic" class="screen manager-panel">
+    <div class="manager-row category-header-row">
+      <button id="phrase-topic-back-btn" class="secondary small">← Темы</button>
+      <h2 id="phrase-topic-title"></h2>
+    </div>
+    <div class="select-row">
+      <button id="phrase-topic-select-all-btn">Включить всю группу</button>
+      <button id="phrase-topic-select-none-btn">Выключить всю группу</button>
+    </div>
+    <div id="phrase-topic-list" class="word-select-list"></div>
+    <div class="screen-actions">
+      <button id="phrase-topic-done-btn" class="secondary">← Темы</button>
+      <button id="phrase-topic-play-btn">Играть →</button>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 5: квиз фраз -->
+  <section id="screen-quiz" class="screen screen-game">
+    <div class="game-bar">
+      <div class="stats">
+        <div class="stat"><span class="label">Тема</span><span id="quiz-topic-title">—</span></div>
+        <div class="stat" title="Запомнилось 🟡 из всех фраз рейса; ⭐ — выучено"><span class="label">Запомнилось</span><span id="quiz-progress">0/0</span></div>
+      </div>
+      <div class="controls">
+        <button id="quiz-mute-btn" title="Выключить звук">🔊</button>
+        <button id="quiz-say-btn" class="hidden" title="Задания вслух: включить / выключить">🎤</button>
+        <button id="quiz-hint-btn" title="Подсказка — одна на рейс: убрать половину неверных вариантов">💡 <span id="quiz-hint-count">1</span></button>
+        <button id="quiz-back-btn" class="secondary" title="Вернуться к темам">← Темы</button>
+      </div>
+    </div>
+    <div id="ferry-bar" class="ferry-bar">
+      <div class="ferry-route">
+        <span id="ferry-pier-from" class="ferry-pier">Kadıköy</span>
+        <div id="ferry-track" class="ferry-track"><span id="ferry-boat" class="ferry-boat">⛴️</span></div>
+        <span id="ferry-pier-to" class="ferry-pier">Moda</span>
+      </div>
+      <div id="ferry-course" class="ferry-course"></div>
+      <div class="ferry-status">
+        <span id="ferry-glasses" class="ferry-glasses" title="Корпус: ошибка — пробоина, три пробоины — пароход тонет"></span>
+        <span id="ferry-combo" class="ferry-combo"></span>
+        <span id="ferry-count" class="ferry-count">0/10</span>
+      </div>
+    </div>
+    <main class="quiz-main">
+      <div id="quiz-direction" class="quiz-direction"></div>
+      <div id="quiz-prompt" class="quiz-prompt"></div>
+      <div id="quiz-subprompt" class="quiz-subprompt"></div>
+      <div id="quiz-options" class="quiz-options"></div>
+    </main>
+    <div id="ferry-overlay" class="ferry-overlay hidden">
+      <div class="ferry-card">
+        <div id="ferry-card-emoji" class="ferry-card-emoji"></div>
+        <h3 id="ferry-card-title"></h3>
+        <p id="ferry-card-text"></p>
+        <div id="ferry-card-extra" class="ferry-card-extra"></div>
+        <div class="ferry-card-actions screen-actions">
+          <button id="ferry-go-btn"></button>
+          <button id="ferry-exit-btn" class="secondary">← Темы</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Игры со словами (wordgames.js): слова падают, найди слова, кроссворд, на слух -->
+  <section id="screen-word-game" class="screen screen-game">
+    <div class="game-bar">
+      <div class="stats">
+        <div class="stat"><span class="label">Игра</span><span id="wg-title">—</span></div>
+        <div class="stat"><span class="label" id="wg-score-label">Счёт</span><span id="wg-score">0</span></div>
+        <div class="stat"><span class="label" id="wg-progress-label">Прогресс</span><span id="wg-progress">—</span></div>
+      </div>
+      <div class="controls">
+        <button id="wg-mute-btn" type="button" title="Звук">🔊</button>
+        <button id="wg-hint-btn" type="button" class="hidden" title="Подсказка">💡</button>
+        <button id="wg-back-btn" type="button" class="secondary">← Слова</button>
+      </div>
+    </div>
+    <div id="wg-lives" class="wg-lives"></div>
+    <main id="wg-main" class="wg-main"></main>
+    <div id="wg-overlay" class="ferry-overlay hidden">
+      <div class="ferry-card">
+        <div id="wg-card-emoji" class="ferry-card-emoji"></div>
+        <h3 id="wg-card-title"></h3>
+        <p id="wg-card-text"></p>
+        <div id="wg-card-extra" class="ferry-card-extra"></div>
+        <div class="ferry-card-actions screen-actions">
+          <button id="wg-again-btn" type="button">Ещё раз ▶</button>
+          <button id="wg-exit-btn" type="button" class="secondary">← Слова</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- «Занятие дня» (today.js): слова → фразы → грамматика → диалог одной темы -->
+  <section id="screen-today" class="screen manager-panel">
+    <div id="today-root"></div>
+  </section>
+
+  <!-- ЭКРАН 6: каталог тем — диалоги -->
+  <section id="screen-dialogues-catalog" class="screen manager-panel">
+    <div class="manager-row">
+      <div class="label">Диалоги, собранные из фраз по темам — потренироваться в связной речи. Каждый новый проход за ту же роль — ступенью выше: понять → выбрать голосом → повторить по образцу → живой разговор.</div>
+    </div>
+    <div class="manager-row"><button id="dialogue-said-btn" class="secondary hidden" type="button"></button></div>
+    <div id="dialogues-catalog-loading" class="catalog-loading">⏳ Загружаем список тем…</div>
+    <div id="dialogues-catalog-grid" class="catalog-grid"></div>
+  </section>
+
+  <!-- ЭКРАН 6а: список диалогов внутри темы — выбор диалога и роли -->
+  <section id="screen-dialogue-topic" class="screen manager-panel">
+    <div class="manager-row category-header-row">
+      <button id="dialogue-topic-back-btn" class="secondary small">← Темы</button>
+      <h2 id="dialogue-topic-title"></h2>
+    </div>
+    <div id="dialogue-topic-list" class="dialogue-list"></div>
+  </section>
+
+  <!-- ЭКРАН 6б: проигрыватель диалога -->
+  <section id="screen-dialogue-player" class="screen screen-game">
+    <div class="game-bar">
+      <div class="stats">
+        <div class="stat"><span class="label">Диалог</span><span id="dialogue-player-title">—</span></div>
+        <div class="stat"><span class="label">Роль</span><span id="dialogue-player-role">—</span></div>
+        <div class="stat"><span class="label">Ступень</span><span id="dialogue-player-step">1/4</span></div>
+      </div>
+      <div class="controls">
+        <button id="dialogue-translate-btn" title="Показать/скрыть перевод">👁 Перевод</button>
+        <button id="dialogue-replay-all-btn" title="Прослушать весь диалог с начала">🔊 Прослушать всё</button>
+        <button id="dialogue-mute-btn" title="Выключить звук">🔊</button>
+        <button id="dialogue-say-btn" class="hidden" title="Говорить вслух: включить / выключить">🎤</button>
+        <button id="dialogue-back-btn" class="secondary" title="Вернуться к диалогам">← Диалоги</button>
+      </div>
+    </div>
+    <main class="dialogue-main">
+      <div id="dialogue-transcript" class="dialogue-transcript"></div>
+      <div id="dialogue-choices" class="dialogue-choices hidden"></div>
+      <div id="dialogue-finished" class="dialogue-finished hidden">
+        <p>🎉 Диалог завершён!</p>
+        <div class="screen-actions">
+          <button id="dialogue-replay-role-btn">Ещё раз, та же роль</button>
+          <button id="dialogue-swap-role-btn">Сыграть за другого</button>
+          <button id="dialogue-next-btn" class="hidden">Следующий диалог →</button>
+        </div>
+      </div>
+    </main>
+    <div id="dialogue-overlay" class="ferry-overlay hidden">
+      <div class="ferry-card">
+        <div class="ferry-card-emoji">🎤</div>
+        <h3>Сейчас можно говорить вслух?</h3>
+        <p>Тогда свои реплики ты будешь говорить, а телефон — проверять. Нужен интернет, а на iPhone — включённая диктовка (Настройки → Основные → Клавиатура → Диктовка). Без голоса — вспоминаешь про себя и проверяешь себя сама. Спрошу один раз за день; переключить можно кнопкой 🎤 вверху.</p>
+        <div class="ferry-card-actions screen-actions">
+          <button id="dialogue-say-yes" type="button">🎤 Да, могу говорить</button>
+          <button id="dialogue-say-no" type="button" class="secondary">Нет, сегодня без голоса</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 7: грамматика — список тем (правил) -->
+  <section id="screen-grammar-catalog" class="screen manager-panel">
+    <div class="manager-row">
+      <div class="label">Правила по одному, по порядку, как в учебнике: тема — путь из ступеней, от одного слова до целой фразы. Следующая тема открывается после ступени «Всё вместе» в предыдущей, повторение вперемешку — когда пройдены все.</div>
+    </div>
+    <div id="grammar-catalog-loading" class="catalog-loading">⏳ Загружаем упражнения…</div>
+    <div id="grammar-catalog-grid" class="catalog-grid"></div>
+  </section>
+
+  <!-- ЭКРАН 7а: тема грамматики — ступени + памятка + как идут правила -->
+  <section id="screen-grammar-topic" class="screen manager-panel">
+    <div class="manager-row category-header-row">
+      <button id="grammar-topic-back-btn" class="secondary small">← Темы</button>
+      <h2 id="grammar-topic-title"></h2>
+    </div>
+    <div class="manager-row">
+      <div class="label">Ступени — от одного слова до целой фразы</div>
+      <div id="grammar-topic-stages" class="grammar-stages"></div>
+    </div>
+    <div id="grammar-topic-memo" class="grammar-memo"></div>
+    <div class="manager-row">
+      <div class="label">Как идут правила (по последним ответам)</div>
+      <div id="grammar-topic-rules" class="grammar-rules"></div>
+    </div>
+    <div class="screen-actions">
+      <button id="grammar-topic-done-btn" class="secondary">← Темы</button>
+      <button id="grammar-topic-play-btn">Играть →</button>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 7б: игра «Собери из кучки» — фраза с пропуском + кучка плашек -->
+  <section id="screen-grammar-drill" class="screen screen-game">
+    <div class="game-bar">
+      <div class="stats">
+        <div class="stat"><span class="label">Тема</span><span id="grammar-drill-title">—</span></div>
+        <div class="stat"><span class="label">Ступень</span><span id="grammar-drill-progress">—</span></div>
+      </div>
+      <div class="controls">
+        <button id="grammar-hint-btn" title="Подсказка: правило или перевод для следующего кусочка. Копятся за фразы без ошибок">💡 3</button>
+        <button id="grammar-memo-btn" title="Открыть памятку">📖 Памятка</button>
+        <button id="grammar-mute-btn" title="Выключить звук">🔊</button>
+        <button id="grammar-back-btn" class="secondary" title="Вернуться к темам">← Темы</button>
+      </div>
+    </div>
+    <main class="quiz-main grammar-main">
+      <div id="grammar-scene" class="grammar-scene">
+        <div class="scene-status"><span id="scene-bricks">🧱 0/8</span><span id="scene-cracks"></span></div>
+        <div class="scene-stage">
+          <div id="scene-pyramid" class="scene-pyramid"></div>
+          <div class="scene-goal"><span id="scene-place" class="scene-place">🌳</span><span id="scene-cat" class="scene-cat">🐱</span></div>
+          <div id="scene-boom" class="scene-boom hidden">💥</div>
+        </div>
+      </div>
+      <div id="grammar-direction" class="quiz-direction"></div>
+      <div id="grammar-ru" class="grammar-ru"></div>
+      <div id="grammar-sentence" class="grammar-sentence"></div>
+      <div id="grammar-why" class="grammar-why"></div>
+      <div id="grammar-answer" class="grammar-pile"></div>
+      <div id="grammar-legend" class="pile-legend"></div>
+    </main>
+    <div id="grammar-round-end" class="match-popup-overlay round-end hidden">
+      <div class="win-card">
+        <h2 id="grammar-round-title">Раунд пройден</h2>
+        <div id="grammar-round-stars" class="round-stars"></div>
+        <p id="grammar-round-text"></p>
+        <div class="round-end-actions">
+          <button id="grammar-round-next-btn" type="button">Следующая ступень →</button>
+          <button id="grammar-round-again-btn" type="button" class="secondary">Ещё раунд</button>
+          <button id="grammar-round-exit-btn" type="button" class="secondary">К ступеням</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="grammar-memo-overlay" class="match-popup-overlay hidden">
+    <div class="grammar-memo grammar-memo-card">
+      <div id="grammar-memo-overlay-body"></div>
+      <button id="grammar-memo-close-btn" type="button">Понятно, дальше</button>
+    </div>
+  </div>
+
+  <div id="match-popup" class="match-popup-overlay hidden">
+    <div class="match-card">
+      <div class="match-icon"></div>
+      <div class="match-tr"></div>
+      <div class="match-ru"></div>
+      <button id="replay-btn" type="button" title="Повторить произношение">🔊 Повторить</button>
+      <div id="iz-voice-note" hidden>Для озвучки без сети нужен турецкий голос на устройстве.</div>
+    </div>
+  </div>
+
+  <button id="today-pill" class="today-pill hidden" type="button"></button>
+
+  <div id="win-screen" class="win-screen hidden">
+    <div class="win-card">
+      <h2>Все пары найдены!</h2>
+      <div lang="tr" class="iz-overline">Tebrikler!</div>
+      <p id="win-stats"></p>
+      <button id="play-again-btn">Играть снова</button>
+    </div>
+  </div>
+
+  <script src="courses.js"></script><script src="icons.js"></script><script src="wordbank.js"></script><script src="mahjong-layout.js"></script><script src="mahjong-iznik.js"></script><script src="mahjong-topics.js"></script><script src="script.js"></script><script src="adventure/islands/speech.js"></script><script src="phrases.js"></script><script src="adventure/phrase-preview/host.js"></script><script src="dialogues.js"></script><script src="grammar.js"></script><script src="today.js"></script><script src="placement.js"></script><script src="wordgames.js"></script><script src="adventure/cabinet/practice.js"></script></body></html>

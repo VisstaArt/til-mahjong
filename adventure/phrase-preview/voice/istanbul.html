@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru" data-course="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#041824">
+<title>Стамбул на закате — LingQuest</title>
+<link rel="stylesheet" href="voice.css">
+<style>
+body{background:radial-gradient(ellipse at 25% 4%,#13404a,transparent 58%),linear-gradient(#061e2b,#030f1a)}
+main{max-width:650px}
+header{margin-bottom:14px}
+.tag{font-size:10px}
+h1{font-size:clamp(31px,7vw,42px);margin:0 0 6px}
+.scene{margin:18px 0 12px}
+.s3 .portal{background-image:url(galata.webp);background-size:114% 114%;background-position:106% 0}
+#city{background:center/cover url(galata.webp)}
+#city canvas{pointer-events:none}
+#city.hunt{cursor:crosshair}
+#tower{border:none;background:none;position:absolute;left:50%;width:14%;top:0;height:36%;z-index:5;min-width:42px}
+#tower.hint{border:2px solid #fff9c4;box-shadow:0 0 22px 6px #edbb5a}
+#event{font:normal clamp(18px,4vw,21px)/1.25 Georgia,serif;color:var(--gold);margin:3px 0 16px}
+#go,.wide{width:100%;margin-top:18px}
+#intro{line-height:1.6}
+.ticket{position:relative;background:linear-gradient(111deg,#fff6df,#f3dfba);border-radius:12px;color:#19373f;box-shadow:0 9px 26px #010c15a6,inset 0 0 0 4px #f9eac9,inset 0 0 0 5px #d2b17a;padding:18px 19px 14px}
+.ticket header{font-size:11px;letter-spacing:.14em;font-weight:700;color:#87572c;padding-bottom:11px;border-bottom:1px dashed #9060228c;margin-bottom:12px}
+.ticket p{color:#38505b;font-size:16px;margin:9px 0 14px;text-wrap:balance}
+#tr{line-height:1.18;font-size:clamp(23px,5.5vw,29px);font-family:Georgia,serif}
+#listen{background:#103c46;color:#fff0cc;padding:9px 17px;border:0;min-height:42px}
+#ticketBody.refresh{animation:printText .42s ease-out}
+#fact{margin:15px 0;text-align:left}
+#fact h2{color:#ffd689;margin:7px 0 10px}
+#fact p{line-height:1.6;color:#d9e8ed}
+.row button{padding:12px 4px;font-size:15px}
+#tip{font-size:14px;margin:8px 0;color:var(--ice)}
+#badge{display:inline-block;letter-spacing:.1em;font-size:11px;color:#8ee9d3}
+#help{display:block;text-align:center;margin:6px auto}
+@keyframes printText{from{transform:translateY(6px);opacity:.35}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#boarding{position:absolute;bottom:16px;right:21px;transform:rotate(-7deg);border:2px solid #197261;color:#176555;box-shadow:inset 0 0 0 2px #f8ebcd,inset 0 0 0 3px #197261;border-radius:5px;padding:7px 11px;font:bold 11px Georgia;letter-spacing:.08em;animation:stamp .65s ease-out}
+@keyframes stamp{0%{transform:scale(1.8) rotate(-14deg);opacity:0}65%{transform:scale(.91) rotate(-7deg);opacity:1}}
+@media(max-width:350px){#boarding{letter-spacing:0;font-size:10px;padding:7px}#listen{padding:8px}}
+.views{display:flex;margin:10px 0 0;border-bottom:1px solid #ffdf8b38}
+.views button{flex:1;min-height:40px;border:0;border-radius:0;padding:6px 0;background:none;color:#a3c7cc;font-weight:500;font-size:14px}
+.views [aria-pressed=true]{color:#ffe4a4;box-shadow:inset 0 -2px #e9be71}
+#city{margin-top:10px}
+#city .lens{z-index:1;opacity:0;transition:opacity .92s ease}
+#city.street .lens{opacity:1}
+#city.walking #tower{left:40%;top:4%;width:20%;height:86%}
+#city.walking #tower:focus-visible{outline:2px solid #ffdf99}
+#walk.won #city{border-color:#ffdf94;box-shadow:0 0 24px #eaae493d,0 12px 26px #0004;transition:border-color 1.4s,box-shadow 1.4s}
+.arrival{display:flex;align-items:center;gap:13px}
+#seal{display:none;width:clamp(48px,14vw,62px);color:#ffdc92;flex:none;filter:drop-shadow(0 2px 5px #0007)}
+.won #seal{display:block;animation:mint .8s 1.88s both}
+.won .arrival{margin:12px 0 16px;justify-content:center}
+.won #count{color:#fae6b7;letter-spacing:.04em;font-size:13px}
+.won #count::after{content:' фраз'}
+.won .stats{margin:0!important;animation:land .64s .96s both}
+.won .steps{gap:3px}
+.won .steps i{height:4px}
+#walk.won #event{margin:3px 0 0;font-size:clamp(22px,5.9vw,30px);color:#ffe3a9;animation:land .74s 1.17s both}
+#tip:empty{margin:0}
+#walk.won .row{margin-top:14px;gap:6px}
+#walk.won .row button{font-size:clamp(13px,3.65vw,15px)}
+#walk.won #story{flex:1.5}
+@keyframes land{from{opacity:0;transform:translateY(6px)}}
+@keyframes mint{0%{opacity:0;transform:rotate(-15deg) scale(1.6)}55%{opacity:1;transform:rotate(3deg) scale(.95)}100%{transform:none}}
+#walk .stats{margin-bottom:9px}
+#walk #event{margin-bottom:10px}
+#walk .ticket{padding:14px 17px}
+#walk .ticket header{margin-bottom:9px;padding-bottom:9px}
+#walk .ticket p{margin:6px 0 9px}
+#walk #tip{font-size:13px}
+#city #tower:focus-visible{outline-offset:-3px}
+</style>
+<main>
+<header><a class="back" href="./index.html#speak">‹ Фразы</a><span class="tag">Путешествия · Турция</span></header>
+<h1>Стамбул на закате</h1>
+<p id="where">Золотой Рог · Набережная Каракёя</p>
+<section id="gate">
+<div class="scene s3 ready" id="mirror"><div class="art s3"></div><div class="lookingGlass"></div><button class="portal" aria-label="Войти через зеркало"></button></div>
+<div class="eyebrow">Предпросмотр · 12 фраз</div>
+<p id="intro">Коснись зеркала. От причала пойдём вверх по улочке Галаты к башне. На каждом шаге можно послушать фразу по-турецки.</p>
+<button id="go" class="primary">Войти в Стамбул ›</button>
+</section>
+<section hidden id="walk">
+<div class="views" role="group" aria-label="Выбери вид"><button id="foot" aria-pressed="true">К башне</button><button id="ferry" aria-pressed="false">С паромом</button><button id="water" aria-pressed="false">Без парома</button></div>
+<div class="scene" id="city"><canvas width="1200" height="600" aria-hidden="true"></canvas><button id="tower" hidden aria-label="Галатская башня"></button></div>
+<div id="script">
+<div class="arrival">
+<svg viewBox="0 0 80 80" id="seal" fill="none" stroke="currentColor" aria-hidden="true">
+ <defs><linearGradient id="metal" x2=".45" y2="1"><stop stop-color="#fff2bb"/><stop offset=".48" stop-color="#ce8d43"/><stop offset=".76" stop-color="#ffe097"/><stop offset="1" stop-color="#bf7e33"/></linearGradient></defs>
+ <circle cx="40" cy="40" r="38" stroke="url(#metal)" stroke-width="3" fill="#082834"/>
+ <circle cx="40" cy="40" r="34" stroke-width=".8"/>
+ <circle cx="40" cy="40" r="31" stroke-width="2" stroke-dasharray="1 15.23" stroke-linecap="round" transform="rotate(-1 40 40)"/>
+ <path d="M40 12v6m-11 14 11-14 11 14Zm-1 2h24v7H28zm2 9h20l2 17H28Zm-5 19h30" stroke="url(#metal)" stroke-width="1.4" stroke-linejoin="round"/>
+ <path d="M33 41v-5m5 5v-5m5 5v-5m5 5v-5m-8 6V22M36 60v-6a4 4 0 0 1 8 0v6M30 47h20"/>
+ <path fill="currentColor" stroke="none" d="m20 34 1.6 6 4 1.5-4 1.5-1.6 6-1.6-6-4-1.5 4-1.5Zm40 0 1.6 6 4 1.5-4 1.5-1.6 6-1.6-6-4-1.5 4-1.5Z"/>
+</svg>
+<div style="flex:1;min-width:0">
+<div class="stats"><div class="steps" id="steps"></div><span id="count"></span></div>
+<div id="event" role="status"></div>
+</div></div>
+<div class="ticket">
+<header><span lang="tr">İSTANBUL</span><span id="stamp"></span></header>
+<div id="ticketBody" aria-live="polite"><div id="tr" lang="tr"></div><p id="ru"></p></div>
+<button id="listen">▶ Послушать</button><span hidden id="boarding" lang="tr">1 ✦ KADIKÖY</span>
+</div>
+<p id="tip"></p>
+<div class="row"><button id="back">Назад</button><button id="auto">Автопоказ</button><button class="primary" id="next">Дальше ›</button><button id="replay" hidden>Ещё салют</button><button id="story" hidden class="primary">История башни</button></div>
+<button class="bare" hidden id="help">Подсказка</button>
+</div>
+<div hidden id="fact">
+<span id="badge">İSTANBUL　✦　01</span>
+<h2>Galata Kulesi</h2>
+<p>Ты нашла Галатскую башню! Генуэзцы построили её в 1348 году. С кругового балкона на восьмом этаже видны и Золотой Рог, и Босфор.</p>
+<div class="row"><button id="name">▶ Послушать название</button><button class="primary" id="again">Сначала</button></div>
+</div>
+</section>
+</main>
+<script src="../../../courses.js"></script>
+<script src="harbour.js"></script>
+<script src="galata-walk.js"></script>
+<script src="istanbul.js"></script>
+<script>
+if(location.origin==="http://127.0.0.1:8361" && "serviceWorker" in navigator)
+ navigator.serviceWorker.register("../preview-worker.js").catch(()=>{});
+</script>
+</html>

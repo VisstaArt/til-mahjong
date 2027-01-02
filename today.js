@@ -239,6 +239,7 @@ async function openToday() {
   root.innerHTML =
     `<div class="today-card">` +
     `<div class="today-head"><span>📅 Занятие на сегодня</span><span class="today-level">A1</span></div>` +
+    `<div class="today-placement"><b>LingQuest · Каникулы в Стамбуле</b><span>Игры со словами, фразами и грамматикой. Для приключений нужен интернет.</span><div class="today-placement-btns"><button type="button" id="trip-games-btn">Выбрать игру</button><button type="button" id="trip-btn">Пробный маршрут · 12 дней</button></div></div>` +
     `<div class="today-placement"><b>LingQuest · Кофе по пути на работу</b><span>12 шагов от первых слов до разговора с бариста. Выбери 30 или 60 минут. Прогресс сохраняется в этом браузере.</span><div class="today-placement-btns"><button type="button" id="coffee-day-btn">Открыть карту занятия →</button></div></div>` +
     (placed
       ? ""
@@ -281,6 +282,8 @@ async function openToday() {
       startDayWords(stage, b.dataset.game);
     })
   );
+  root.querySelector("#trip-games-btn").onclick = () => location.assign("adventure/cabinet/#free");
+  root.querySelector("#trip-btn").onclick = () => location.assign("adventure/cabinet/#atlas");
   root.querySelector("#coffee-day-btn").onclick = () => location.assign("adventure/islands/index.html?day=1");
   root.querySelectorAll("button[data-step]").forEach((b) => {
     const step = steps.find((s) => s.id === b.dataset.step);

@@ -5,7 +5,7 @@
 // Подсказка к слову — картинка, если она есть, цвет, цифра или русский перевод
 // (как лицевая сторона плитки маджонга). Классический <script> после script.js.
 
-const WG_BEST_KEY = "mahjong-wordgames-best";
+const WG_BEST_KEY = activeCourse.key("mahjong-wordgames-best");
 let wg = null; // текущая игра: {id, token, score, ...}
 let wgToken = 0;
 let wgRaf = 0;
@@ -19,12 +19,12 @@ const WORD_GAMES = [
 
 // --- общее ---
 function wgUpper(s) {
-  return s.toLocaleUpperCase("tr").replace(/Â/g, "A").replace(/Î/g, "İ").replace(/Û/g, "U");
+  return activeCourse.upper(s);
 }
-// Одно слово только из турецких букв — для сетки и кроссворда.
+// Одно слово из букв текущего курса — для сетки и кроссворда.
 function wgLetters(w, min, max) {
   const s = wgUpper(w.tr);
-  return /^[A-ZÇĞIİÖŞÜ]+$/.test(s) && s.length >= min && s.length <= max ? s : null;
+  return activeCourse.alphabet.test(s) && s.length >= min && s.length <= max ? s : null;
 }
 // n разных слов: чем хуже выучено, тем вероятнее (взвешенная случайная выборка).
 function wgPick(n, filter = () => true) {
@@ -69,7 +69,7 @@ function wgSay(text, rate = 0.85, unavailable = () => {}) {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     const voice = getSelectedVoice();
-    u.lang = voice?.lang || "tr-TR";
+    u.lang = voice?.lang || activeCourse.locale;
     if (voice) u.voice = voice;
     u.rate = rate;
     u.onerror = () => { if (id === wgVoiceId) unavailable(); };
@@ -124,6 +124,31 @@ function wgTime(sec) {
   return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
 }
 
+// Every round reuses the four paintings from the offline menu.
+function wgSpark(anchor, finish = false) {
+  if (!anchor?.animate || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  const box = anchor.getBoundingClientRect();
+  const count = finish ? 24 : 9;
+  for (let i=0; i<count; i++) {
+    const dot = document.createElement("i");
+    dot.className = "wg-glint";
+    const angle = i * 2.4, range = (finish ? 105 : 44) * (.55 + .65 * Math.random());
+    const x = box.left + box.width/2, y = box.top + box.height/2;
+    dot.style.left=x+"px"; dot.style.top=y+"px";
+    document.getElementById("screen-word-game").append(dot);
+    const fly = dot.animate([
+      {opacity:0, transform:"scale(.15)"},
+      {opacity:1, offset:.28},
+      {opacity:0, transform:"translate("+Math.cos(angle)*range+"px,"+(Math.sin(angle)*range-18)+"px) rotate(135deg) scale(.25)"}
+    ], {duration:finish?1250:680, easing:"ease-out",delay:i*10});
+    fly.onfinish=fly.oncancel=()=>dot.remove();
+  }
+}
+function wgVolume() {
+  const b=document.getElementById("wg-mute-btn");
+  b.setAttribute("aria-label",muted?"Включить звук":"Выключить звук");
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path d="'+(muted?"M16 9l6 6m0-6-6 6":"M16 8q4 4 0 8m3-11q7 7 0 14")+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+}
 function wgOpen(id) {
   cancelAnimationFrame(wgRaf);
   clearInterval(wg && wg.timer);
@@ -131,13 +156,18 @@ function wgOpen(id) {
   wgToken++;
   wgVoiceId++;
   wg = { id, review: new Map(), token: wgToken, score: 0, combo: 0, bestCombo: 0 };
-  document.getElementById("wg-title").textContent = `${game.emoji} ${game.title}`;
+  const screen=document.getElementById("screen-word-game");
+  screen.dataset.game=id;
+  screen.style.setProperty("--advance","0%");
+  document.getElementById("wg-title").textContent=game.title;
+  screen.querySelector(".stat .label").textContent="LingQuest";
+  document.getElementById("wg-lives").removeAttribute("aria-label");
   document.getElementById("wg-overlay").classList.add("hidden");
   document.getElementById("wg-main").innerHTML = "";
   document.getElementById("wg-main").className = `wg-main wg-${id}`;
   document.getElementById("wg-lives").innerHTML = "";
   document.getElementById("wg-hint-btn").classList.add("hidden");
-  document.getElementById("wg-mute-btn").textContent = muted ? "🔇" : "🔊";
+  wgVolume();
   setScreen("word-game");
   return wg;
 }
@@ -148,14 +178,19 @@ function wgStat(label, value) {
 function wgProgress(label, value) {
   document.getElementById("wg-progress-label").textContent = label;
   document.getElementById("wg-progress").textContent = value;
+  const [now,goal]=String(value).split("/").map(Number);
+  if(goal)document.getElementById("screen-word-game").style.setProperty("--advance",(100*now/goal)+"%");
 }
 function wgLives(n, max) {
-  document.getElementById("wg-lives").innerHTML = "❤️".repeat(Math.max(0, n)) + '<span class="dim">🤍</span>'.repeat(Math.max(0, max - n));
+  const lives=document.getElementById("wg-lives");
+  lives.setAttribute("aria-label","Осталось попыток "+n+" из "+max);
+  lives.innerHTML=Array.from({length:max},(_,i)=>'<i class="'+(i<n?'gem':i===n?'spent':'')+'"></i>').join("");
+
 }
 function wgHintButton(count, onUse) {
   const btn = document.getElementById("wg-hint-btn");
   btn.classList.remove("hidden");
-  btn.textContent = `💡 ${count}`;
+  btn.textContent = "Подсказка · "+count;
   btn.disabled = count <= 0;
   btn.onclick = onUse;
 }
@@ -166,7 +201,8 @@ function wgFinish({ emoji, title, text, extra = "", counts = true }) {
   // Раунд сыгран — шаг «Слова темы» в «Занятии дня» готов (если игра шла оттуда).
   if (counts && typeof dayBlockDone === "function") dayBlockDone("words");
   const ov = document.getElementById("wg-overlay");
-  document.getElementById("wg-card-emoji").textContent = emoji;
+  ov.dataset.outcome=wg.lives===0?"lost":!counts?"empty":"won";
+  document.getElementById("wg-card-emoji").textContent="";
   document.getElementById("wg-card-title").textContent = title;
   document.getElementById("wg-card-text").textContent = text;
   document.getElementById("wg-card-extra").innerHTML = extra;
@@ -174,6 +210,7 @@ function wgFinish({ emoji, title, text, extra = "", counts = true }) {
   document.getElementById("wg-again-btn").onclick = () => startWordGame(id);
   ov.classList.remove("hidden");
   wg.over = true;
+  if(ov.dataset.outcome==="won")wgSpark(document.getElementById("wg-card-emoji"),true);
 }
 function wgNotEnough(game) {
   wgOpen(game.id);
@@ -318,7 +355,7 @@ function rainRound(g) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "rain-drop";
-    b.lang = "tr";
+    b.lang = activeCourse.id;
     b.textContent = w.tr;
     b.onclick = () => rainAnswer(g, w);
     g.wave.appendChild(b);
@@ -379,6 +416,7 @@ function rainAnswer(g, choice) {
   }
   if (ok) {
     g.caught++;
+    wgSpark(g.buttons.find(o=>o.w===g.target)?.b);
     const points = 10 * (1 + Math.floor(g.combo / 3));
     g.score += points;
     wgStat("Счёт", g.score);
@@ -417,6 +455,7 @@ document.addEventListener("visibilitychange", () => {
 function rainEnd(g, won) {
   const best = wgSaveBest("rain", g.score);
   wgFinish({
+    counts: won,
     emoji: won ? "🌈" : "☔",
     title: won ? "Ливень пережит!" : "Три промаха — раунд окончен",
     text: `Поймано ${g.caught} из ${RAIN_TARGETS}. Счёт: ${g.score}${best ? " — новый рекорд" : ` (рекорд ${wgBest("rain")})`}. Лучшая серия: 🔥 ${wg.bestCombo}.`,
@@ -436,7 +475,7 @@ const SEARCH_DIRS = [
   [1, 1],
   [-1, 1],
 ];
-const TR_FILL = "AAAAEEEEİİİLLLRRRNNNKKMMUUTTSSDDYYOOBBIIÜŞÇGHZPCVFĞÖ";
+const GRID_LETTERS = activeCourse.grid;
 
 function startSearch() {
   const game = WORD_GAMES[1];
@@ -463,7 +502,7 @@ function startSearch() {
   }
   if (placed.length < 4) return wgNotEnough(game);
   for (let r = 0; r < SEARCH_SIZE; r++)
-    for (let c = 0; c < SEARCH_SIZE; c++) if (!grid[r][c]) grid[r][c] = TR_FILL[Math.floor(Math.random() * TR_FILL.length)];
+    for (let c = 0; c < SEARCH_SIZE; c++) if (!grid[r][c]) grid[r][c] = GRID_LETTERS[Math.floor(Math.random() * GRID_LETTERS.length)];
 
   const g = wgOpen("search");
   Object.assign(g, { grid, placed, sec: 0, hints: 2, hinted: new Set() });
@@ -583,6 +622,7 @@ function searchCheck(g, path) {
     return path.length < 2;
   } // короткий тап — не ошибка
   p.found = true;
+  wgSpark(p.chip);
   g.status.textContent = "✓ " + p.w.tr + " — " + p.w.ru;
   p.chip.classList.remove("hint");
   p.cells.forEach((rc) => document.querySelector(`.search-cell[data-rc="${rc}"]`).classList.add("found", `c${p.color}`));
@@ -627,7 +667,7 @@ function searchHint(g) {
 // Слово вписано целиком — проверяется сразу: зелёное — верно, красное — ещё раз.
 // =====================================================================
 const CROSS_MAX = 7;
-const CROSS_KEYS = ["ERTYUIOPĞÜ", "ASDFGHJKLŞİ", "ZCVBNMÖÇ⌫"];
+const CROSS_KEYS = activeCourse.keyboard;
 
 function buildCrossword(items) {
   const cells = new Map(); // "r,c" → {ch, across, down}
@@ -888,6 +928,7 @@ function crossCheck(g, p) {
   if (!p.cells.every((k) => g.locked.has(k) || g.entry.get(k))) return;
   const typed = p.cells.map((k) => (g.locked.has(k) ? g.grid.get(k) : g.entry.get(k))).join("");
   if (typed === p.s) {
+    wgSpark(document.querySelector('.cross-cell.cursor'));
     p.cells.forEach((k) => {
       g.locked.add(k);
       g.entry.set(k, g.grid.get(k));
@@ -967,6 +1008,7 @@ function startListenGame() {
   Object.assign(g, { words, all, idx: 0, lives: LISTEN_LIVES, right: 0 });
   const main = document.getElementById("wg-main");
   main.innerHTML = `
+    <div class="soundWaves" aria-hidden="true">${'<i></i>'.repeat(24)}</div>
     <div class="listen-controls">
       <button type="button" class="listen-play">▶ Повторить</button>
       <button type="button" class="listen-slow">Медленнее</button>
@@ -1002,6 +1044,8 @@ function listenReveal(g) {
 }
 function listenSpeak(g, rate) {
   clearTimeout(g.advance);
+  const waves=document.querySelector(".soundWaves");
+  if(waves){waves.classList.remove("ring");void waves.offsetWidth;waves.classList.add("ring")}
   const idx = g.idx;
   wgSay(g.target.tr, rate, () => {
     if (wgAlive(g.token) && g.idx === idx && !g.over) listenReveal(g);
@@ -1049,7 +1093,7 @@ function listenAnswer(g, w, btn) {
   const right = [...document.querySelectorAll(".listen-option")].find((b) => b.querySelector(".wg-ru").textContent === g.target.ru);
   if (right) right.classList.add("correct");
   g.show.disabled = true;
-  g.status.textContent = (ok ? "✓ " : "Верно · ") + g.target.tr + " — " + g.target.ru;
+  g.status.textContent = (ok ? "✓ " : "Правильный ответ · ") + g.target.tr + " — " + g.target.ru;
   g.next.hidden = false;
   g.next.textContent = g.idx === g.words.length || (!ok && g.lives === 1) ? "Итог →" : "Дальше →";
   document.querySelectorAll(".listen-option").forEach(b => b.disabled = true);
@@ -1057,11 +1101,12 @@ function listenAnswer(g, w, btn) {
     g.answered = true;
     wgCombo(true);
     g.right++;
+    wgSpark(btn);
     const fast = performance.now() - g.started < 3000;
     g.score += 10 + (fast ? 5 : 0) + Math.floor(wg.combo / 3) * 5;
     wgStat("Счёт", g.score);
     wgRecord(g, g.target, true);
-    g.advance = setTimeout(() => wgAlive(g.token) && !document.hidden && listenNext(g), 1750);
+    g.advance = setTimeout(() => wgAlive(g.token) && !document.hidden && listenNext(g), 2700);
   } else {
     g.answered = true;
     btn.classList.add("wrong");
@@ -1076,6 +1121,7 @@ function listenAnswer(g, w, btn) {
 function listenEnd(g) {
   const best = wgSaveBest("listen", g.score);
   wgFinish({
+    counts: g.lives > 0,
     emoji: g.lives > 0 ? "👂" : "🙉",
     title: g.lives > 0 ? "Раунд пройден!" : "Три ошибки — раунд окончен",
     text: `Правильных ответов — ${g.right} из ${g.idx}. Счёт: ${g.score}${best ? " — новый рекорд" : ""}. Лучшая серия: 🔥 ${wg.bestCombo}.`,
@@ -1119,7 +1165,7 @@ function initWordGames() {
   document.getElementById("wg-exit-btn").addEventListener("click", wgBack);
   document.getElementById("wg-mute-btn").addEventListener("click", () => {
     muted = !muted;
-    document.getElementById("wg-mute-btn").textContent = muted ? "🔇" : "🔊";
+    wgVolume();
     document.getElementById("mute-btn").textContent = muted ? "🔇" : "🔊";
     wgVoiceId++;
     if (muted && "speechSynthesis" in window) speechSynthesis.cancel();

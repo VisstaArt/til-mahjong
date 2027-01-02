@@ -264,6 +264,7 @@ function leyla(s,ms,deep,rng=Math.random){
  return move
 }
 
+const outing=typeof window!=='undefined'&&window.frameElement?.hasAttribute('data-expedition')&&window.parent.LingQuestVisit;
 const lessons=[
  {name:'Кто что делает?',nouns:'Baba/Папа|Kız/Девочка|Dede/Дедушка|Çocuk/Ребёнок|Anne/Мама|Oğlan/Мальчик|Abla/Старшая сестра|Abi/Старший брат',
  verbs:'yazıyor/пишет|gülüyor/смеётся|yürüyor/идёт пешком|uyuyor/спит|okuyor/читает|koşuyor/бежит|yüzüyor/плывёт|konuşuyor/говорит'},
@@ -272,6 +273,15 @@ const lessons=[
  {name:'Планы на день',nouns:'Okula/в школу|Eve/домой|Parka/в парк|Markete/в магазин|Sahile/на берег|Otele/в отель|Ofise/в офис|Bahçeye/в сад',
  verbs:'gidiyorum/иду|geliyorum/прихожу|dönüyorum/возвращаюсь|koşuyorum/бегу|yürüyorum/иду пешком|gidiyoruz/идём|geliyoruz/приходим|dönüyoruz/возвращаемся',place:true}
 ];
+if(outing){
+ const d=outing.material.day;
+ const sets=[
+ 'Kahveyi/кофе|Çayı/чай|Simidi/симит|Peyniri/сыр|Sütü/молоко|Ekmeği/хлеб|Şekeri/сахар|Suyu/воду',
+ 'Elmayı/яблоко|Armudu/грушу|Çileği/клубнику|Kirazı/черешню|Üzümü/виноград|Limonu/лимон|Meyveyi/фрукт|Keki/кекс',
+ 'Vapuru/пароход|İskeleyi/пристань|Bileti/билет|Taksiyi/такси|Gemiyi/корабль|Gişeyi/кассу|Kartı/карту|Martıyı/чайку'
+ ];
+ lessons.splice(0,lessons.length,{name:outing.material.title,nouns:sets[d<6?0:d<8?1:2],verbs:'arıyorum/ищу|görüyorum/вижу|buluyorum/нахожу|seçiyorum/выбираю|soruyorum/спрашиваю про|bekliyorum/жду|gösteriyorum/показываю|istiyorum/хочу',object:true})
+}
 for(const l of lessons)for(const k of ['nouns','verbs'])l[k]=l[k].split('|').map(w=>w.split('/'));
 // The engine uses white's perspective. Rotate squares, keeping words upright.
 const viewSquare=cell=>63-cell;
@@ -333,10 +343,11 @@ const $=id=>document.getElementById(id),grid=$('board'),tiles=[],key='til.galata
 let s=start(),topic=0,historyList=[],deep=false,goals=[],idx=0,moves=[],result='',selected=-1,busy=false,marker=-1,bad=false,help=0,message='',lastMove=null,drag=null,utterance;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function save(){
- if(busy)return;
+ if(busy||window.frameElement?.hasAttribute('data-expedition'))return;
  try{localStorage.setItem(key,JSON.stringify({s,topic,historyList,deep,goals,idx,lastMove}))}catch{}
 }
 function restore(){
+ if(window.frameElement?.hasAttribute('data-expedition'))return false;
  try{
   const d=JSON.parse(localStorage.getItem(key));
   if(d?.s?.b?.length===64&&lessons[d.topic]&&Array.isArray(d.historyList)&&d.goals instanceof Array){
@@ -383,7 +394,9 @@ function axes(){
 function refresh(){
  const z=goals[idx],last=historyList.at(-1),check=inCheck(s),q=phrase(topic,z??0);
  const king=s.b.indexOf(s.turn*K),locked=busy||!!result;
- $('taskTitle').textContent=result?'Партия окончена':busy?'Ваш перевод':'Ход '+(historyList.length+1)+' · Вариант '+(idx+1)+' из '+goals.length;
+ const reached=outing&&(historyList.length>=12||result==='Мат. Вы выиграли!');
+ if(reached&&!busy&&result!=='Мат. Лейла выиграла')outing.win();
+ $('taskTitle').textContent=outing&&!result?('Задание · '+Math.min(historyList.length,12)+' / 12 ходов'+(reached?' · Можно доиграть':'')):result?'Партия окончена':busy?'Ваш перевод':'Ход '+(historyList.length+1)+' · Вариант '+(idx+1)+' из '+goals.length;
  $('question').textContent=result||(busy?q.tr:q.ru);
  $('question').lang=busy?'tr':'ru';
  $('turn').textContent=result?'Итог':busy?'Ход Лейлы…':(check?'Шах! ':'')+(selected>=0?pieceNames[Math.abs(s.b[selected])]+' · чёрные':'Ваш ход · чёрные');
@@ -393,6 +406,7 @@ function refresh(){
  $('undo').disabled=busy||!last;
  $('prev').disabled=$('next').disabled=locked||goals.length<2;
  $('new').disabled=$('rules').disabled=$('showGuide').disabled=$('lesson').disabled=busy;
+ if(outing)$('lesson').hidden=true;
  $('hint').disabled=$('voice').disabled=locked;
  $('hint').textContent=help===1?'Клетка':help===2?'Фигура':'Подсказка';
  for(const name of ['verbs','nouns'])Array.from($(name).children).forEach((el,i)=>el.classList.toggle('lit',marker>=0&&(name==='verbs'?viewSquare(marker)%8:viewSquare(marker)>>3)===i));

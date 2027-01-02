@@ -1,0 +1,248 @@
+main:has(.cityAtlas){padding-top:13px}
+.cityAtlas{--parchment:#fff3da;--amber:#ffde9e;color:var(--parchment);line-height:1.4}
+.cityTop,.cityBrowse,.cityLocation,.cityMeter,.cityAction,.cityMemory{display:flex;align-items:center;justify-content:space-between;gap:13px}
+.cityTop{margin:0 0 13px}
+.cityDay,.cityStatus{font:650 11px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.cityAtlas .cityTop h1{font:normal clamp(32px,4vw,43px)/1.08 Georgia,serif;margin:2px 0 0}
+.atlasSwitch,.cityBrowse button{min-height:44px;border-radius:24px;color:var(--amber);background:#0d2c36;border:1px solid #f3c77a73;padding:8px 16px;font-size:14px}
+.cityLayout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);align-items:center;gap:clamp(22px,4vw,46px)}
+.cityScene{width:100%;aspect-ratio:1122/1402;position:relative;isolation:isolate;container-type:inline-size;border-radius:22px;overflow:hidden;background:#0b3846 url(istanbul.webp) center/100% 100%;box-shadow:0 12px 32px #0006}
+.cityScene:before,.cityScene:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit}
+.cityScene:before{background:linear-gradient(180deg,#051e3022,#05162035 85%,#02172399)}
+.cityScene:after{box-shadow:inset 0 0 0 1px #ffe09098,inset 0 0 25px #06182873}
+.cityShine{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none;background:radial-gradient(circle at 5% 0,#ffbc48a1,transparent 23%),radial-gradient(ellipse 8% 16% at 37% 36%,#ffdf7caa,transparent),radial-gradient(ellipse 12% 5% at 46% 88%,#ffb54566,transparent);animation:bayGlow 3.6s ease-in-out infinite alternate}
+@keyframes bayGlow{0%{opacity:.3}100%{opacity:1}}
+.cityScene .cityRoad{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;stroke-width:10;stroke-linecap:round;fill:none}
+.cityShadow{stroke:#062337be;stroke-width:20}
+.cityGold{stroke:#ffe18e;filter:drop-shadow(0 0 5px #ee9d2b)}
+.cityComet{filter:drop-shadow(0 0 18px #fff384)}
+.cityFog{stroke:#fff5cf;stroke-dasharray:1 30}
+.cityRoad .newTrack{stroke-dasharray:1;animation:goldRoute 1.15s linear both}
+@keyframes goldRoute{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.cityScene .cityStop{position:absolute;display:grid;place-items:center;width:max(44px,14%);min-height:44px;aspect-ratio:1;translate:-50% -50%;background:none;padding:0;overflow:visible;color:var(--amber);border-radius:50%;z-index:1}
+.cityJewel{box-sizing:border-box;display:grid;place-items:center;position:relative;width:86%;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 30% 80%,#236975,#072230 78%);box-shadow:0 3px 8px #001b23b3,inset 0 0 0 2px #052531,0 0 0 1px #71432c;border:2px solid #ffd284;transition:transform .25s}
+.cityJewel:before,.cityJewel:after{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none}
+.cityJewel:before{border:1px solid transparent}
+.cityStop[aria-pressed=true] .cityJewel:before{border-color:#fffae0;box-shadow:0 0 9px #ffdd7c}
+.cityStop:focus-visible{outline:3px solid white}
+.cityStop:hover .cityJewel{transform:scale(1.09)}
+.cityStop .cityJewel b{position:absolute;right:-12%;bottom:-8%;width:max(16px,42%);aspect-ratio:1;display:grid;place-items:center;font:800 clamp(11px,3cqi,16px) Arial,sans-serif;line-height:1;border-radius:50%;background:#102934;color:#ffe6ae;box-shadow:0 1px 4px #001822a6;border:1px solid #ffdfa5}
+.cityJewel b svg{width:78%;height:78%;stroke-width:2.3}
+.cityStop.visited b{background:#a5ffda;color:#073535;border-color:#1a594e}
+.cityStop.ahead .cityJewel{border-color:#c6cabb;background:#143342ed}
+.cityStop.ahead .cityIcon,.cityStop.ahead .cityTalk{filter:grayscale(.75) brightness(.9)}
+.cityScene .cityStop.focal{z-index:2}
+.focal .cityJewel{width:94%;border-color:#ffedaa;background:radial-gradient(ellipse at 32% 25%,#17888a,#052637 80%);box-shadow:0 0 0 2px #96681d,0 0 16px 5px #ffcd5aab,inset 0 0 0 2px #03323b}
+.focal .cityJewel:after{animation:cityPulse 2.5s ease-out infinite;border:2px solid #fff4b4}
+@keyframes cityPulse{0%{scale:.85;opacity:1}100%{scale:1.55;opacity:0}}
+.cityStop .hereSign,.district,.cityMeter{position:absolute;white-space:nowrap;pointer-events:none}
+.cityStop .hereSign{bottom:112%;left:50%;translate:-50%;border-radius:12px;box-shadow:0 2px 9px #00141999;padding:4px 9px;background:linear-gradient(#fff5c9,#f8c66a);color:#16262b;font:700 clamp(11px,3.1cqi,15px) -apple-system,BlinkMacSystemFont,sans-serif}
+.hereSign:after{content:"";position:absolute;left:50%;translate:-50%;bottom:-5px;border:6px solid transparent;border-top-color:#f8c66a;border-bottom:none}
+.cityStop:first-of-type .hereSign{left:73%}
+.cityIcon,.cityTalk{display:block;flex:none;aspect-ratio:1}
+.cityJewel .cityIcon,.cityJewel .cityTalk{width:82%;height:auto;filter:drop-shadow(0 1px 2px #00192488)}
+.cityTalk{stroke:#ebac50;stroke-width:2.2}
+.citySprite{background:url(city-pins.webp) no-repeat;background-size:302% 302%}
+.district{translate:-50% -50%;font:italic 4.35cqi/1 Georgia,serif;color:#fff8d9;text-shadow:0 1px 2px #000,0 0 4px #000,0 0 9px #042135,0 0 15px #042135}
+.cityMeter{bottom:3%;left:5%;right:5%;text-shadow:0 2px 4px #00141d;font-size:14px;font-weight:600}
+.cityMeter strong{font-size:15px;color:#ffdfaa}
+.cityLocation{display:block}
+.cityLocation h2{font:normal clamp(25px,3.5vw,34px)/1.12 Georgia,serif;margin:6px 0 11px;letter-spacing:-.02em;text-wrap:balance}
+.cityStatus{display:inline-block;font-size:11px;letter-spacing:.1em;background:#24474f70;padding:4px 9px;border-radius:8px}
+.cityStatus.current{background:#77532166;color:#ffda8b}.cityStatus.visited{color:#94efc8}.cityStatus.ahead{color:#c0dadd}
+.cityStory{color:#e3ebeb;line-height:1.48;margin:10px 0 14px;text-wrap:pretty;font-size:16px}
+.cityAction{width:100%;min-height:48px;background:linear-gradient(165deg,#fff1be,#e5b45f);color:#0b2833;font-weight:680;border-radius:14px;padding:11px 9px;justify-content:center;box-shadow:inset 0 -2px #80521d40}
+.cityAction span{font-size:20px;line-height:1}
+.cityMemory{justify-content:flex-start;border-block:1px solid #fed98540;margin:19px 0 11px;padding:15px 0;gap:14px}
+.cityMemory .cityIcon,.cityMemory .cityTalk{width:62px;height:62px}
+.cityMemory [lang]{font:normal 22px/1.12 Georgia,serif;color:#ffda92;margin-bottom:4px}
+.cityMemory span,.cityNote,.cityBrowse{color:#c9dadd;font-size:14px}
+.cityNote{font-size:13px}
+.cityBrowse{margin-top:12px}
+.cityBrowse button{width:44px;padding:0;font-size:24px}
+.cityBrowse button:disabled{opacity:.4}
+dialog.cityModal{width:min(94%,560px);padding:12px 16px 24px}
+.cityModal .modalhead h2{font-size:19px}
+.cityModal .cityLayout{display:block}
+.cityModal .cityTop{display:none}
+.cityModal .cityScene{max-width:min(100%,39svh);margin:auto}
+.cityModal .cityJournal{margin-top:14px}
+@media(max-width:735px){
+ main:has(.cityAtlas){max-width:475px}
+ .cityTop{margin-bottom:10px}
+ .cityTop h1{font-size:30px}
+ .cityLayout{display:block}
+ .cityScene{max-width:clamp(280px,41svh,460px);margin:auto}
+ .cityJournal{margin-top:15px}
+ .cityLocation h2{margin:5px 0 8px;font-size:25px}
+ .cityStory{font-size:15px;margin:8px 0 12px}
+ .cityJournal{position:relative}
+ .cityJournal .cityLocation{display:contents}
+ .cityJournal{display:flex;flex-flow:column;align-items:flex-start}
+ .cityJournal .cityDay{max-width:calc(100% - 108px);order:-2;letter-spacing:.08em}
+ .cityJournal .cityStatus{position:absolute;right:0;top:-4px;font-size:10px;letter-spacing:.04em}
+ .cityLocation h2{margin-bottom:0}
+ .cityMemory,.cityBrowse{width:100%}
+ .cityAction{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.cityAtlas *,.cityAtlas *:after{animation:none!important;transition:none!important}}
+.cityModes{display:flex;background:#00131d99;border:1px solid #b6d6cc35;padding:3px;border-radius:17px;gap:3px;margin-bottom:14px}
+.cityModes button{flex:1;font-weight:600;font-size:15px;min-height:42px;border-radius:14px;color:#d8e5e2}
+.cityModes button[aria-pressed=true]{background:linear-gradient(170deg,#ffefbf,#e9b765);color:#0d2528}
+.panFrame{isolation:isolate;position:relative;cursor:grab;width:100%;height:clamp(330px,57svh,630px);overflow:hidden;border-radius:22px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#0e3038;box-shadow:0 8px 25px #0019237d}
+.panFrame:active{cursor:grabbing}
+.panFrame:after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 1px 1px #ffe6a791,inset 0 -35px 54px -9px #0115229c;z-index:2}
+.townImage{position:absolute;inset:0 auto auto 0;width:1536px;height:1024px;background:url(old-town.webp) center/cover;transform-origin:0 0;pointer-events:none;will-change:transform}
+.townLabels .monument{position:absolute;top:0;left:0;display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0;color:#fff2cd}
+.monument span,.monument i{background:#041e2ef2;box-shadow:0 3px 9px #00132280;border:1px solid #ffe8b5a3;white-space:nowrap}
+.monument span{position:absolute;left:calc(50% + 5px);display:block;padding:5px 10px 5px 16px;border-radius:0 18px 18px 0;font:600 12px/17px -apple-system,BlinkMacSystemFont,sans-serif}
+.monument i{display:grid;position:relative;z-index:1;place-items:center;flex:none;width:32px;height:32px;font:650 14px/1 -apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums;border-radius:50%;color:#ffe2a4}
+.monument.visited i{color:#acffe1;background:#033d3c}
+.monument.current span,.monument.current i{background:linear-gradient(#fff3c3,#e9b655);color:#122936}
+.monument.current i{border-color:#fff6cb;box-shadow:0 0 0 2px #845128,0 0 14px 5px #ffc45899}
+.monument.current i:before{content:'';position:absolute;inset:-6px;border:1px solid #fffab1;border-radius:50%;animation:cityPulse 2s ease-out infinite}
+.monument.inspected{z-index:2}
+.monument.inspected span,.monument:hover span{border-color:#fff9dd;box-shadow:0 0 10px #ffc95a}
+.monument.miniPin span{display:none}
+.monument.miniPin i{width:27px;height:27px;font-size:13px}
+.monument>*{pointer-events:none}
+.cityLocal{color:#e4bf7a;font:italic 19px/1.3 Georgia,serif;margin:5px 0}
+.cityModal .cityLayout .panFrame{height:42svh}
+@media(min-width:736px){
+ main:has(.largeTown){width:min(94%,1100px)}
+ .cityLayout.largeTown{grid-template-columns:minmax(0,1.8fr) minmax(264px,1fr);gap:26px}
+ .cityAtlas:not(.cityModal *) .cityModes{max-width:338px;margin:0 auto 14px}
+ .cityModal .cityModes{margin:0 0 10px}
+}
+@media(max-width:735px){
+ .cityAtlas .cityTop{margin-bottom:6px}
+ .cityAtlas .cityModes{margin-bottom:9px}
+ .cityLayout .panFrame{height:clamp(305px,40svh,444px)}
+ .largeTown .cityStory{margin-top:0;font-size:14px}
+ .largeTown .cityLocal{font-size:17px;margin:3px 0}
+ .cityAtlas .cityScene{max-width:clamp(255px,35svh,428px)}
+}
+
+.panFrame{overflow:clip}
+.cityModes button{transition:none}
+.townLabels .monument{transition:opacity .18s}
+.cityAtlas .cityStage{min-width:0}
+@media(min-width:736px){
+ .cityLayout:not(.largeTown) .cityScene{max-width:clamp(300px,calc(80svh - 198px),510px);margin:auto}
+}
+@media(max-width:735px){
+ .cityAtlas .cityScene{max-width:clamp(230px,calc(80svh - 388px),390px)}
+ .cityAtlas .cityJournal{margin-top:11px}
+}
+.panFrame{border-radius:20px 20px 0 0;background:radial-gradient(ellipse,#345650,#02151d 82%)}
+.panFrame:after{box-shadow:inset 0 0 1px 1px #fbda8882,inset 0 0 14px #00141c4a}
+.panFrame:before{content:"";position:absolute;inset:-12px;z-index:-1;background:linear-gradient(#051923b8,#051923ba),url(old-town.webp) center/cover;filter:blur(10px)}
+.townThread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.townThread path{vector-effect:non-scaling-stroke}
+.threadBase{stroke:#10222ddb;stroke-width:4.4}
+.thread{stroke:#ffe39c;stroke-width:2.35}
+.upNext .thread,.remaining .thread{stroke:#fffae0;stroke-width:2;stroke-dasharray:3.5 5.5}
+.upNext .thread{stroke:#ffde85;animation:trailDirection 1.8s linear infinite}
+@keyframes trailDirection{to{stroke-dashoffset:-18}}
+.wholeCity .threadBase,.finePins .threadBase{stroke-width:3.8}
+.wholeCity .thread,.finePins .thread{stroke-width:2}
+.monument.labelLeft span{left:auto;right:calc(50% + 5px);padding:5px 16px 5px 10px;border-radius:18px 0 0 18px}
+.monument.visited i{color:#fff6cb;background:linear-gradient(#126c62,#093a3f);border-color:#fbe8aa}
+.monument.visited i:after{content:"✓";position:absolute;right:-5px;top:-5px;display:grid;place-items:center;width:13px;height:13px;border-radius:50%;background:#a6f4d3;color:#042d35;font:800 10px/1 sans-serif;border:1px solid #0a3b3d}
+.monument.ahead i{color:#f8f4e8;border-color:#eee6cbbb}
+.monument.inspected:not(.current) i{outline:2px solid #ffffdc;outline-offset:2px}
+.monument.current.miniPin i{width:32px;height:32px}
+.finePins .monument{min-width:0;min-height:0;width:34px;height:34px}
+.finePins .monument.miniPin i{font-size:12px;width:24px;height:24px}
+.finePins .monument.current i{width:28px;height:28px;font-size:14px}
+.finePins .monument.visited i:after{width:11px;height:11px;font-size:9px}
+.routeTools{display:flex;align-items:center;justify-content:space-between;gap:3px;border-radius:0 0 18px 18px;background:#0a2a33;border:1px solid #f3cc884a;border-top:0;padding:2px 6px}
+.routeTools button{min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;color:#ffe1aa;padding:0 7px;font-weight:600;font-size:14px}
+.routeTools button svg{width:18px;height:18px}
+.routeTools .seeAll[aria-pressed=true]{color:#a5f6de}
+.routeScale{display:flex;border-inline:1px solid #f0d49442}
+.routeScale button{font-size:22px;min-width:44px;font-weight:400}
+.routeScale button+button{border-left:1px solid #f0d49428}
+.cityNext{padding:6px 0;text-align:left;min-height:44px;color:#ffdf9d;font-size:15px}
+.cityNext+.cityMemory{margin-top:0}
+@media(max-width:735px){
+ .cityLayout .panFrame{height:clamp(252px,35svh,405px)}
+ .routeTools button{font-size:13px;padding:0 5px}
+ .routeScale button{font-size:22px}
+}
+@media(max-width:360px){
+ .routeTools{padding:1px 3px}
+ .routeTools button{gap:3px;font-size:12px}
+ .routeTools .seeAll svg{display:none}
+ .routeScale button{font-size:20px;min-width:41px}
+}
+@media(prefers-reduced-motion:reduce){.upNext .thread{animation:none}}
+
+/* The syllabus follows the day selection in both map views. */
+.cityAtlas .cityTop{margin-bottom:6px}
+.cityAtlas .cityTop h1{font-size:clamp(27px,4.4vw,40px);text-wrap:balance}
+.cityAtlas .atlasSwitch{flex:none;max-width:120px;line-height:1.22}
+.chapterIntro,.chapterOutline p{color:#cfdfdc;font-size:15px}
+.chapterOutline{padding:0;margin:5px 0 12px;border-bottom:1px solid #ffc77240}
+.chapterOutline summary{cursor:pointer;min-height:44px;font-size:14px;display:flex;align-items:center;justify-content:space-between;color:var(--amber);font-weight:600;list-style:none}
+.chapterOutline summary::-webkit-details-marker{display:none}
+.chapterOutline summary span{margin:0;font-size:14px;color:#ffdf9e}
+.chapterOutline summary span:after{content:'⌄';display:inline-block;margin-left:7px}
+.chapterOutline[open] summary span:after{transform:rotate(180deg)}
+.chapterOutline summary b{color:#a7e3cc;font-size:13px}
+.chapterOutline>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:18px 30px;padding:12px 0 20px}
+.chapterOutline h3{font:24px Georgia;color:#ffde94;margin:0 0 5px}
+.chapterOutline p{margin:0 0 9px;font-size:14px}
+.chapterOutline button{width:100%;display:flex;align-items:center;min-height:45px;text-align:left;padding:6px 0;gap:10px;font:15px -apple-system,BlinkMacSystemFont,sans-serif;border-top:1px solid #c6e9ef20}
+.chapterOutline button i{flex:none;display:grid;place-items:center;width:25px;height:25px;border:1px solid #ffe8bd80;border-radius:50%;font:14px Georgia}
+.chapterOutline button b{margin-left:auto;font-size:13px;white-space:nowrap}
+.chapterOutline .current{color:#ffdc88}.chapterOutline .visited b{color:#8bf2d1}
+.chapterOutline .current i{background:#ffde91;color:#042d34}
+.routeArrival{color:#a2f6db;margin-bottom:14px;font-size:15px}
+.cityJournal .watchVisit{width:100%;color:#f6d38b;min-height:44px;font-size:15px}
+.watchVisit span{font-size:19px;vertical-align:-1px}
+.cityJournal .watchVisit+.cityNext{border-top:1px solid #ffe49733;width:100%}
+.traced .thread{stroke-dasharray:1;animation:goldRoute 1.6s ease-in-out both;filter:drop-shadow(0 0 3px #ffdc60)}
+@media(max-width:735px){
+ .cityJournal:has(.routeArrival) .cityStatus{position:static;order:-1;align-self:flex-end;margin:-23px 0 0}
+ .cityJournal .routeArrival{order:-3}
+ .chapterIntro{font-size:14px}
+ .cityAtlas .atlasSwitch{font-size:13px;padding:6px 11px;max-width:95px}
+ .cityAtlas .cityTop h1{font-size:clamp(24px,6.8vw,31px)}
+ .cityAtlas .cityTop .cityDay{letter-spacing:.09em;font-size:10px}
+ .cityAtlas .cityModes{margin-bottom:9px}
+ .cityAtlas .cityLayout .panFrame{height:clamp(219px,30svh,370px)}
+ .chapterOutline{margin:0 0 9px}
+}
+
+@media(max-width:735px){
+ .cityAtlas .routeArrival{margin-bottom:8px;font-size:14px}
+ .cityAtlas .cityJournal .cityLocal{font-size:15px;margin:1px 0}
+ .cityAtlas .cityLocation h2{font-size:23px}
+ .cityAtlas .cityJournal:has(.routeArrival) .cityLocal{display:none}
+ .cityAtlas .largeTown .cityStory{margin:5px 0 10px}
+ .cityAtlas .cityModes button{min-height:38px}
+ .cityAtlas .cityJournal .watchVisit{font-size:14px}
+ .chapterOutline summary{gap:3px}
+}
+@media(max-width:370px){
+ .cityAtlas .cityJournal .cityLocal{display:none}
+ .cityAtlas .cityLocation h2{max-width:100%}
+ .chapterOutline summary span,.chapterOutline summary b{font-size:12px}
+}
+@media(min-width:736px){
+ #screen .cityAtlas{position:relative}
+ #screen .cityAtlas .cityTop{padding-right:0}
+ #screen .cityAtlas .cityTop h1{font-size:clamp(26px,3.45vw,39px)}
+ #screen .cityAtlas .cityModes{position:absolute;top:6px;right:138px;width:clamp(184px,24vw,310px);margin:0}
+ #screen .cityAtlas .cityLayout{align-items:start}
+ #screen .cityAtlas .largeTown .panFrame{height:clamp(260px,calc(100svh - 374px),550px)}
+ #screen .cityAtlas .cityJournal{padding-top:5px}
+ #screen .cityAtlas .chapterOutline{margin-bottom:13px}
+ #screen .cityAtlas .cityLayout:not(.largeTown) .cityScene{max-width:clamp(260px,calc(80svh - 264px),450px)}
+}
+@media(max-width:735px) and (max-height:830px){
+ #screen .cityAtlas .cityTop h1{font-size:clamp(21px,6.1vw,25px)}
+ #screen .cityAtlas .cityLayout .panFrame{height:clamp(205px,27svh,241px)}
+ #screen .cityAtlas .cityJournal .cityLocal{display:none}
+}

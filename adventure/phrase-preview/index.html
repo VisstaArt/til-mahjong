@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru" data-course="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LingQuest · Ночной Стамбул</title>
+<link rel="stylesheet" href="preview.css">
+<link rel="stylesheet" href="puzzles.css">
+<main>
+<a id="phrase-hub" href="voice/index.html#study" hidden>‹ Фразы <span>Изучение · На слух · Вслух</span></a>
+<script>if(window.parent===window)document.getElementById("phrase-hub").hidden=false</script>
+<nav aria-label="Выбрать игру">
+<button id="sea"><svg viewBox="0 0 24 24"><path d="m2 13 10-4 10 4-3 6-7-2-7 2zM6 11V6h12v5M10 6V2h4v4M12 9v8M2 21q3 2 5 0t5 0 5 0 5 0"/></svg>Пароход</button>
+<button id="vault"><svg viewBox="0 0 24 24"><path d="m2 9 5-6h10l5 6-10 12zM2 9h20M7 3l5 18 5-18M8 9l4-6 4 6"/></svg>Бриллианты</button>
+<button id="detective"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7M6 10q0-4 4-4"/></svg>Детектив</button>
+<button id="maze"><svg viewBox="0 0 24 24"><path d="M10 3H3v18h18V3h-7v9h-4V7H7v10h10V7"/></svg>Лабиринт</button>
+<button id="scraps"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 5l9 8 9-8M3 19l6-8m6 0 6 8"/></svg>Записка</button>
+</nav>
+<div id="context" hidden><button id="leave">← Игры</button><strong id="topic"></strong><span id="credited"></span></div>
+<section id="view">
+<canvas id="stage" width="1200" height="600" aria-hidden="true"></canvas>
+<div id="banner" aria-live="polite"></div><div class="caption"><div id="place"></div><span id="health"></span></div>
+</section>
+<div class="journey"><div id="meter"></div><div id="track"></div><div id="count"></div></div>
+<section id="play">
+<div id="shot" hidden><span id="stamp"></span></div>
+<div id="task"></div>
+<div id="question"><h1 id="phrase"></h1><button id="voice" aria-label="Послушать турецкую фразу"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button></div>
+<div id="evidence" hidden><button id="detail"></button><button id="translate">Перевод</button></div>
+<div id="assembly" lang="tr"></div>
+<div id="practice" hidden>
+  <button id="replay"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></svg>Ещё раз</button>
+  <button id="slower">Медленно</button>
+  <button id="skip">Дальше →</button>
+</div>
+<div id="desk" hidden></div>
+<div id="caseBoard" hidden></div>
+<div id="roads" hidden></div>
+<div id="choices"></div>
+<div id="message" role="status"></div>
+<button id="proceed"></button>
+</section>
+<footer><button id="again">↻ Заново</button><button id="undo" hidden>↶ Ход</button><span id="reward"></span><button id="tip">Подсказка</button></footer>
+<div id="screening"><span>Финалы</span><button id="win">Победа</button><button id="loss">Поражение</button></div>
+</main>
+<script src="scene.js"></script>
+<script src="roads.js"></script>
+<script src="casebook.js"></script>
+<script src="scraps.js"></script>
+<script src="puzzles.js"></script>
+<dialog id="caseOffer" aria-labelledby="caseTitle">
+<div class="case-art"></div>
+<div class="case-copy"><small>5 фраз · Призовая игра</small><h2 id="caseTitle">Пропавший сапфир</h2>
+<p>Из отеля исчезло ожерелье. Расспросишь свидетелей сейчас или вернёшься к делу позже?</p>
+<button id="takeCase">Начать расследование</button>
+<button id="deferCase">Продолжить тему</button></div>
+</dialog>
+<script src="../../courses.js"></script>
+<script src="trail.js"></script>
+<script src="game.js"></script>
+<script>
+if(location.origin==="http://127.0.0.1:8361" && "serviceWorker" in navigator){
+  navigator.serviceWorker.register("./preview-worker.js").catch(()=>{});
+}
+</script>
+</html>

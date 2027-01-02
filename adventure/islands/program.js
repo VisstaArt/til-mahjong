@@ -1,6 +1,7 @@
 'use strict';
 // Separate preview. The pilot, study plan and published progress keep their own keys.
 const program=(()=>{
+ const visit=typeof window!=='undefined'&&window.frameElement?.hasAttribute('data-expedition')&&window.parent.LingQuestVisit;
  const pad=n=>String(n).padStart(2,'0');
  const stages=['Первые разговоры','В ритме Стамбула','Самостоятельная жизнь','В пути','Новые планы'];
  const season=n=>n<5?0:n<10?1:n<15?2:n<20?3:4;
@@ -21,11 +22,11 @@ const program=(()=>{
  const due=ep=>ep.decision&&ep.ids.every(complete)&&!state.stamps[ep.ids.at(-1)];
  const pending=()=>due(episode)?episode:routeOf().episodes.find(due);
  const point=id=>state.at[id]||0;
- const lineId=i=>dialogue.id+'@'+i;
+ const lineId=i=>(visit?'holiday-':'')+dialogue.id+'@'+i;
  const get=(url)=>fetch(url).then(r=>{if(!r.ok)throw Error('missing');return r.json()});
  const routeOf=()=>routes[chapter];
  function save(){
-  if(!ready)return;
+  if(!ready||visit)return;
   state.last=dialogue.id;state.prefs=trip.prefs;
   state.step=trip.step;state.paid=trip.paid;
   try{localStorage.setItem(key(),JSON.stringify(state));$('saved').textContent='Путь сохранён на этом устройстве'}
@@ -33,7 +34,7 @@ const program=(()=>{
  }
  function retry(fn){
   paper.replaceChildren();elem(paper,'p','desc','Не удалось открыть главу. Проверь подключение и попробуй снова.');
-  if(dailyId)btn(paper,'noteLink','К карте дня',Daily.back);
+  if(dailyId)btn(paper,'noteLink','К карте дня',visit?visit.leave:Daily.back);
   primary(paper,'Повторить',fn)
  }
  async function init(id=null){
@@ -45,7 +46,7 @@ const program=(()=>{
   elem(paper,'p','desc','Открываю дневник Ольги…');
   state={at:{},done:{},finals:{},step:0,paid:[],prefs:null};
   try{
-   const stored=JSON.parse(localStorage.getItem(key()));
+   const stored=visit?null:JSON.parse(localStorage.getItem(key()));
    if(stored?.at&&stored.done&&stored.finals&&Array.isArray(stored.paid))state=stored
   }catch{}
   state.stamps??={};state.scores??={};
@@ -66,6 +67,7 @@ const program=(()=>{
    const data=activeCourse.topic(await get('../../'+activeCourse.asset('dialogues/'+r.id+'.json')));
    if(token!==run)return;
    const entries=new Map(data.dialogues.map(d=>[d.id,d]));
+   if(visit?.adaptDialogue&&entries.has(target))entries.set(target,visit.adaptDialogue(entries.get(target)));
    const list=flatten(r);
    if(!list.every(id=>entries.has(id)))throw Error('route');
    bank=entries;ids=list;chapter=n;ready=true;
@@ -127,7 +129,7 @@ const program=(()=>{
    img.style.backgroundPosition=(shot%2?100:0)+'% '+(shot<12?8:94)+'%'
   }else img.style.backgroundPosition=(shot%2?99.4:0.6)+'% '+(.4+Math.floor(shot/2)*24.8)+'%';
   const label=elem(img,'div','coverLabel');
-  if(dailyId){cap(label,'Стамбул · Кофейня');elem(label,'h2','',dialogue.title);return}
+  if(dailyId){cap(label,visit?visit.material.title:'Стамбул · Кофейня');elem(label,'h2','',dialogue.title);return}
   cap(label,'Эпизод '+(index+1)+' из '+route.episodes.length);
   elem(label,'h2','',episode.name);
   const row=elem(art,'div','journey');
@@ -195,14 +197,14 @@ const program=(()=>{
    if(d!==dialogue||point(d.id)!==i||trip.scene!=='play')return;
    switch(resolve(trip,t,ok,spoken)){
     case 'retry':
-     if(dailyId)Daily.review([t.tr,t.ru]);
+     if(dailyId&&!visit)Daily.review([t.tr,t.ru]);
      DialogueAwards.miss(score);save();DialogueAwards.refresh(status,score);return false;
     case 'speak':trip.pending=true;draw();return true
    }
    trip.pending=false;state.at[d.id]=i+1;
    if(i+1===d.turns.length){
     DialogueAwards.finish(state.scores,d.id);state.done[d.id]=true;trip.scene='arrival';
-    if(dailyId===d.id)Daily.creditTalk(d.id,state.scores[d.id].last)
+    if(visit)visit.win();else if(dailyId===d.id)Daily.creditTalk(d.id,state.scores[d.id].last)
    }
    draw();notice('Верно!');return true
   }
@@ -256,6 +258,7 @@ const program=(()=>{
   elem(paper,'h2','',d.title);
   elem(paper,'div','reward',icon('check')+d.turns.length+' из '+d.turns.length+' реплик');
   DialogueAwards.receipt(paper,state.scores[d.id]?.last);
+  if(visit){primary(paper,'К итогам прогулки',visit.leave);return}
   if(dailyId){
    primary(paper,'Последнее задание дня',Daily.back);
    btn(paper,'noteLink','Прочитать разговор',notebook);return
@@ -321,11 +324,11 @@ const program=(()=>{
  function draw(){
   if(!ready)return;
   stop();discardRecording();nav.replaceChildren();paper.replaceChildren();art.replaceChildren();
-  document.querySelector('header .caps').textContent=dailyId?'LingQuest  /  Шаг 11 из 12  ·  Диалог':'LingQuest  /  Диалоги  ·  Глава '+pad(chapter+1);
-  document.querySelector('h1').textContent=routeOf().title;
+  document.querySelector('header .caps').textContent=visit?'Каникулы в Стамбуле · Диалог':dailyId?'LingQuest  /  Шаг 11 из 12  ·  Диалог':'LingQuest  /  Диалоги  ·  Глава '+pad(chapter+1);
+  document.querySelector('h1').textContent=visit?visit.material.title:routeOf().title;
   document.body.dataset.audio=trip.prefs?.listen===false?'off':'on';
   document.body.dataset.view=trip.scene;
-  if(dailyId)btn(nav,'pill',icon('map')+'К занятию',Daily.back);
+  if(dailyId)btn(nav,'pill',icon('map')+'К занятию',visit?visit.leave:Daily.back);
   else btn(nav,'pill',icon('map')+'Главы',catalog);
   if(!dailyId)btn(nav,'pill','Карта',()=>go('map')).setAttribute('aria-pressed',trip.scene==='map');
   btn(nav,'pill',icon('mic')+'Голос',()=>voiceSettings(false));

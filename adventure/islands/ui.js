@@ -347,7 +347,11 @@ function draw(){
  save();if(!voiceOnline())$('saved').textContent='Без сети · запись отключена';window.scrollTo(0,0)
 }
 if(dailyMode)Daily.init();
-else if(storyPreview)program.init();
+else if(storyPreview){
+ const visit=window.frameElement?.hasAttribute('data-expedition')&&window.parent.LingQuestVisit;
+ if(visit)trip={...newTrip(),prefs:{day:sayDay(),listen:false,speak:false}};
+ program.init(visit?visit.material.id:null)
+}
 else {
  draw();
  const stories=btn(document.querySelector('footer'),'storiesLink','Все главы',()=>location.assign('?story=1'));

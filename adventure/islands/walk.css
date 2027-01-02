@@ -1,0 +1,60 @@
+.paintedWalk{isolation:isolate;position:relative;aspect-ratio:1122/1402;width:100%;overflow:hidden;border-radius:22px;background:#123038 url(karakoy.webp) center/100% 100%;box-shadow:0 8px 23px #0005;container-type:inline-size}
+.paintedWalk:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffdc88b8,inset 0 0 22px #0616214a;pointer-events:none}
+.streetArt{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;overflow:visible}
+.walkBase,.walkDots,.walkLine{fill:none;stroke-width:9;stroke-linecap:round}
+.walkBase{stroke:#42190f6e;stroke-width:15}
+.walkDots{stroke:#fff1bc;stroke-dasharray:4 27}
+.walkLine{stroke:#006565;stroke-width:15}
+.growing{stroke-dasharray:1;animation:walkOn 1.38s cubic-bezier(.33,0,.22,1) both}
+@keyframes walkOn{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.walkMarker,.streetStep{filter:drop-shadow(0px 6px 5px #2912009c)}
+.arriving{animation:stepOn 1.42s both}
+@keyframes stepOn{0%,73%{opacity:0}100%{opacity:1}}
+.beacon{animation:beam 2s ease-in-out infinite;transform-origin:0 -43px}
+@keyframes beam{from{scale:.62;opacity:.92}to{scale:1.48;opacity:0}}
+.lantern{position:absolute;pointer-events:none;translate:-50% -50%;background:radial-gradient(#fffbd8 0%,#ffe46c99 17%,#ffa21959 39%,transparent 68%);width:9%;aspect-ratio:1;mix-blend-mode:screen;animation:lampGlow 2.9s alternate ease-in-out infinite}
+@keyframes lampGlow{0%{opacity:.28;scale:.58}68%{opacity:.85;scale:1.16}100%{opacity:.55;scale:.95}}
+.coffeeSteam{stroke-dasharray:42 66;animation:steam 3.1s linear infinite;opacity:.72}
+@keyframes steam{to{stroke-dashoffset:-108}}
+.signWord,.walkCount{position:absolute;bottom:3%;color:#fff5d9;text-shadow:0 2px 5px #001a22}
+.signWord{left:5%;font:italic 6.5cqi Georgia,serif}
+.walkCount{right:4%;font:600 14px/1.1 -apple-system,BlinkMacSystemFont,sans-serif;border-radius:20px;background:#041d29e6;padding:8px 13px;border:1px solid #ffdc8db3}
+.enamel{display:block;width:70px;aspect-ratio:1;background:url(pins.webp) 0 0/203% 203% no-repeat;filter:drop-shadow(0 4px 3px #01141bb3);flex:none}
+.e1{background-position:100% 0}.e2{background-position:0 100%}.e3{background-position:100% 100%}
+.walkAlbum{padding:19px 0 6px}
+.walkLegend{font:650 11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#ffda93;text-transform:uppercase;letter-spacing:.15em}
+.walkLegend b{float:right;letter-spacing:.08em}
+.walkPins{display:flex;justify-content:space-between;gap:12px;margin-top:12px}
+.walkPins .relic{position:relative;width:21%;max-width:94px;padding:6px;aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(#37626177,#081d2a);border:1px solid #dcb36e5e;border-radius:50%;box-shadow:inset 0 0 0 3px #071920,0 3px 5px #0003}
+.relic .enamel{width:92%;transition:transform .3s ease}
+.relic:hover i{transform:scale(1.09) rotate(-5deg)}
+.walkPins .hunting{border-color:#ffdb93;box-shadow:inset 0 0 0 3px #071920,0 0 18px #ffbb3436}
+.relic.waiting i{filter:grayscale(.69) brightness(.78);opacity:.7}
+.walkPins .claimed{background:radial-gradient(#ffd981,#85532b);border-color:#ffedc4}
+.relic span{position:absolute;bottom:-1%;right:-2%;border:1px solid #cbaf71;border-radius:50%;width:23px;height:23px;display:grid;place-items:center;background:#03212c;color:#ffd87a;font-size:14px;font-weight:bold}
+.relic span svg{width:14px;height:14px}.claimed span{color:#213a39;background:#97f9d0}
+.walkVictory{display:flex;align-items:center;gap:14px;padding:10px 0}
+.walkVictory h2{margin:7px 0 0;font:normal clamp(22px,3vw,30px)/1.12 Georgia,serif;color:#fff3cf}
+.walkVictory .enamel{width:clamp(65px,17vw,94px);animation:awardArrival .88s .74s cubic-bezier(.2,.9,.3,1.42) both}
+@keyframes awardArrival{from{opacity:0;transform:translateY(-24px) rotate(-23deg) scale(.3)}to{opacity:1;transform:none}}
+dialog.pinStory{width:min(90%,360px);max-height:90dvh;border:1px solid #edcd8d;border-radius:24px;box-shadow:0 15px 80px #000b;background:radial-gradient(ellipse at 50% 37%,#365953,#07212e 62%);padding:41px 24px 26px;text-align:center;color:#fff3d5}
+.pinStory::backdrop{background:#01151fc4;backdrop-filter:blur(6px)}
+.pinStory .enamel{margin:22px auto;width:148px;animation:awardArrival .68s both}
+.pinStory .shutPin{position:absolute;right:4px;top:2px;width:44px;height:44px;font:26px Georgia;color:#fae0b4}
+.pinStory p{margin:10px 0 0;line-height:1.4;color:#e0eceb}.pinStory p[lang]{color:#ffdb91;font-size:20px}
+.sparkRain i{position:absolute;top:-8%;background:#fff5bf;box-shadow:0 0 9px #ffcc52,0 0 22px #fff6be;width:2%;aspect-ratio:.7;animation:starFall 3s ease-in both;clip-path:polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%)}
+@keyframes starFall{0%{transform:rotate(0)}75%{opacity:1}100%{transform:translateY(136cqi) rotate(440deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.paintedWalk *,.walkVictory .enamel,.pinStory .enamel{animation:none!important}}
+.foundPin{position:absolute;top:45%;left:50%;translate:-50% -50%;width:48%;pointer-events:none;animation:pinRise 2.3s 1s both}
+.foundPin:before,.foundPin:after{content:"";position:absolute;inset:-40%;background:radial-gradient(ellipse,#fffcc9,#ffedb1b3 22%,#ffba454a 46%,transparent 67%);z-index:-1}
+.foundPin:after{background:repeating-conic-gradient(#fff4b680 0deg,transparent 4deg 13deg);mask-image:radial-gradient(#000 0%,transparent 65%);animation:rays 5s linear infinite}
+.foundPin i{width:100%;filter:drop-shadow(0 8px 9px #421907a8)}
+.homecoming .foundPin{animation-duration:3.7s}
+@keyframes pinRise{
+ 0%{opacity:0;transform:translateY(35%) scale(.08) rotate(-16deg)}
+ 24%{opacity:1;transform:translateY(-6%) scale(1.08) rotate(5deg)}
+ 42%,72%{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}
+ 100%{opacity:0;transform:translateY(35%) scale(.4) rotate(5deg)}
+}
+@keyframes rays{to{transform:rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){.foundPin{display:none}}
