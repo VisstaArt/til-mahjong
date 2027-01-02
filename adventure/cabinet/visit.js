@@ -312,7 +312,7 @@ const Visit=(()=>{
    };
    frame.src='../../adventure/phrase-preview/index.html?v=75'
   }else if(scene>=0)frame.src='../../adventure/regatta-grammar/Yor.html?v=75';
-  else if(voices.includes(id))frame.src='../../adventure/phrase-preview/voice/index.html?v=77#'+id;
+  else if(voices.includes(id))frame.src='../../adventure/phrase-preview/voice/index.html?v=78#'+id;
   else if(id==='talk')frame.src='../../adventure/islands/index.html?story=1&v=75';
   else if(id==='chess'||id==='rubble')frame.src='../../adventure/play/v1/'+(id==='chess'?'chess.html?v=75':'cistern.html?v=75');
   else frame.src='../../practice.html?section='+id+'&v=75';

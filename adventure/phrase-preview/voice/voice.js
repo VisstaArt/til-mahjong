@@ -37,7 +37,7 @@ const objectives=[
 ];
 const endings=[
  ['Пароль принят','YILDIZ по-турецки значит «звезда». Сигнал расшифрован.'],
- ['Вечер на Босфоре','Коснись неба на картине, чтобы запустить салют.'],
+ ['Tebrikler!','Ты открыла картину.'],
  ['Переписка восстановлена','Все шесть сообщений снова можно прочитать.'],
  ['Туман рассеялся','В зеркале открылся город над облаками.'],
  ['Сад проснулся','Водопад сияет, над лилиями снова порхают бабочки.'],
@@ -423,9 +423,10 @@ function progress(n){
  $('count').textContent=n+' из '+rounds(mode);
  if(mode===0)$('code').textContent='YILDIZ'.slice(0,n)+'·'.repeat(6-n);
  if(mode===1){
-  if(n===6&&$('end'))closeExhibit=livingPicture($('album'));
+  if(n===6&&$('end'))closeExhibit=Museum.show($('album'),0);
   else{
    $('album').className='developing';
+   $('album').style.background='center / contain no-repeat url('+Museum.src(0)+') #05171a';
    $('album').innerHTML=order.map((id,i)=>'<i class="'+(i<n?'exposed':'')+'"></i>').join('');
   }
  }

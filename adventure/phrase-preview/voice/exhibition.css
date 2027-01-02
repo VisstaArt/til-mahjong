@@ -53,3 +53,40 @@
 @media(prefers-reduced-motion:no-preference){.masterArt{animation:opening .7s ease-out both}}
 @media(prefers-reduced-motion:reduce){.screens>i{transition:none}}
 .sceneChoices .clockChoice span{font-size:14px}
+/* Size each canvas to its own painting, including tall portraits. */
+img.oil{display:block;width:100%;height:100%;object-fit:contain;background:#05171a}
+.artProgress,.miniArchive span{background:#05171a}
+.masterArt{width:min(100% - 6px,calc(53vh * var(--ratio)));width:min(100% - 6px,calc(53svh * var(--ratio)));aspect-ratio:var(--ratio);margin:12px auto 18px;box-sizing:content-box;box-shadow:0 0 0 1px #fbe2a1,0 0 0 4px #744422,0 0 0 5px #cf9d56,0 12px 32px #0009;border-radius:1px}
+.masterArt canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.masterArt canvas[hidden]{display:none}
+.masterArt canvas:focus-visible{outline-offset:-4px}
+.salon .plaque,.museumText,.artTip{text-align:center}
+.salon .plaque h2{font:normal clamp(23px,5vw,31px)/1.15 Georgia,serif;color:#ffe5a6;margin:5px 0}
+.plaque p,.salon .artTip{color:#c5dadb;font-size:15px;margin:4px 0}
+.plaque strong{display:block;letter-spacing:.04em;font-size:15px;font-weight:550;color:#efce90;margin:9px 0 0}
+.plaque b{padding:0 5px}
+.salon .viewTools,.museumDemo nav{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px 0 8px}
+.salon button{font-size:15px;min-height:42px;padding:9px 12px}
+.salon .artTip{font-size:14px;margin:8px auto 13px}
+.museumText{background:#02151c88;border:1px solid var(--line);border-radius:14px;margin:12px 0;padding:14px}
+.museumText p{margin:5px auto 10px}
+.museumText p[lang]{color:#ffe8ba;font:20px/1.35 Georgia,serif}
+.museumText .credit{font-size:13px;color:#acc6c8;margin:12px auto 0}
+.credit a{text-decoration:underline;color:var(--gold)}
+.museumDemo{width:min(100%,720px)}
+.museumDemo header{margin:0;border-bottom:1px solid var(--line)}
+.museumDemo nav{justify-content:space-between;color:#f2d394;margin:9px 0 19px;font:17px Georgia,serif}
+.museumDemo nav button{font:28px/1 Georgia,serif;color:var(--gold);padding:4px 13px;min-width:48px;min-height:42px}
+.museumDemo .miniArchive{margin-top:20px;border-top:1px solid var(--line);padding:18px 0;grid-template-columns:repeat(auto-fit,minmax(min(130px,44%),1fr))}
+.miniArchive span{aspect-ratio:1.35}
+.miniArchive button[aria-current=true]{color:var(--gold)}
+.miniArchive button[aria-current=true] span{box-shadow:0 0 0 2px #ffeba6,0 0 18px #ffc25b77}
+.pinakothek .museumBody>.tag{text-align:center;margin:12px auto 18px}
+.salon+.artMeta{margin:9px auto}
+.pinakothek #finish{width:100%}
+@media(max-height:740px){.salon .masterArt{max-width:calc(43vh * var(--ratio))}}
+.salon .plaque h2{text-align:center}
+.artProgress{aspect-ratio:var(--ratio);width:min(99%,calc(185px * var(--ratio)));width:min(99%,calc(clamp(156px,24svh,218px) * var(--ratio)));max-width:100%;margin:12px auto 16px}
+.artProgress .screens{display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-auto-rows:1fr}
+.artProgress .screens i{border-bottom:1px solid #e8c98c82;background:linear-gradient(110deg,#06171df5,#08313af2)}
+@media(max-height:730px){.artProgress{width:min(99%,calc(144px * var(--ratio)))}}

@@ -78,13 +78,22 @@ const GalleryDeck=(()=>{
   if(hits.includes(126)&&hits.every(i=>i===126||i===22))return 126;
   if(hits.length===1)return hits[0]
  }
- const works=[
-  ['Galata’da akşam','Вечер в Галате'],['İznik laleleri','Тюльпаны Изника'],['Çay vakti','Время чая'],
-  ['Kapadokya’da şafak','Рассвет в Каппадокии'],['Ebru','Эбру'],['Kapalıçarşı','Гранд-базар'],
-  ['İstiklal’de yağmur','Дождь на Истикляль'],['Ölüdeniz','Олюдениз'],['Bankalar Caddesi','Улица банков'],
-  ['Levent’te gün batımı','Закат в Левенте'],['Mor salkımlar','Глициния'],['Hamam','Хаммам'],
-  ['Boğaz’da akşam','Вечер на Босфоре']
+ const catalog=[
+  {"code":"kule","tr":"Kız Kulesi","ru":"Девичья башня","name":"Hoca Ali Rıza","dates":"1858–1930","year":1894,"width":659,"height":500,"story":"Kule küçük bir adada. Önünden bir kayık geçiyor.","trans":"Башня стоит на маленьком острове. Перед ней проплывает лодка.","hint":"Коснись воды, чтобы пустить круги","url":"https://commons.wikimedia.org/wiki/File:Hoca_ali_r%C4%B1za_k%C4%B1zkulesi_1894.jpg"},
+  {"code":"cicek","tr":"Çiçekli Natürmort","ru":"Натюрморт с цветами","name":"Şeker Ahmed Paşa","dates":"1841–1907","year":1903,"width":1004,"height":728,"story":"Çiçekler koyu bir vazoda. Masanın sağında da küçük bir dal var.","trans":"Цветы стоят в тёмной вазе. Справа на столе лежит маленькая веточка.","hint":"Коснись букета, чтобы позвать бабочку","url":"https://commons.wikimedia.org/wiki/File:Ahmed-Flowers.jpg"},
+  {"code":"kahve","tr":"Kahve Ocağı","ru":"Кофейня","name":"Osman Hamdi Bey","dates":"1842–1910","year":1879,"width":960,"height":1348,"story":"Pencereden içeri ışık giriyor. Bir adam oturuyor, diğeri ayakta.","trans":"В окно льётся свет. Один мужчина сидит, другой стоит.","hint":"Коснись картины, чтобы впустить свет","url":"https://commons.wikimedia.org/wiki/File:Osman_Hamdi_Bey_-_Kahve_Oca%C4%9F%C4%B1_(2B_low_resolution).jpg"},
+  {"code":"istanbul","tr":"İstanbul","ru":"Стамбул","name":"Hoca Ali Rıza","dates":"1858–1930","year":1919,"width":1360,"height":961,"story":"Ağaçların altında bir ev var. Sağda denizi ve küçük bir tekneyi görüyoruz.","trans":"Под деревьями стоит дом. Справа мы видим море и маленькую лодку.","hint":"Коснись моря, чтобы пустить круги","url":"https://commons.wikimedia.org/wiki/File:Hoca_Ali_R%C4%B1za_-_Istanbul%2C_Istanbul_-_Google_Art_Project.jpg"},
+  {"code":"kaplumbaga","tr":"Kaplumbağa Terbiyecisi","ru":"Дрессировщик черепах","name":"Osman Hamdi Bey","dates":"1842–1910","year":1906,"width":836,"height":1550,"story":"Adamın elinde bir ney var. Kaplumbağalar yerdeki yaprakları yiyor.","trans":"В руках у мужчины ней — продольная флейта. Черепахи едят листья на полу.","hint":"Коснись окна, чтобы усилить луч света","url":"https://commons.wikimedia.org/wiki/File:Osman_Hamdi_Bey_-_The_Tortoise_Trainer.jpg"},
+  {"code":"meyve","tr":"Meyveli Natürmort","ru":"Натюрморт с фруктами","name":"Şeker Ahmed Paşa","dates":"1841–1907","year":1900,"width":939,"height":644,"story":"Masanın üstünde sarı meyveler var. Soldan gelen ışık kabuklarını aydınlatıyor.","trans":"На столе лежат жёлтые плоды. Свет слева освещает их кожицу.","hint":"Проведи пальцем по плодам, чтобы поймать свет","url":"https://commons.wikimedia.org/wiki/File:Ahmed-Fruit.jpg"},
+  {"code":"manzara","tr":"Manzara","ru":"Пейзаж","name":"Hoca Ali Rıza","dates":"1858–1930","year":1898,"width":960,"height":672,"story":"İki ağacın arasından bir yol geçiyor. Yol uzakta kayboluyor.","trans":"Между двумя деревьями проходит тропинка. Вдали она теряется из виду.","hint":"Коснись кроны, чтобы закружились листья","url":"https://commons.wikimedia.org/wiki/File:Hoca_ali_r%C4%B1za_manzara_1898.jpg"},
+  {"code":"karaca","tr":"Ormanda Karaca","ru":"Косуля в лесу","name":"Şeker Ahmed Paşa","dates":"1841–1907","year":1891,"width":596,"height":756,"story":"Sağdaki karacayı görüyor musun? Su içmek için başını eğiyor.","trans":"Видишь косулю справа? Она наклоняет голову, чтобы попить.","hint":"Коснись леса, чтобы зажглись светлячки","url":"https://commons.wikimedia.org/wiki/File:Ahmed-Roe.jpg"},
+  {"code":"muzik","tr":"İki Müzisyen Kız","ru":"Две музыкантки","name":"Osman Hamdi Bey","dates":"1842–1910","year":1880,"width":960,"height":1400,"story":"Biri ayakta, diğeri yerde oturuyor. Ellerindeki müzik aletleri farklı.","trans":"Одна девушка стоит, другая сидит на полу. В руках у них разные музыкальные инструменты.","hint":"Коснись инструмента, чтобы увидеть звуковые волны","url":"https://commons.wikimedia.org/wiki/File:Osman_Hamdi_Bey_-_Two_Musician_Girls_-_Google_Art_Project.jpg"},
+  {"code":"emir","tr":"Okuyan Genç Emir","ru":"Юный эмир за чтением","name":"Osman Hamdi Bey","dates":"1842–1910","year":1905,"width":960,"height":534,"story":"Genç emir uzanmış, kitap okuyor. Duvardaki küçük rafta başka kitaplar da var.","trans":"Юный эмир читает лёжа. На маленькой полке в стене есть и другие книги.","hint":"Коснись свечи, чтобы пламя разгорелось","url":"https://commons.wikimedia.org/wiki/File:Osman_Hamdi_(1842-1910)_-_A_Young_Emir_Studying_-_WAG_2953_-_Walker_Art_Gallery.jpg"},
+  {"code":"mimoza","tr":"Mimozalı Kadın","ru":"Женщина с мимозой","name":"Osman Hamdi Bey","dates":"1842–1910","year":1906,"width":440,"height":600,"story":"Ressam bu tabloda eşi Naile Hanım’ı resmetti. Elinde sarı mimozalar var.","trans":"Здесь художник изобразил свою жену Наиле-ханым. В руках у неё жёлтая мимоза.","hint":"Коснись мимозы, чтобы рассыпалась пыльца","url":"https://commons.wikimedia.org/wiki/File:Osman_Hamdi_Bey_-_Mimozal%C4%B1_Kad%C4%B1n.jpg"},
+  {"code":"orman","tr":"Orman","ru":"Лес","name":"Şeker Ahmed Paşa","dates":"1841–1907","year":1894,"width":537,"height":755,"story":"Ağaçların arasında bir patika var. Güneş ışığı yaprakların arasından geçiyor.","trans":"Между деревьями видна тропинка. Сквозь листву пробивается солнечный свет.","hint":"Коснись деревьев, чтобы закружились листья","url":"https://commons.wikimedia.org/wiki/File:Ahmed-Forest.jpg"},
+  {"code":"gezinti","tr":"Gezintide Kadınlar","ru":"Женщины на прогулке","name":"Osman Hamdi Bey","dates":"1842–1910","year":1887,"width":527,"height":330,"story":"Kadınlar duvarın önünde yürüyor. Bazıları güneşten korunmak için şemsiye taşıyor.","trans":"Женщины идут вдоль стены. Некоторые несут зонтики, чтобы укрыться от солнца.","hint":"Коснись деревьев, чтобы закружились листья","url":"https://commons.wikimedia.org/wiki/File:Osman_Hamdi_Bey_002.jpg"}
  ];
+ const works=catalog.map(a=>[a.tr,a.ru]);
  function opening(id){
   if(/bank|dengi|invest|nalog|buhgal/.test(id))return 8;
   if(/biznes|rabota/.test(id))return 9;
@@ -162,5 +171,5 @@ const GalleryDeck=(()=>{
    done=true;write(id,{at:(offset+count)%deck.length,round:round+1});write('album',[...new Set([...owned(),work])])
   }}
  }
- return {create,rooms,works,captions,subject,owned}
+ return {create,rooms,catalog,works,captions,subject,owned}
 })();
