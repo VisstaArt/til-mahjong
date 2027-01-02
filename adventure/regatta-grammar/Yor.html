@@ -989,6 +989,10 @@ const now=()=>performance.now()/1000;
 const outing=window.frameElement?.hasAttribute('data-expedition')&&parent.LingQuestVisit;
 const storage='til-adventure-yor-v1';
 let prefs={voice:true,fx:true,last:0,saves:{},best:{},weak:[]};
+if(outing?.prefs?.listen===false){
+ prefs.voice=prefs.fx=false;
+ for(const id of ['#voice','#repeat']){$(id).hidden=true;$(id).disabled=true}
+}
 if(!outing)try{Object.assign(prefs,JSON.parse(localStorage.getItem(storage)||'{}'))}catch{}
 function save(){
   if(outing)return;
@@ -1219,7 +1223,7 @@ function settings(body){
     sounds.textContent='Эффекты '+(prefs.fx?'вкл.':'выкл.');
     voice.setAttribute('aria-pressed',prefs.voice);sounds.setAttribute('aria-pressed',prefs.fx);
   }
-  labels();bar.append(voice,sounds);body.append(bar);
+  labels();if(outing?.prefs?.listen!==false){bar.append(voice,sounds);body.append(bar)}
 }
 function rulesPage(){
   const body=openSheet(stage.title);

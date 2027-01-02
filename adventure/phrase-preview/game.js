@@ -105,7 +105,7 @@ function listen(text,rate=.82,onEnd){
     if(error)note(error,"warn");
     onEnd?.();
   }
-  if(host?.soundOff)return finish("Звук выключен в основной игре.");
+  if(host?.soundOff)return finish();
   if(!synth||typeof SpeechSynthesisUtterance==="undefined")return finish("В этом браузере озвучка недоступна.");
   if(!text||/[а-яё]/i.test(text))return finish("Нет турецкой фразы для озвучки.");
   const voices=synth.getVoices().filter(host?.course?.matchesVoice || (v=>/^tr(?:[-_]|$)/i.test(v.lang)));
@@ -119,6 +119,7 @@ function listen(text,rate=.82,onEnd){
   try{synth.speak(u)}catch{finish("Не удалось включить озвучку.")}
 }
 function fx(event,finalScene=false){
+  if(host?.soundOff)return;
   try{
     audio??=new (window.AudioContext||window.webkitAudioContext)();
     audio.resume();
@@ -183,7 +184,8 @@ function pronunciation(replay=false,rate=.82){
   clearTimeout(timer);
   if(replay){
     s.paused=true;
-    note(s.n===9?"Повтори последнюю фразу вслух.":"Повтори вслух. Нажми «Дальше», когда будешь готова.");
+    if(host?.noSpeech)note("Нажми «Дальше», когда будешь готова.");
+    else note(s.n===9?"Повтори последнюю фразу вслух.":"Повтори вслух. Нажми «Дальше», когда будешь готова.");
   }
   listen(lists[mode][s.n][0],rate,()=>{
     if(!s.paused&&s.n<9)autoNext();
@@ -309,7 +311,7 @@ function render(){
   $("tip").onclick=hint;
   $("shot").hidden=mode!==2;
   $("desk").hidden=mode!==4;
-  $("voice").hidden=mode>=3;
+  $("voice").hidden=mode>=3||!!host?.soundOff;
   $("voice").onclick=mode===2?()=>listen(casebook[s.n][3]):speak;
   $("phrase").lang=mode===0||mode===2?(host?.course?.id || "tr"):"ru";
   $("practice").hidden=true;

@@ -218,7 +218,7 @@ const program=(()=>{
   }
   const options=shuffleChoices([t,...t.distractors]);
   if(mine){
-   elem(paper,'p','task','Скажи по-турецки');
+   elem(paper,'p','task',visit?.prefs&&!speaking(trip)?'Выбери ответ по-турецки':'Скажи по-турецки');
    elem(paper,'p','intent',t.ru);
    for(const choice of options){
     const k=t.distractors.indexOf(choice);
@@ -331,7 +331,7 @@ const program=(()=>{
   if(dailyId)btn(nav,'pill',icon('map')+(visit?.free?'К теме':'К занятию'),visit?visit.leave:Daily.back);
   else btn(nav,'pill',icon('map')+'Главы',catalog);
   if(!dailyId)btn(nav,'pill','Карта',()=>go('map')).setAttribute('aria-pressed',trip.scene==='map');
-  btn(nav,'pill',icon('mic')+'Голос',()=>voiceSettings(false));
+  if(!visit?.prefs)btn(nav,'pill',icon('mic')+'Голос',()=>voiceSettings(false));
   btn(nav,'pill',icon('book')+'Блокнот',notebook);
   elem(nav,'span','stars');wallet();cover();
   ({map:routeMap,play,arrival,decision:finale,stamp,final:finale,reward})[trip.scene]();

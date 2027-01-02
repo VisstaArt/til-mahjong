@@ -399,6 +399,10 @@ function show(burnStart,broken=false){
  if(end){$('finish').onclick=()=>location.hash=mode<3?'listen':'speak';$('retry').onclick=$('reset').onclick;chapterEnd();return}
  answerId=order[round];q=visit&&mode!==1?visit.question(answerId,mode===2):pathTopic?pathQuestion(pathTopic,mode,answerId):(mode===1?art:mode>=3?spokenDeck:letters)[answerId];
  if(pathTopic&&answerId>=10)document.querySelector('.prompt').textContent=mode===2?'Повторение · Собери знакомую фразу на слух.':'Повторение · Произнеси знакомую фразу целиком.';
+ if(visit?.prefs?.listen===false){
+  $('play').parentElement.style.display='none';
+  document.querySelector('.prompt').textContent='Прочитай фразу вслух, опираясь на текст.';
+ }
  $('play').onclick=()=>play(.86);$('slow').onclick=()=>play(.58);
  $('next').onclick=next;
  if(mode<2)options();
@@ -437,6 +441,7 @@ function progress(n){
  }
 }
 function play(rate){
+ if(visit?.prefs?.listen===false)return;
  if(mirrorBusy)return;
  if(mode>=3)discardRecording();
  stopAudio();const seq=voiceSeq;
@@ -550,11 +555,11 @@ function speech(){
  const parts=q[0].split(' ');
  parts.forEach((w,i)=>{
   const word=document.createElement('span');word.dataset.offset=offset;offset+=w.length+1;
-  word.textContent=mode===5&&i===parts.length-1?'_____':w;
+  word.textContent=mode===5&&visit?.prefs?.listen!==false&&i===parts.length-1?'_____':w;
   model.append(word,' ')
  });
  document.querySelector('.trans').textContent=q[1];
- if(mode===5)control($('spoken'),'Показать фразу',b=>{model.textContent=q[0];b.remove()}).className='bare';
+ if(mode===5&&visit?.prefs?.listen!==false)control($('spoken'),'Показать фразу',b=>{model.textContent=q[0];b.remove()}).className='bare';
  $('task').className='controls';
  mirrorTask()
 }

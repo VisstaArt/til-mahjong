@@ -551,6 +551,9 @@ help.onclick=()=>{if(showAt===null&&hint(game,flexTime()))sync()};
 reset.onclick=()=>{unlock();fresh()};
 show.onclick=()=>showAt===null?startShow(0):stopShow();
 flood.onclick=()=>{if(showAt!==null)startShow(fork)};
+if(window.frameElement?.hasAttribute('data-expedition')&&window.parent.LingQuestVisit?.prefs?.listen===false){
+ muted=true;audioButton.hidden=true;audioButton.disabled=true
+}
 audioButton.onclick=()=>{
  muted=!muted;quiet();
  if(!muted){unlock();if(showAt!==null)playFrom(now()-showAt)}

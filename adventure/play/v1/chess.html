@@ -455,9 +455,17 @@ function speakLast(){
  const prev=historyList.at(-1);
  if(prev)pronounce(phrase(prev.topic,prev.z).tr,true)
 }
+const silentDay=outing?.prefs?.listen===false;
+if(silentDay){
+ $('voice').hidden=true;
+ $('echo').querySelector('.again').hidden=true;
+ $('echo').disabled=true;
+ $('echo').style.opacity='1'
+}
 $('echo').onclick=speakLast;
 window.addEventListener('pagehide',stop);
 function pronounce(text,echo=false){
+ if(silentDay)return;
  stop();
  try{
   if(window.frameElement?.hidden)return;

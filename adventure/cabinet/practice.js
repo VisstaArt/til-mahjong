@@ -5,6 +5,14 @@
  const visit=window.frameElement?.hasAttribute('data-expedition')&&parent.LingQuestVisit;
  async function launch(){
   if(visit){
+   if(visit.prefs?.listen===false){
+    muted=true;
+    unlockSpeech=()=>{};
+    for(const id of ['mute-btn','replay-btn','wg-mute-btn']){
+     const el=document.getElementById(id);
+     if(el){el.disabled=true;el.style.setProperty('display','none','important')}
+    }
+   }
    // The preview deck is independent of catalog filters and the active account.
    dayDeckOverride=visit.material.words.map(w=>({...w}));
    groupRound={title:visit.material.title,words:getMahjongDeck()};

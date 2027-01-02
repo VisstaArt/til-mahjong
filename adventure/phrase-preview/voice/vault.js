@@ -9,6 +9,7 @@ function silenceVault(){
  if(vaultSound){vaultSound.close().catch(()=>{});vaultSound=null}
 }
 function clickBolts(delay){
+ if(visit?.prefs?.listen===false)return;
  silenceVault();
  const AC=window.AudioContext||window.webkitAudioContext;
  if(!AC||!navigator.userActivation?.isActive)return;

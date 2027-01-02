@@ -38,6 +38,7 @@ function btn(parent,cls,html,click){
 }
 const stop=()=>{stopLibrary();stopAudio()};
 function say(text,b){
+ if(visit?.prefs?.listen===false)return;
  stop();
  try{
   const u=new SpeechSynthesisUtterance(text);u.lang=activeCourse.locale;u.rate=.84;
@@ -119,7 +120,7 @@ function mirrorTask(){
    else if(retry)elem(verdict,'div','hint').textContent='Проверь порядок и лишние слова.'
   }
   if(clip&&voiceOnline()){
-   btn(review,'quiet','▶ Мой голос',()=>{
+   if(visit?.prefs?.listen!==false)btn(review,'quiet','▶ Мой голос',()=>{
     stop();discardRecording();reviewAudio=new Audio(URL.createObjectURL(clip));
     reviewAudio.play().catch(()=>{if(alive)notice('Не получилось воспроизвести запись.',true)})
    });

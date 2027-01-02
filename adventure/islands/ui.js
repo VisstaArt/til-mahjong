@@ -34,7 +34,7 @@ function stop(){
  window.speechSynthesis?.cancel()
 }
 function say(text,b,onFail){
- if(recording)return;
+ if(recording||trip.prefs?.listen===false)return;
  const same=b===playing;stop();if(same)return;
  function fail(){stop();b.textContent='Нет голоса '+activeCourse.locale;onFail?.()}
  try{
@@ -349,7 +349,7 @@ function draw(){
 if(dailyMode)Daily.init();
 else if(storyPreview){
  const visit=window.frameElement?.hasAttribute('data-expedition')&&window.parent.LingQuestVisit;
- if(visit)trip={...newTrip(),prefs:{day:sayDay(),listen:false,speak:false}};
+ if(visit)trip={...newTrip(),prefs:{day:sayDay(),listen:!!visit.prefs?.listen,speak:!!visit.prefs?.speak}};
  program.init(visit?visit.material.id:null)
 }
 else {

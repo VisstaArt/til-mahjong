@@ -128,13 +128,14 @@ function puzzleScore(){
   $("count").textContent=n+" из 10";
   $("reward").textContent="★ "+(s.stars||0);
   $("tip").disabled=s.done;
-  $("practice").hidden=mode<3||!s.done;
+  $("practice").hidden=!!host?.soundOff||mode<3||!s.done;
   $("skip").hidden=n===10;
   $("undo").hidden=mode<3||s.done;
   $("proceed").hidden=!s.done||n<10;
   $("proceed").textContent=host?(window.parent.LingQuestVisit?"К прогулке":"К выбору игр"):mode===2?"Вернуться к игре →":"На слух →";
 }
 function solvePuzzle(message){
+  if(host?.noSpeech)message=message.replace(' Повтори фразу вслух.','');
   s.done=true;
   if(!s.hint&&!s.fault)s.stars=(s.stars||0)+1;
   if(mode===2)fx("good");

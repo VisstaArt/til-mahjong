@@ -73,9 +73,86 @@ const Visit=(()=>{
   const step=d<data.done?stops.length:data.days[d]?.length||0;
   return {data,step}
  }
- function credit(sample,d,index,id){
+ // Adapt the two skill stops without changing their positions in the postcard.
+ function itinerary(d,prefs,played=[]){
+  const path=stops.slice(),read=prefs?.listen===false,type=prefs?.speak===false;
+  if(read){
+   path[0]=['Слова','mahjong search cross rain'];
+   path[3]=['Чтение','sea diamonds']
+  }
+  if(type)path[4]=['Сборка фраз','scraps maze'];
+  const pick=i=>{
+   const choices=path[i][1].split(' '),usual=CityStory.rec(d,i);
+   if(choices.includes(usual))return usual;
+   if(i===0)return 'mahjong';
+   if(d%2)choices.reverse();
+   return choices.find(id=>id!==(played[1]||CityStory.rec(d,1)))||choices[0]
+  };
+  return {path,pick}
+ }
+ const modeKey=sample=>key(sample)+'.activity';
+ function readMode(sample,d){
+  try{
+   const saved=JSON.parse(storage(sample).getItem(modeKey(sample)));
+   if(saved?.date===new Date().toDateString()&&saved.d===d&&typeof saved.listen==='boolean'&&typeof saved.speak==='boolean')return saved
+  }catch{}
+  return null
+ }
+ function day(root,n,sample){
+  const d=Number(n)-1;
+  if(!Number.isInteger(d)||d<0||d>=12||d>load(sample).done)return open(root,n,sample);
+  let prefs=readMode(sample,d),close,modal;
+  function display(){
+   close=open(root,n,sample,prefs,configure)
+  }
+  function configure(){
+   const initial=!prefs,selection={listen:prefs?.listen,speak:prefs?.speak};
+   const progress=snapshot(sample,d).step;
+   modal=document.createElement('dialog');
+   modal.className='daySetup';
+   modal.setAttribute('aria-labelledby','modeTitle');
+   const question=(name,label,yes,no)=>'<fieldset><legend>'+label+'</legend><div>'+
+    [yes,no].map((s,i)=>'<label><input required type="radio" name="'+name+'" value="'+(i?'no':'yes')+'" '+(selection[name]===(i===0)?'checked':'')+'><span>'+s+'</span></label>').join('')+'</div></fieldset>';
+   modal.innerHTML='<form><div class="modeScene"><small>День '+n+' · '+atlas.places[d][3]+'</small><h2 id="modeTitle">Как удобно заниматься сегодня?</h2></div>'+
+    question('listen','Удобно слушать?','Да, со звуком','Нет, читаю')+
+    question('speak','Удобно говорить вслух?','Да, говорю','Без микрофона')+
+    '<p role="status"></p><button class="gold" type="submit">'+(initial?(progress?'Продолжить день':'Начать день'):'Применить')+' →</button>'+
+    '<button type="button" class="modeCancel">'+(initial?'К карте Стамбула':'Отмена')+'</button></form>';
+   const form=modal.querySelector('form');
+   const update=()=>{
+    const {listen,speak}=selection;
+    form.querySelector('.gold').disabled=listen==null||speak==null;
+    form.querySelector('p').textContent=listen==null||speak==null?'Выбор можно изменить на карте дня. Все шесть фрагментов и награды сохранятся.':
+     (!listen&&!speak?'Вместо аудирования и речи — чтение и сборка фраз. В диалоге выбирай реплики по тексту.':
+     !listen?'Читай вместо аудирования. Для произношения увидишь турецкую фразу. Звук выключен.':
+     !speak?'Слушай собеседника и выбирай ответ. Вместо произношения — сборка фраз.':
+     'Слушай турецкую речь и отвечай вслух. Микрофон понадобится только в заданиях на речь.')
+   };
+   form.onchange=e=>{selection[e.target.name]=e.target.value==='yes';update()};
+   function dismiss(){modal.close();modal.remove();modal=null}
+   function cancel(){dismiss();if(initial){shortcut=false;location.replace('#'+route(sample))}}
+   modal.oncancel=e=>{e.preventDefault();cancel()};
+   form.querySelector('.modeCancel').onclick=cancel;
+   form.onsubmit=e=>{
+    e.preventDefault();
+    if(selection.listen==null||selection.speak==null)return;
+    prefs={...selection,d,date:new Date().toDateString()};
+    try{storage(sample).setItem(modeKey(sample),JSON.stringify(prefs))}catch{}
+    dismiss();close?.();display()
+   };
+   update();document.body.append(modal);modal.showModal()
+  }
+  if(prefs||d<load(sample).done)display();
+  else{
+   root.className='visitPage';
+   root.innerHTML='<div class="modeBackdrop" aria-hidden="true"></div>';
+   window.scrollTo(0,0);configure()
+  }
+  return ()=>{modal?.remove();close?.()}
+ }
+ function credit(sample,d,index,id,prefs){
   const {data,step}=snapshot(sample,d);
-  if(d!==data.done||step!==index||!stops[index]?.[1].split(' ').includes(id))return false;
+  if(d!==data.done||step!==index||!itinerary(d,prefs).path[index]?.[1].split(' ').includes(id))return false;
   (data.days[d]??=[]).push(id);
   if(data.days[d].length===stops.length)data.done++;
   if(!sample?.finalPair)try{storage(sample).setItem(key(sample),JSON.stringify(data))}catch{}
@@ -92,18 +169,18 @@ const Visit=(()=>{
    open(i,choose){shortcut=choose;location.hash=address(sample,i)}
   }}
  }
- function launch(parent,d,index,id,sample,returnToDay,free=null){
+ function launch(parent,d,index,id,sample,returnToDay,free=null,prefs=null){
   let close,played=false;
   function start(level=false){
    close=play(parent,d,index,id,sample,(won,choose,last,action)=>{
     played=played||won;
     if(action==='again'||action==='hard'){start(action==='hard');return}
     returnToDay(played,choose,last,action)
-   },free,level)
+   },free,level,prefs)
   }
   start();return ()=>close()
  }
- function play(parent,d,index,id,sample,returnToDay,free,chessLevel){
+ function play(parent,d,index,id,sample,returnToDay,free,chessLevel,prefs){
   const material=free||TripMaterial.forDay(d,!sample),mode=phrase.indexOf(id),scene=grammar.indexOf(id);
   const frame=document.createElement('iframe'),panel=document.createElement('section');
   panel.className='viewer expedition';panel.setAttribute('role','dialog');
@@ -139,7 +216,7 @@ const Visit=(()=>{
     advanced&&complete?['Tebrikler! Haritayı tamamladın!','Поздравляю! Карта собрана!']:
     praise[index>=0?index:Object.keys(games).indexOf(id)%praise.length];
    const next=free?'К играм':complete?'Открыть открытку':'Продолжить путь';
-   const destination=!free&&!complete?games[CityStory.rec(d,count)][0]:'';
+   const destination=!free&&!complete?games[itinerary(d,prefs,load(sample).days[d]).pick(count)][0]:'';
    const coinText=n=>n%100>=11&&n%100<=14?'монет':n%10===1?'монета':[2,3,4].includes(n%10)?'монеты':'монет';
    frame.inert=true;
    panel.querySelector('div').inert=true;
@@ -151,12 +228,12 @@ const Visit=(()=>{
     '<h2 id="prizeTitle" lang="tr">'+tr+'</h2><p>'+ru+'</p>'+progress+reward+
     '<button class="gold onward">'+next+(destination?' · '+destination:'')+'&nbsp;→</button>'+
     '<button class="playMore">'+(resumeChess?'Доиграть партию':id==='mahjong'?'Ещё в маджонг':'Сыграть ещё раз')+'</button>'+
-    (chessTurn?'<button class="repeatTurn"><span lang="tr">'+chessTurn.phrase+'</span> · Повторить</button>':'')+
+    (chessTurn&&prefs?.listen!==false?'<button class="repeatTurn"><span lang="tr">'+chessTurn.phrase+'</span> · Повторить</button>':'')+
     (free?'':'<button class="toWalk">К карте дня</button>')+'</section></dialog>');
    const dialog=panel.querySelector('.mapPrize');
    const go=action=>{if(!current())return;dialog.close();leave(false,action)};
    dialog.querySelector('.onward').onclick=()=>go(free?'map':'next');
-   if(chessTurn)dialog.querySelector('.repeatTurn').onclick=chessTurn.repeat;
+   if(chessTurn&&prefs?.listen!==false)dialog.querySelector('.repeatTurn').onclick=chessTurn.repeat;
    dialog.querySelector('.playMore').onclick=()=>{
     if(!resumeChess){go('again');return}
     if(!current())return;
@@ -174,7 +251,7 @@ const Visit=(()=>{
   function win(score){
    if(!current()||finished)return;
    finished=true;
-   advanced=!free&&credit(sample,d,index,id);
+   advanced=!free&&credit(sample,d,index,id,prefs);
    const max=purse?.prize??12;
    amount=id==='talk'&&Number.isInteger(score)?Math.max(0,Math.min(max,score)):max;
    if(!sample&&purse){
@@ -202,7 +279,7 @@ const Visit=(()=>{
    const word=material.chosen?.find(([tr])=>start.startsWith(tr+' '));
    if(word)record(word[0],ok)
   }
-  const session={id,material,record,rateLine,history:()=>sample?{}:TripMaterial.history(),scene,win,free:!!free,story:!free,sender:CityStory.sender[d],adaptDialogue:original=>free?original:CityStory.dialogue(d,original),leave:()=>leave(),question:(k,words)=>TripMaterial.question(material,k,words)};
+  const session={id,material,prefs,record,rateLine,history:()=>sample?{}:TripMaterial.history(),scene,win,free:!!free,story:!free,sender:CityStory.sender[d],adaptDialogue:original=>free?original:CityStory.dialogue(d,original),leave:()=>leave(),question:(k,words)=>TripMaterial.question(material,k,words)};
   if(id==='chess'){
    session.chessLevel=chessLevel;
    if(sample?.twelfth&&!sample.shown){sample.shown=true;session.previewChess=true}
@@ -225,19 +302,20 @@ const Visit=(()=>{
   exit.onclick=session.leave;change.onclick=()=>leave(true);
   if(mode>=0){
    let pending=false;
+   const phraseIndex=()=>!free&&index===3?n+2:!free&&index===4?11-n:n;
    window.TilPhraseSession={
-    course:activeCourse,mode,sailing:free?'':d===11?'Кадыкёй → Эминёню':'Почта Босфора',bonus:mode===2,title:mode===2?'Призовое дело':material.title,leave:session.leave,soundOff:false,
+    course:activeCourse,mode,sailing:free?'':d===11?'Кадыкёй → Эминёню':'Почта Босфора',bonus:mode===2,title:mode===2?'Призовое дело':material.title,leave:session.leave,soundOff:prefs?.listen===false,noSpeech:prefs?.speak===false,
     retry(){if(current()&&!finished){n=0;pending=false;frame.contentWindow.location.reload()}},
-    next(){pending=true;return session.question(n,mode===1||mode>=3)},
-    miss(){if(pending)rateLine(material.lines[n%material.lines.length][0],false)},
-    done(helped){if(!current()||!pending||finished)return '';pending=false;if(!helped)rateLine(material.lines[n%material.lines.length][0],true);n++;if(n===10)win();return n+' / 10'}
+    next(){pending=true;return session.question(phraseIndex(),mode===1||mode>=3)},
+    miss(){if(pending)rateLine(material.lines[phraseIndex()%material.lines.length][0],false)},
+    done(helped){if(!current()||!pending||finished)return '';pending=false;if(!helped)rateLine(material.lines[phraseIndex()%material.lines.length][0],true);n++;if(n===10)win();return n+' / 10'}
    };
-   frame.src='../../adventure/phrase-preview/index.html'
-  }else if(scene>=0)frame.src='../../adventure/regatta-grammar/Yor.html';
-  else if(voices.includes(id))frame.src='../../adventure/phrase-preview/voice/index.html#'+id;
-  else if(id==='talk')frame.src='../../adventure/islands/index.html?story=1&v=72';
-  else if(id==='chess'||id==='rubble')frame.src='../../adventure/play/v1/'+(id==='chess'?'chess.html?v=74':'cistern.html');
-  else frame.src='../../practice.html?section='+id+'&v=72';
+   frame.src='../../adventure/phrase-preview/index.html?v=75'
+  }else if(scene>=0)frame.src='../../adventure/regatta-grammar/Yor.html?v=75';
+  else if(voices.includes(id))frame.src='../../adventure/phrase-preview/voice/index.html?v=75#'+id;
+  else if(id==='talk')frame.src='../../adventure/islands/index.html?story=1&v=75';
+  else if(id==='chess'||id==='rubble')frame.src='../../adventure/play/v1/'+(id==='chess'?'chess.html?v=75':'cistern.html?v=75');
+  else frame.src='../../practice.html?section='+id+'&v=75';
   parent.hidden=true;parent.after(panel);panel.append(frame);
   window.scrollTo(0,0);
   return dispose
@@ -284,15 +362,18 @@ const Visit=(()=>{
    printImage(day)+'</pattern></defs>'+cells+'</svg>'+
    '<span><small>'+title+'</small><b>'+(count===6?(large&&move?'<span lang="tr">'+next[4]+'</span><span class="cardTranslation">'+next[3]+'</span>':next[3]):count+' из 6 фрагментов')+'</b></span></'+tag+'>'
  }
- function open(root,n,sample){
+ function open(root,n,sample,prefs=null,configure=null){
   const d=Number(n)-1;
   if(!Number.isInteger(d)||d<0||d>=12||d>load(sample).done){location.replace('#'+route(sample));return}
   let cleanup,selected=0;
+  const {path}=itinerary(d,prefs);
+  const pick=i=>itinerary(d,prefs,load(sample).days[d]).pick(i);
+  const quiet=prefs?.listen===false,silent=prefs?.speak===false;
   const isMarket=d>=4&&d<=7;
-  const street={...(isMarket?market:{}),place:CityStory.topics[d],games:stops.map(s=>s[0])};
+  const street={...(isMarket?market:{}),place:CityStory.topics[d],games:path.map(s=>s[0])};
   const material=TripMaterial.forDay(d,!sample);
   const atlasLink='#'+route(sample);
-  const subtitle=['Общий набор из '+material.words.length+' слов','10 фраз дня','12 фраз с окончаниями','6 фраз на слух','12 фраз для произношения','Диалог по теме дня'];
+  const subtitle=['Общий набор из '+material.words.length+' слов','10 фраз дня','12 фраз с окончаниями',quiet?'Прочитай 10 фраз дня':'6 фраз на слух',silent?'Собери 10 фраз дня':'12 фраз для произношения',silent?'Выбирай реплики по тексту':'Диалог по теме дня'];
   function card(id){
    const [title,art,caption]=games[id];
    return '<button type="button" class="gameTile" data-game="'+id+'"><i aria-hidden="true" class="art '+art+'"></i><span><strong>'+title+'</strong><span>'+(id==='rubble'?(d===6?'У Айя-Софии затопило цистерну. Спаси Мехмета!':'Зов о помощи из цистерны') :caption)+'</span></span></button>'
@@ -300,26 +381,41 @@ const Visit=(()=>{
   function present(moved=false,choosing=false,finishedId=null,action='map'){
    cleanup=null;
    const {step,data}=snapshot(sample,d);
+   // Keep the names of completed stops truthful when the mode changes.
+   street.games=path.map(([label],i)=>{
+    const past=data.days[d]?.[i];
+    if(!past||i<3||i>4)return label;
+    return stops[i][1].split(' ').includes(past)?stops[i][0]:i===3?'Чтение':'Сборка фраз'
+   });
    const done=step===stops.length;
    const finish=done&&(moved||action==='next');
    if(!choosing||shortcut)selected=done?0:step;
    root.className='visitPage'+(isMarket?' marketDay':'')+(choosing?' choosing':'');
    const place=atlas.places[d][3];
    const rehearsal=selected!==step;
-   const rec=CityStory.rec(d,selected),scene=CityStory.scenes[d];
+   const rec=pick(selected),scene=CityStory.scenes[d];
    const stageText=[scene[0],'В записке из '+['кофейни','киоска','булочной','альбома','лавки','лавки','фруктового ряда','парка','такси','мастерской','кассы','каюты'][d]+' есть подсказка. '+scene[1],CityStory.line(d,rec),CityStory.sender[d]+' передаёт сообщение. '+CityStory.line(d,rec),CityStory.line(d,rec),scene[3]];
+   if(quiet&&selected===3)stageText[3]='Прочитай фразы из сообщения. '+CityStory.line(d,rec);
+   if(silent&&selected===4)stageText[4]='Собери ответы из слов. '+CityStory.line(d,rec);
+   if(silent&&selected===5)stageText[5]+=' Выбирай реплики на экране.';
    const fragment=done?6:step;
    const last=data.days[d]?.at(-1);
    const replay=!choosing&&!done&&step===1&&last==='mahjong';
-   const display=finish?(d===11?'Каникулы завершены':'Открытка собрана!'):done&&!choosing?'Прогулка завершена':choosing?stops[selected][0]:games[rec][0];
-   const unlocked=Object.entries(bonus).filter(([,at])=>step>=at).map(([id])=>id);
+   const display=finish?(d===11?'Каникулы завершены':'Открытка собрана!'):done&&!choosing?'Прогулка завершена':choosing?path[selected][0]:games[rec][0];
+   const unlocked=Object.entries(bonus).filter(([name,at])=>step>=at&&!(quiet&&name==='gallery')).map(([id])=>id);
    const prize=unlocked.find(id=>bonus[id]===step);
    const win=last&&!done&&!choosing?'<div class="visitSuccess" role="status">✓ '+games[last][0]+' · Фрагмент '+step+' из 6 получен</div>':'';
    root.innerHTML='<div class="visitBar"><a href="'+atlasLink+'">‹ Карта Стамбула</a><span>'+(trial(sample)?'Без зачёта · ':sample?'Пример · ':'')+'День '+(d+1)+' из 12</span></div>'+
     '<div class="tripTitle"><div><small>'+atlas.section(d)[2]+' · '+place+'</small><h1>'+material.title+'</h1></div><button type="button" class="viewStops">'+(choosing?'К улице':'Все остановки')+'</button></div>'+
     '<div class="visitSpread"><div class="streetWrap">'+Karakoy.art(step,moved,street)+'</div><section class="visitPaper">'+win+(replay?puzzle(d,fragment,moved,false):'')+
-    (finish||done&&!choosing?'':('<small>'+(rehearsal?(selected<step?'Повторение':'Просмотр без зачёта'):(step&&!choosing?'Дальше · ':'')+stops[selected][0]+' · '+(selected+1)+' из '+stops.length)+'</small>'))+
+    (finish||done&&!choosing?'':('<small>'+(rehearsal?(selected<step?'Повторение':'Просмотр без зачёта'):(step&&!choosing?'Дальше · ':'')+path[selected][0]+' · '+(selected+1)+' из '+stops.length)+'</small>'))+
     '<h2>'+display+'</h2><div class="visitBody"></div></section></div>';
+   if(configure){
+    const mode=document.createElement('button');mode.className='editMode';
+    mode.textContent=(prefs?(quiet?'Без звука':'Со звуком')+' · '+(silent?'Без микрофона':'Вслух'):'Звук и речь')+'  ·  Изменить';
+    mode.onclick=configure;
+    root.querySelector('.tripTitle').after(mode)
+   }
    const box=root.querySelector('.visitBody');
    function mapButton(){
     const back=document.createElement('button');back.className='gold';
@@ -332,7 +428,7 @@ const Visit=(()=>{
     box.innerHTML='<p>'+atlas.memories[d]+'</p>'+puzzle(d,6,true,true)+'<p>'+(d===11?'Из двенадцати открыток сложилась роза ветров. Лейла вручает Ольге отремонтированный компас. На обороте гравировка «Artık burası da senin evin» — «Теперь и здесь твой дом».':CityStory.scenes[d+1][0])+'</p>';
     mapButton()
    }else if(choosing){
-    box.innerHTML='<p>'+subtitle[selected]+(selected<5?' · Выбери одну игру':'')+'</p><div class="gameShelf">'+stops[selected][1].split(' ').map(card).join('')+'</div>'+
+    box.innerHTML='<p>'+subtitle[selected]+(selected<5?' · Выбери одну игру':'')+'</p><div class="gameShelf">'+path[selected][1].split(' ').map(card).join('')+'</div>'+
      (selected===0?'<details class="deckPreview"><summary>Слова дня</summary>'+material.words.map(w=>'<div><b lang="tr">'+w.tr+'</b>'+w.ru+'</div>').join('')+'</details>':'')+
      (rehearsal&&!done?'<button class="gold resumeStop">Вернуться к текущей остановке</button>':'')
    }else{
@@ -343,7 +439,7 @@ const Visit=(()=>{
      (done?'':'<details class="deckPreview"><summary>Что пригодится в разговоре</summary>'+material.lines.slice(0,6).map(([tr,ru])=>'<div><b lang="tr">'+tr+'</b> '+ru+'</div>').join('')+'</details>')+
      (replay?'':puzzle(d,fragment,moved,done))+
      (moved&&prize?'<button class="prizeInvite" data-game="'+prize+'">Открыта игра «'+games[prize][0]+'» →</button>':'')+
-     '<div class="stopRail">'+stops.map(([title],i)=>'<button data-pick="'+i+'" class="'+(i<step?'visited':i===step?'current':'ahead')+'"><i>'+(i<step?'✓':i+1)+'</i>'+title+'</button>').join('')+'</div>';
+     '<div class="stopRail">'+street.games.map((title,i)=>'<button data-pick="'+i+'" class="'+(i<step?'visited':i===step?'current':'ahead')+'"><i>'+(i<step?'✓':i+1)+'</i>'+title+'</button>').join('')+'</div>';
     if(done)mapButton();
     if(!done)box.querySelector('.chooseGame').onclick=()=>begin(rec);
     if(replay)box.querySelector('.replayBoard').onclick=()=>{
@@ -356,8 +452,8 @@ const Visit=(()=>{
     box.insertAdjacentHTML('beforeend',unlocked.length?'<div class="treats"><small>Призовые игры · по желанию</small><div class="gameShelf">'+unlocked.map(card).join('')+'</div></div>':'<div class="lockedCase"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg> «Детектив» откроется после фраз</div>')
    }
    function begin(id){
-    if(cleanup||(!stops[selected][1].split(' ').includes(id)&&!unlocked.includes(id)))return;
-    cleanup=launch(root,d,selected,id,sample,present)
+    if(cleanup||(!path[selected][1].split(' ').includes(id)&&!unlocked.includes(id)))return;
+    cleanup=launch(root,d,selected,id,sample,present,null,prefs)
    }
    root.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>begin(b.dataset.game));
    root.querySelectorAll('[data-stop],[data-pick]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.stop??b.dataset.pick);present(false,true)});
@@ -377,5 +473,5 @@ const Visit=(()=>{
   return ()=>cleanup?.()
  }
  function refresh(){delete memory[key(false)]}
- return {open,options,stops,games,credit,load,snapshot,launch,refresh,printView,destination,puzzle}
+ return {day,itinerary,open,options,stops,games,credit,load,snapshot,launch,refresh,printView,destination,puzzle}
 })();

@@ -512,3 +512,36 @@ main:has(.walkSpread){padding-top:16px}
  .albumCount>i{gap:3px}
  .printStack i{padding:2px}
 }
+
+/* Day preferences live outside the game frames. */
+.modeBackdrop{height:100svh;background:linear-gradient(#02181f77,#041921 94%),url(../islands/karakoy.webp) center / cover;border-radius:24px}
+.daySetup{box-sizing:border-box;background:linear-gradient(152deg,#113e40,#051e29 70%);color:var(--light);border:1px solid #dcba7d;border-radius:23px;padding:6px;width:min(438px,100% - 22px);max-width:none;max-height:calc(100dvh - 24px);margin:auto;box-shadow:0 20px 75px #041216b3;overscroll-behavior:contain}
+.daySetup::backdrop{background:#02151cb5;backdrop-filter:blur(5px)}
+.daySetup form{border:1px solid #e4c58d4d;border-radius:17px;padding:0 18px 6px}
+.modeScene{display:flex;flex-direction:column;justify-content:flex-end;margin:0 -18px;padding:42px 18px 15px;background:linear-gradient(90deg,#062328ca,transparent),linear-gradient(transparent,#0b3138f5),url(../islands/karakoy.webp) center 13% / cover;border-radius:16px 16px 0 0}
+.modeScene small{letter-spacing:.11em;font-size:11px}
+.modeScene h2{max-width:320px;margin-top:7px;font-size:clamp(25px,7vw,32px);text-shadow:0 1px 6px #031820}
+.daySetup fieldset{padding:0;border:0;min-width:0;margin:17px 0 0}
+.daySetup legend{padding:0;font-size:17px;font-weight:600}
+.daySetup fieldset div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.daySetup label{position:relative;cursor:pointer}
+.daySetup input{position:absolute;opacity:0}
+.daySetup label span{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;min-height:49px;border:1px solid #90bdbd6b;color:#d8e7e5;border-radius:13px;background:#113940;padding:5px;font-size:15px;line-height:1.2}
+.daySetup input:checked+span{color:#fff1ca;border-color:#f3cd87;background:#1e554e;box-shadow:inset 0 0 14px #b2d08914}
+.daySetup input:checked+span:before{content:'✓';color:#ffda91;margin-right:5px}
+.daySetup input:focus-visible+span{outline:2px solid #88fff1;outline-offset:2px}
+.daySetup p{font-size:14px;line-height:1.4;margin:17px 0 12px;min-height:4.2em}
+.daySetup .gold,.modeCancel{width:100%}
+.daySetup .gold:disabled{background:#315052;border:1px solid #74908b;color:#ccdcda;box-shadow:none;cursor:default}
+.modeCancel{color:var(--mist);font-size:14px;margin-top:3px}
+.editMode{display:block;font-size:14px;color:var(--gold);padding:0;margin:-12px 0 9px;text-align:left}
+@media(max-height:640px),(max-width:358px){
+ .modeScene{padding:18px 14px 10px;margin:0 -12px}
+ .daySetup form{padding-inline:12px}
+ .daySetup fieldset{margin-top:12px}
+ .daySetup legend{font-size:15px}
+ .daySetup label span{font-size:14px;min-height:45px}
+ .daySetup p{margin:12px 0 8px;font-size:13px}
+ .editMode{margin-top:-5px;font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){.daySetup[open]{animation:mapArrival .32s ease-out}}
