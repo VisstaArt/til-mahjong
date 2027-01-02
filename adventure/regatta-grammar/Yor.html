@@ -1191,6 +1191,10 @@ function next(){
      if(!lost)outing.win();
      $('#continue').hidden=lost;$('#continue').textContent=outing.free?'К теме':'К прогулке';return
     }
+    if(!lost&&window.frameElement){
+     const prize=window.parent.PhrasePurse?.finishGame?.(g);
+     if(prize)$('#score').textContent=prize+' · '+$('#score').textContent
+    }
     $('#continue').hidden=lost||index>=path.length-1;
     $('#continue').textContent=index===11?'К практике':'Следующий этап';
     return;

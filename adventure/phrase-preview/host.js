@@ -84,6 +84,7 @@ function openPhraseGame(mode) {
         meta.bestCombo=Math.max(meta.bestCombo||0,best);
         saveFerryMeta(meta);
         if(typeof dayBlockDone==="function")dayBlockDone("phrases");
+        if(window.PhrasePurse)return "Harika!"+roundPrize(window.PhrasePurse.stamp());
       }
       return credit?"✓ "+earned+" / "+done:"С помощью";
     }

@@ -313,21 +313,22 @@ main:has(.walkSpread){padding-top:16px}
 .puzzleView{display:flex;align-items:center;text-align:left;width:100%;gap:15px;border-top:1px solid #cbb47a4d;border-bottom:1px solid #cbb47a4d;padding:13px 0;margin:5px 0 14px;color:#fff2d5}
 .puzzleView small{font-size:10px;display:block;line-height:1.55;letter-spacing:.11em}
 .puzzleView b{display:block;margin-top:4px;font:normal 20px/1.2 Georgia,serif}
-.pieces{display:grid;position:relative;isolation:isolate;flex:none;width:31%;aspect-ratio:490/330;grid-template:1fr 1fr/repeat(3,1fr);border-radius:5px;background:#13373b;box-shadow:0 0 0 2px #09242e,0 0 0 3px #c09b5f,0 5px 15px #0005;transform:rotate(-3deg)}
-.pieces i{position:relative;background:radial-gradient(ellipse at center,#f9ce7f44 0 2%,transparent 4%),repeating-linear-gradient(47deg,transparent 0 4px,#dfb9730a 4px 5px);box-shadow:inset 0 0 0 .6px #f7ca7059}
-.pieces .revealed{background:none;overflow:hidden}
-.pieces .revealed:before{content:'';position:absolute;left:var(--x);top:var(--y);width:940.4082%;height:620.6061%;background:url(../islands/old-town.webp) 0 0/100% 100%}
-.pieces .revealed:after{position:absolute;content:'';inset:0;box-shadow:inset 0 0 0 .7px #fff4bc99}
+.pieces{display:block;flex:none;width:31%;height:auto;aspect-ratio:490/330;overflow:visible;border-radius:4px;background:#0b3037;box-shadow:0 0 0 2px #09242e,0 0 0 3px #c09b5f,0 5px 15px #0005;transform:rotate(-3deg)}
+.pieces path{stroke:#caa468;stroke-width:2;stroke-linejoin:round;transform-box:fill-box;transform-origin:center}
+.pieces .waiting{stroke:#9e916e}
+.pieces .revealed{stroke:#ffecbc}
+.pieces .justFound{stroke:#fff4bd;stroke-width:4}
 .puzzleView.complete{flex-direction:column;text-align:center;margin-block:16px 20px;gap:18px;padding-block:25px}
 .complete .pieces{width:90%;box-shadow:0 0 0 6px #fff2cc,0 0 0 7px #ffce83,0 12px 30px #01080c}
-.complete .revealed:after{opacity:0}
+.complete .revealed{stroke:transparent}
 .puzzleView.complete b{font-size:28px}
+.puzzleView.complete .cardTranslation{display:block;font:16px/1.5 var(--font);color:#d1e2df;margin-top:4px}
 @media(prefers-reduced-motion:no-preference){
  .pieces .justFound{animation:pieceIn 1.1s cubic-bezier(.16,.65,.3,1) both;z-index:3}
  .complete .pieces{animation:presentMap 1.8s ease-in-out both}
- .complete .revealed:after{transition:opacity .6s;animation:joinMap 1.7s ease-out both}
- @keyframes pieceIn{from{opacity:0;transform:translate(30%,-100%) rotate(25deg) scale(1.7);filter:brightness(3)}65%{filter:brightness(1.65);box-shadow:0 0 24px #ffe08b}to{transform:none;opacity:1}}
- @keyframes joinMap{0%,65%{opacity:1}to{opacity:0}}
+ .complete .revealed{animation:joinMap 1.7s ease-out both}
+ @keyframes pieceIn{from{opacity:0;transform:translate(0,-35%) rotate(15deg) scale(1.36)}35%{opacity:1;filter:brightness(1.18) drop-shadow(0 10px 13px #0009)}75%{transform:none;filter:brightness(1.35) drop-shadow(0 0 9px #ffd87e)}to{transform:none;opacity:1;filter:none}}
+ @keyframes joinMap{0%,65%{stroke:#ffecbc}to{stroke:transparent}}
  @keyframes presentMap{0%,45%{transform:scale(.85) rotate(-5deg)}78%{box-shadow:0 0 0 6px #fff1bd,0 0 40px #ffd865b5}to{transform:rotate(-3deg)}}
 }
 .topicShelf{margin:22px auto;max-width:680px}
@@ -389,30 +390,50 @@ main:has(.walkSpread){padding-top:16px}
  #screen .card:not(.choices .card) p{font-size:14px}
 }
 
-/* The day map comes forward as a new piece lands. */
-.mapPrize{position:absolute;inset:0;overflow:auto;display:grid;padding:16px;background:radial-gradient(ellipse at center,#0b434acc,#02161df7);backdrop-filter:blur(5px);z-index:1}
-.mapPrize section{width:min(100%,398px);margin:auto;text-align:center;padding:clamp(18px,5vw,30px);border:1px solid #f6d99da6;border-radius:24px;background:radial-gradient(ellipse at 50% 47%,#19525b,#082833 75%);box-shadow:inset 0 0 0 5px #07232e,inset 0 0 0 6px #c0995433,0 18px 44px #0006}
-.mapPrize h2{font:normal clamp(28px,6vw,36px)/1.08 var(--font);color:#fff0bf;text-wrap:balance}
-.mapPrize p{font-size:15px;margin:9px auto 0}
-.mapPrize .puzzleView{flex-direction:column;text-align:center;border:none;gap:23px;margin:12px 0;padding:16px 0 8px}
-.mapPrize .pieces{width:min(78%,38svh);box-shadow:0 0 0 4px #fce8b4,0 0 0 6px #987139,0 8px 20px #00131b99}
-.mapPrize .puzzleView b{font:normal 23px/1.2 var(--font);white-space:normal;color:var(--light)}
+/* Keep the game underneath the award until the player chooses a destination. */
+.mapPrize{color:var(--light);width:min(394px,100% - 24px);margin:auto;max-width:none;max-height:calc(100dvh - 24px);overflow:auto;text-align:center;padding:6px;background:radial-gradient(ellipse at 50% 40%,#1a5355,#092c36 62%,#051f2a);box-shadow:0 25px 64px #0009,0 0 48px #efb4461f;border:1px solid #dbba7d;border-radius:25px;overscroll-behavior:contain}
+.mapPrize::backdrop{background:radial-gradient(ellipse at center,#03182177,#02131dee);backdrop-filter:blur(4px)}
+.mapPrize section{position:relative;padding:clamp(13px,2.4svh,24px) clamp(12px,4vw,24px) 9px;border:1px solid #d6b77c59;border-radius:19px}
+.mapPrize .prizeLine{display:flex;gap:12px;align-items:center;justify-content:center;color:#e9ca91;text-transform:uppercase;font-size:11px;font-weight:600;letter-spacing:.19em}
+.prizeLine:before,.prizeLine:after{content:"";width:42px;height:1px;background:linear-gradient(90deg,transparent,#efc781)}
+.prizeLine:after{transform:rotate(180deg)}
+.mapPrize h2{font:normal clamp(26px,6.5vw,32px)/1.06 var(--font);color:#ffedbd;text-wrap:balance;margin:10px auto 5px}
+.mapPrize p{font-size:14px;color:#d1e4e3;margin:0}
+.mapPrize .puzzleView{flex-direction:column;text-align:center;border:none;gap:14px;margin:0;padding:clamp(12px,2.8svh,25px) 0 0}
+.mapPrize .pieces{width:min(82%,35svh);box-shadow:0 0 0 3px #fce8b4,0 0 0 5px #987139,0 8px 22px #00131bdd;transform:rotate(-2deg)}
+.mapPrize .puzzleView b{font:normal 21px/1.15 var(--font);white-space:normal;color:var(--light);margin:0}
 .mapPrize small{color:var(--gold);text-transform:uppercase}
-.mapPrize .gold{width:100%;min-height:50px;color:#0b2930;font-size:16px;padding:9px;position:relative;overflow:hidden}
-.visitPage .visitPaper{scroll-margin-top:clamp(22px,17svh,145px)}
-@media(prefers-reduced-motion:no-preference){
- .mapPrize section{animation:mapArrival .45s ease-out both}
- .mapPrize .justFound{animation-delay:.35s}
- .mapPrize .gold:after{content:"";position:absolute;inset:auto 0 0;height:4px;background:#87510e8c;transform-origin:left;animation:mapTimer 3.8s linear forwards}
- @keyframes mapTimer{from{transform:scaleX(0)}to{transform:scaleX(1)}}
- @keyframes mapArrival{from{opacity:0;transform:translateY(12px) scale(.97)}}
+.winCoins{display:flex;gap:10px;align-items:center;justify-content:center;margin:clamp(9px,1.9svh,18px) auto;padding:9px 0;border-block:1px solid #edd9a341;background:linear-gradient(90deg,transparent,#154846,transparent)}
+.winCoins i{display:grid;place-items:center;width:32px;height:32px;color:#ffe89a;font:normal 22px/1 Georgia;text-shadow:0 1px 2px #643800;border:1px solid #fff5b2;border-radius:50%;background:linear-gradient(145deg,#e29530,#a56009 45%,#ffdf72);box-shadow:0 2px 0 #6c3c07,inset 0 0 0 2px #ffda72,inset 0 0 0 3px #9e671e,0 0 13px #ffca5c69}
+.winCoins strong{color:#ffdd8b;font-size:19px}
+.winCoins span{font-size:13px;border-left:1px solid #e7c58966;padding-left:10px;color:#d2e6de}
+.mapPrize button{width:100%;font-size:16px;white-space:normal;min-height:46px;padding:9px}
+.mapPrize .gold{color:#0b2930}
+.mapPrize .playMore{margin-top:9px;border:1px solid #e8c68c91;background:#082e35;border-radius:14px;color:#ffe1a5}
+.mapPrize .toWalk{color:#d1e3e3;font-size:14px}
+@media(max-height:560px) and (min-width:610px){
+ .mapPrize:has(.pieces){width:min(670px,100% - 24px)}
+ .mapPrize:has(.pieces) section{padding:14px 18px;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:center}
+ .mapPrize:has(.pieces) section>*{grid-column:2}
+ .mapPrize section .puzzleView{grid-row:1/8;grid-column:1;padding:0}
+ .mapPrize .pieces{width:75%}
+ .mapPrize h2{font-size:23px}
 }
-.tileAward{text-align:center;margin:0 0 12px;color:var(--mist);font-size:14px}
-.tileAward strong{display:block;font:normal clamp(25px,5.6vw,32px)/1.15 var(--font);color:var(--gold);margin:0 0 4px;text-wrap:balance}
-.tileAward div{font-size:16px;color:#a2f2d5;margin-top:10px;font-weight:600}
-.tileAward+.puzzleView{justify-content:center;padding:18px 0;margin-bottom:18px}
-.tileAward+.puzzleView .pieces{width:42%}
+@media(prefers-reduced-motion:no-preference){
+ .mapPrize[open]{animation:mapArrival .36s ease-out both}
+ .mapPrize .justFound{animation-delay:.28s}
+ .mapPrize .winCoins i{animation:coinTurn .9s ease-out .68s both}
+ @keyframes coinTurn{from{opacity:0;transform:translateY(-12px) rotateY(260deg)}to{opacity:1;transform:none}}
+ @keyframes mapArrival{from{opacity:0;transform:translateY(12px) scale(.96)}}
+}
 .visitPaper .replayBoard{width:100%;border:1px solid #eabe768c;color:#ffe6b6;border-radius:14px;min-height:48px;margin-top:9px;background:#0a333b}
-.expedition .gamePraise{white-space:normal;text-align:center;padding-block:5px;line-height:1.12}
-.gamePraise [lang=tr]{display:block;font:normal clamp(18px,4vw,23px)/1.15 var(--font);color:#ffe29d}
-.gamePraise small{display:block;color:#daece7;font-size:12px;letter-spacing:0;text-transform:none}
+
+@media(max-height:665px) and (max-width:609px){
+ .mapPrize section{padding:10px 12px 4px}
+ .mapPrize .puzzleView{gap:9px;padding-top:13px}
+ .mapPrize .pieces{width:min(70%,29svh)}
+ .mapPrize h2{font-size:24px;margin:6px auto 3px}
+ .mapPrize .winCoins{margin:7px auto;padding:6px 0}
+ .mapPrize button{font-size:14px;min-height:44px;padding:6px}
+ .mapPrize .playMore{margin-top:6px}
+}

@@ -1467,6 +1467,11 @@ function showRoundResult(saved) {
       (unlockedNow && next ? ` Открыта ступень «${next.title}» — Памук теперь ${next.where}!` : "") +
       (level.gate && nextTopic && isTopicUnlocked(nextTopic.id) ? ` А ещё открыта новая тема: «${nextTopic.title}»!` : "")
     : `Памук всё ещё ${level.where}. Собрано ${round.index} из ${round.queue.length}. Попробуй ещё раз!`;
+  if(saved&&window.PhrasePurse){
+    round.prizeRun??=window.PhrasePurse.stamp();
+    document.getElementById("grammar-round-title").textContent="Harika! Pamuk kurtuldu!";
+    document.getElementById("grammar-round-text").textContent="Памук спасена! "+document.getElementById("grammar-round-text").textContent+roundPrize(round.prizeRun);
+  }
   const nextBtn = document.getElementById("grammar-round-next-btn");
   const canNext = saved && topicId !== "review" && next && isLevelUnlocked(topicId, next.n);
   nextBtn.classList.toggle("hidden", !canNext);

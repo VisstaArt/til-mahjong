@@ -835,11 +835,21 @@ function stopTimer() {
   timerHandle = null;
 }
 
+// In the cabinet the host owns rewards. Standalone word games use the same purse.
+let mahjongRun;
+function roundPrize(run,amount=12) {
+  const purse=window.PhrasePurse;
+  if(!purse||!run||window.frameElement?.hasAttribute("data-expedition"))return "";
+  purse.earn(run,amount);
+  const header=document.querySelector("header .purse");
+  if(header)header.innerHTML="<i></i>"+purse.balance();
+  return " · +"+amount+" монет · Баланс "+purse.balance();
+}
 function endGame() {
   stopTimer();
   const m = String(Math.floor(seconds / 60)).padStart(2, "0");
   const s = String(seconds % 60).padStart(2, "0");
-  winStatsEl.textContent = `Время: ${m}:${s} · Ходы: ${moves}`;
+  winStatsEl.textContent = `Время: ${m}:${s} · Ходы: ${moves}`+roundPrize(mahjongRun);
   winScreenEl.classList.remove("hidden");
   if (typeof dayBlockDone === "function") dayBlockDone("words");
 }
@@ -864,6 +874,7 @@ function returnFromRound(){
 }
 
 function newGame() {
+  mahjongRun=window.PhrasePurse?.stamp();
   const deck = getMahjongDeck();
   if (!deck.length) {
     generateProgressEl.textContent = "Для маджонга нужны слова в начальной форме. Выбери ещё слова в каталоге.";

@@ -361,6 +361,7 @@ function note(){
 function resetSelection(){
  selected=marker=-1;bad=false;help=0;message='';
 }
+let matchPrize='';
 function prepare(keep=false){
  resetSelection();
  moves=legal(s);
@@ -369,6 +370,9 @@ function prepare(keep=false){
   goals=targets(s,moves,historyList,topic);idx=0
  }
  if(result)goals=[];
+ if(!outing&&!keep&&result==='Мат. Вы выиграли!'&&window.frameElement){
+  matchPrize=window.parent.PhrasePurse?.finishGame?.(historyList)||''
+ }
  save()
 }
 function coord(cell){const i=viewSquare(cell);return 'translate('+(i%8*100)+'%,'+((i>>3)*100)+'%)'}
@@ -402,7 +406,7 @@ function refresh(){
  $('turn').textContent=result?'Итог':busy?'Ход Лейлы…':(check?'Шах! ':'')+(selected>=0?pieceNames[Math.abs(s.b[selected])]+' · чёрные':'Ваш ход · чёрные');
  $('turn').className=check?'warning':'';
  $('last').textContent=last?phrase(last.topic,last.z).tr:'';
- $('message').textContent=result?'Начните новую партию или вернитесь на ход назад.':message||note();
+ $('message').textContent=result?(result==='Мат. Вы выиграли!'&&matchPrize||'Начните новую партию или вернитесь на ход назад.'):message||note();
  $('undo').disabled=busy||!last;
  $('prev').disabled=$('next').disabled=locked||goals.length<2;
  $('new').disabled=$('rules').disabled=$('showGuide').disabled=$('lesson').disabled=busy;
@@ -547,7 +551,7 @@ $('undo').onclick=()=>{
 $('rules').onclick=()=>$('info').showModal();$('close').onclick=()=>$('info').close();
 $('new').onclick=()=>$('fresh').showModal();$('cancel').onclick=()=>$('fresh').close();
 function openGame(level){
- stop();deep=level;historyList=[];s=start();
+ stop();matchPrize='';deep=level;historyList=[];s=start();
  const options=legal(s);
  lastMove=leyla(s,options,deep);
  s=apply(s,lastMove);

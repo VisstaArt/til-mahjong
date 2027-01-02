@@ -113,6 +113,14 @@ function run(){
  if(id==='today'||id==='walk'||(id==='go'&&detail==='day')){
   location.replace('#outing/'+Math.min(12,Visit.load(false).done+1));return
  }
+ if(id==='finish'&&detail==='postcard'){
+  document.title='Первая открытка · LingQuest';
+  app.innerHTML='<main id="visit"></main>';
+  releaseAtlas=Visit.open(app.querySelector('#visit'),1,{finalPair:true,shown:true,postcard:true,done:1,days:{}});
+  const card=app.querySelector('.puzzleView.complete');
+  requestAnimationFrame(()=>{if(card?.isConnected&&innerWidth<736)card.scrollIntoView({block:'center'})});
+  return
+ }
  if(id==='finish'&&detail==='mahjong'){
   document.title='Последняя пара · LingQuest';
   app.innerHTML='<main id="visit"></main>';

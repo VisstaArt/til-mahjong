@@ -109,5 +109,17 @@ window.PhrasePurse=(()=>{
   data.spent=[id,...data.spent].slice(0,64);data.coins-=price;write(data);return true
  }
  const stamp=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
- return {hasClaim:id=>read().claims.includes(id),earn,spend,price,prize,stamp,balance:()=>read().coins,used:id=>read().spent.includes(id)}
+ // Legacy games rendered by the standalone menu can repaint a finish
+ // multiple times. Pay only for the first paint of that round.
+ const receipts=new WeakMap();
+ function finishGame(game){
+  if(!receipts.has(game)){
+   earn(stamp());
+   receipts.set(game,'Harika!  +'+prize+' монет');
+   const header=typeof document!=='undefined'&&document.querySelector?.('header .purse');
+   if(header)header.innerHTML='<i></i>'+read().coins
+  }
+  return receipts.get(game)
+ }
+ return {finishGame,hasClaim:id=>read().claims.includes(id),earn,spend,price,prize,stamp,balance:()=>read().coins,used:id=>read().spent.includes(id)}
 })();

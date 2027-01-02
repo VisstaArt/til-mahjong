@@ -1576,6 +1576,7 @@ function finishVoyage() {
   meta.bestCombo = Math.max(meta.bestCombo || 0, ferry.bestCombo);
   saveFerryMeta(meta);
   ferrySfx("horn");
+  const payment=window.PhrasePurse?roundPrize(window.PhrasePurse.stamp()):"";
   const arrived = ferry.arrivedAt;
   const best = ferry.bestCombo;
   let extra = starsHtml(stars);
@@ -1585,8 +1586,8 @@ function finishVoyage() {
   if (typeof dayBlockDone === "function") dayBlockDone("phrases");
   showFerryOverlay({
     emoji: arrived ? arrived.emoji : "⚓",
-    title: arrived ? `Причалили: ${arrived.name}!` : "Рейс пройден!",
-    text: `Рейс №${meta.voyages}. Корпус цел: ${stars} из ${FERRY_GLASSES}. Лучшая серия: 🔥 ${best}`,
+    title: "Tebrikler! Vardık!",
+    text: (arrived ? `Причалили к пристани «${arrived.name}»! ` : "Рейс пройден! ")+`Рейс №${meta.voyages}. Корпус цел: ${stars} из ${FERRY_GLASSES}. Лучшая серия: 🔥 ${best}`+payment,
     extra,
     goLabel: "Следующий рейс ▶",
     onGo: showVoyageIntro,

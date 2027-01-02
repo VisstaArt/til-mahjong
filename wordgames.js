@@ -155,7 +155,7 @@ function wgOpen(id) {
   const game = WORD_GAMES.find((g) => g.id === id);
   wgToken++;
   wgVoiceId++;
-  wg = { id, review: new Map(), token: wgToken, score: 0, combo: 0, bestCombo: 0 };
+  wg = { id, run:window.PhrasePurse?.stamp(), review: new Map(), token: wgToken, score: 0, combo: 0, bestCombo: 0 };
   const screen=document.getElementById("screen-word-game");
   screen.dataset.game=id;
   screen.style.setProperty("--advance","0%");
@@ -209,7 +209,7 @@ function wgFinish({ emoji, title, text, extra = "", counts = true }) {
     const tr=document.createElement("span"),ru=document.createElement("small");
     tr.lang="tr";
     tr.textContent=({search:"Harika! Tüm kelimeleri buldun!",cross:"Tebrikler! Bulmacayı çözdün!",listen:"Aferin! Turu tamamladın!",rain:"Harika! Yağmuru atlattın!"})[id]||"Tebrikler!";
-    ru.textContent=title;
+    ru.textContent=title+(typeof roundPrize==="function"?roundPrize(wg.run):"");
     heading.replaceChildren(tr,ru);
   }
   document.getElementById("wg-card-text").textContent = text;

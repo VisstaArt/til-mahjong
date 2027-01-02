@@ -613,6 +613,11 @@ function finishDialogueRun() {
   document.getElementById("dialogue-replay-role-btn").textContent = next >= 5 ? "Ещё раз (живой разговор)" : `Дальше: ступень ${next} ▶`;
   document.getElementById("dialogue-next-btn").classList.toggle("hidden", !getNextDialogueInTopic());
   document.getElementById("dialogue-finished").classList.remove("hidden");
+  if(passed&&window.PhrasePurse){
+    run.prizeRun??=window.PhrasePurse.stamp();
+    title.insertAdjacentHTML("afterbegin",'<strong lang="tr" style="display:block;font-size:1.45em">Tebrikler!</strong>');
+    title.append(roundPrize(run.prizeRun,Math.max(0,12-2*run.misses)));
+  }
   if (typeof dayBlockDone === "function") dayBlockDone("dialogue");
 }
 

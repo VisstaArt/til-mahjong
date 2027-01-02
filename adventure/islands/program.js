@@ -204,7 +204,7 @@ const program=(()=>{
    trip.pending=false;state.at[d.id]=i+1;
    if(i+1===d.turns.length){
     DialogueAwards.finish(state.scores,d.id);state.done[d.id]=true;trip.scene='arrival';
-    if(visit)visit.win();else if(dailyId===d.id)Daily.creditTalk(d.id,state.scores[d.id].last)
+    if(visit)visit.win(state.scores[d.id].last.amount);else if(dailyId===d.id)Daily.creditTalk(d.id,state.scores[d.id].last)
    }
    draw();notice('Верно!');return true
   }

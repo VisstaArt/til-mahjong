@@ -564,7 +564,8 @@ function pic(i){
 function wallet(){$('wallet').innerHTML=icon('star')+stars;$('wallet').setAttribute('aria-label','Звёзд '+stars)}
 function finish(txt){
  if(st.won)return;
- st.won=txt;stars++;wallet();endPanel();glow($('wallet'))
+ const reward=window.frameElement&&!window.frameElement.hasAttribute('data-expedition')&&window.parent.PhrasePurse?.finishGame?.(st);
+ st.won=reward?reward+' · '+txt:txt;stars++;wallet();endPanel();glow($('wallet'))
 }
 function endPanel(){
  status(st.won+'  ·  +1 ★');tools.replaceChildren();

@@ -530,6 +530,10 @@ function sync(){
   const win=g.state==='win';
   if(win&&!locked&&window.frameElement?.hasAttribute('data-expedition'))window.parent.LingQuestVisit?.win();
   note.textContent=locked?(win?'Выход уже рядом!':'Третья ошибка…'):win?'Четыре прохода открыты. Ошибок за путь — '+g.errors+'.':'Вы освободили проходов — '+Math.floor(g.step/3)+' из 4. '+g.q[5];
+  if(win&&!locked&&window.frameElement&&!window.frameElement.hasAttribute('data-expedition')){
+   const prize=window.parent.PhrasePurse?.finishGame?.(g);
+   if(prize)note.textContent=prize+' · '+note.textContent
+  }
   if(!locked)action(1393,755,'Начать сначала',fresh);
  }
 }
