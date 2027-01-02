@@ -1,7 +1,7 @@
 'use strict';
 // Independent sessions reuse the real dictionary. The story never advances here.
 const TopicGames=(()=>{
- const groups={mix:'mahjong race radio message mirror safe',words:Visit.stops[0][1],study:Visit.stops[1][1],ears:Visit.stops[3][1],speak:Visit.stops[4][1]};
+ const groups={shops:'',scenes:'',mix:'mahjong race radio message mirror safe',words:Visit.stops[0][1],study:Visit.stops[1][1],ears:Visit.stops[3][1],speak:Visit.stops[4][1]};
  const section=id=>id==='review'?'words':Object.hasOwn(groups,id)?id:groups.words.split(' ').includes(id)?'words':null;
  function pack(rows,words){
   const seen=new Set(),rus=new Set();
@@ -57,7 +57,86 @@ const TopicGames=(()=>{
   render();
   return ()=>close?.()
  }
+ // A dialogue is the source of every line. Keep a predictable set on replay.
+ const shops=[
+  ['leyla-plan','Планы на субботу','Договорись с Лейлой, где встретиться и куда пойти за покупками.'],
+  ['avm','В торговом центре','Спроси, как найти нужный отдел.'],
+  ['sadece-bakiyorum','Я просто смотрю','Ответь продавцу и объясни, что пока присматриваешься.'],
+  ['primerka','Платье на свадьбу','Уточни свой размер, найди примерочную и попроси платье поменьше.'],
+  ['pamuklu','Хлопковая рубашка','Расскажи, какую ткань ты ищешь, и выбери рубашку.'],
+  ['sandalet','Летняя обувь','Примерь сандалии и выбери цвет.'],
+  ['degisim','Другой свитер','Объясни, почему хочешь обменять покупку, и узнай, когда появится нужный цвет.'],
+  ['kuyumcu','Подарок Лейле','Помоги Ольге подобрать серьги для подруги.'],
+  ['kuru-temizleme','В химчистке','Уточни, когда можно забрать вещи.'],
+  ['camasir-hazir-mi','Заказ готов?','Вернись за вещами и разберись, что произошло с заказом.'],
+  ['kuafor-randevu','Запись в салон','Согласуй удобное время по телефону.'],
+  ['kuafor','В парикмахерской','Объясни мастеру, какую причёску ты хочешь.']
+ ];
+ function cityPack(dialogues,i){
+  const [slug,title]=shops[i],id='pokupki-'+slug,dialog=dialogues.find(x=>x.id===id);
+  const rows=pack(dialog.turns,false).filter(([tr])=>tr.length<=78);
+  if(rows.length<3)throw Error(id);
+  return {id,title,words:[],lines:rows.slice(0,12),turns:dialog.turns.length}
+ }
+ function city(root){
+  const key=activeCourse.key('lq.cabinet.shops.v1');
+  let close,bank,data,progress={},i=0;
+  const abort=new AbortController();
+  try{progress=JSON.parse(localStorage.getItem(key))||{};if(shops[progress.index])i=Number(progress.index)}catch{}
+  const save=()=>{try{localStorage.setItem(key,JSON.stringify({...progress,index:i}))}catch{}};
+  function draw(){
+   data=cityPack(bank,i);
+   root.innerHTML='<label for="sceneList">Разговоры Ольги · '+shops.filter(([slug])=>progress[slug+'-talk']).length+' из 12</label><select id="sceneList"></select><section class="modelSample"><small>Сцена '+(i+1)+' / 12</small><h2>'+shops[i][1]+'</h2><p>'+shops[i][2]+'</p></section><div class="gameShelf"></div>';
+   const select=root.querySelector('select');
+   shops.forEach(([slug,title],j)=>select.add(new Option((progress[slug+'-talk']?'✓ ':'')+(j+1)+'. '+title,j)));
+   select.value=i;select.onchange=()=>{i=Number(select.value);save();draw()};
+   const shelf=root.querySelector('.gameShelf');
+   for(const [id,caption] of [['maze','Собери реплики'],['radio','Узнай перевод на слух'],['mirror','Проговори фразы'],['talk',data.turns+' реплик']]){
+    const [name,art]=Visit.games[id],slug=shops[i][0]+'-'+id;
+    const b=document.createElement('button');b.className='gameTile'+(progress[slug]?' studioDone':'');
+    b.innerHTML='<i class="art '+art+'" aria-hidden="true"></i><span><strong>'+(id==='talk'?'Разговор':name)+'</strong><span>'+caption+'</span></span>';
+    b.onclick=()=>{close=Visit.launch(root,0,-1,id,false,won=>{close=null;if(won){progress[slug]=true;save()}draw()},data)};
+    shelf.append(b)
+   }
+   if(progress[shops[i][0]+'-talk']){
+    const next=shops.findIndex(([slug])=>!progress[slug+'-talk']);
+    const button=document.createElement('button');button.className='gold';
+    button.textContent=next<0?'Все разговоры пройдены · К играм':'Дальше · '+shops[next][1]+' →';
+    button.onclick=()=>{if(next<0){location.hash='free';return}i=next;save();draw();window.scrollTo(0,0)};
+    root.append(button)
+   }
+  }
+  async function load(){
+   root.textContent='Открываю разговоры…';
+   try{
+    const res=await fetch('../../assets/dialogues/pokupki-servis.json',{signal:abort.signal});
+    if(!res.ok)throw Error('offline');
+    bank=(await res.json()).dialogues;
+    if(!abort.signal.aborted)draw()
+   }catch{
+    if(abort.signal.aborted)return;
+    root.textContent='Не удалось открыть разговоры. ';
+    const b=document.createElement('button');b.textContent='Повторить';b.onclick=load;root.append(b)
+   }
+  }
+  load();return ()=>{abort.abort();close?.()}
+ }
  function open(root,code){
+  if(code==='shops')return city(root);
+  if(code==='scenes'){
+   root.innerHTML='<label for="daySelect">Сюжет и фразы</label><select id="daySelect"></select><div class="gameShelf"></div>';
+   const select=root.querySelector('select'),shelf=root.querySelector('.gameShelf');
+   let close;
+   CityStory.scenes.forEach((v,d)=>select.add(new Option(IstanbulAtlas.title(d),d)));
+   select.value='4';
+   for(const id of ['bridge','balloon','race','chess']){
+    const [name,art,tip]=Visit.games[id],b=document.createElement('button');
+    b.className='gameTile';b.innerHTML='<i class="art '+art+'" aria-hidden="true"></i><span><strong>'+name+'</strong><span>'+tip+'</span></span>';
+    b.onclick=()=>{const d=Number(select.value);close=Visit.launch(root,d,-1,id,false,()=>{close=null},TripMaterial.forDay(d))};
+    shelf.append(b)
+   }
+   return ()=>close?.()
+  }
   if(code==='mix')return workshop(root);
   const key=section(code),words=key==='words',dir=words?'words':'phrases',path='../../assets/'+dir+'/';
   const storeKey=activeCourse.key('lq.cabinet.topic.'+dir);
@@ -126,5 +205,5 @@ const TopicGames=(()=>{
   }
   start();return ()=>{abort.abort();close?.()}
  }
- return {open,section,pack}
+ return {open,section,pack,cityPack,shops}
 })();

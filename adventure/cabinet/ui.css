@@ -335,3 +335,7 @@ main:has(.walkSpread){padding-top:16px}
 @keyframes shopGleam{0%,60%{opacity:0;transform:translateX(-24%)}74%{opacity:1}96%,100%{opacity:0;transform:translateX(45%)}}
 .deckPreview b{min-width:46%}
 .deckPreview div{line-height:1.32}
+.shopWindow{background-image:url(shops.webp);background-size:cover;background-position:right top}
+.topicShelf .modelSample:has(p:not([lang])){background-color:#022630}
+.modelSample:before{background-size:auto,max(100%,430px) max(205%,430px)}
+.topicShelf>.gold{width:100%}

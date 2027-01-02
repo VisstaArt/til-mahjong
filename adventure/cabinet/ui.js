@@ -29,8 +29,8 @@ const paths={words:'Слова',phrases:'Фразы',grammar:'Грамматик
 const exhibits={
   words:[['catalog','Мой словарь','Темы, подгруппы и уровни','butterfly'],['mahjong','Маджонг','Выбери форму и число костяшек','tiles'],['search','Найди слова','По прямой и диагонали','search'],['cross','Кроссворд','Заполни пересечения','cross'],['rain','Слова падают','В своём темпе или на время','rain'],['listen','Слушай и найди','Узнай слово по звучанию','listen']],
   phrases:[['list','Разговорник','Темы и списки фраз','book'],['study','Изучение','Пароход, Бриллианты, Лабиринт, Записка','jewel'],['ears','На слух','Перехват и письмо','radio'],['speak','Вслух','Зеркало, Пробуждение и Сейф','mirror']],
-  grammar:[['rules','Темы и памятки','Выбери ступень и потренируй форму','paper'],['race','Регата','Собери глагол и обгони соперников','sea'],['chess','Коты Галаты','Существительные и глаголы','chess']],
-  dialogues:[['talks','Все диалоги','Выбери тему, уровень и роль','talk'],['story','История Ольги','Разговоры в Стамбуле','street'],['island','На Принцевы острова','Разговорный квест','sea'],['rubble','Завал','Понимание ситуации и выбор реплики','rubble']]
+  grammar:[['rules','Темы и памятки','Выбери ступень и потренируй форму','paper'],['scenes','Грамматика в игре','Мостик, Шар, Регата и Коты Галаты','bridgeArt'],['race','Кубок Измира','Глаголы настоящего времени','raceArt'],['chess','Коты Галаты','Существительные и глаголы','chess']],
+  dialogues:[['shops','По магазинам','12 разговоров Ольги и игры с их репликами','shopWindow'],['talks','Все диалоги','Выбери тему, уровень и роль','talk'],['story','История Ольги','Разговоры в Стамбуле','street'],['island','На Принцевы острова','Разговорный квест','sea'],['rubble','Завал','Понимание ситуации и выбор реплики','rubble']]
 };
 const sample=id=>'../../practice.html?section='+id;
 const links={study:voice+'#study',ears:voice+'#listen',speak:voice+'#speak',island:islands,story:islands+'?story=1',
@@ -62,6 +62,7 @@ function welcome(){
  '<div class="choices">'+card(start?'atlas':'entry','По программе',start?'Продолжить свой маршрут':'Определи свой уровень и получай план на каждый день.','street','01  /  Мой маршрут')+
  card('free','Самостоятельно','Выбирай тему, игру и темп занятия.','butterfly','02  /  Свободный выбор')+'</div>'+
  '<p class="note">Можно переключаться в любой момент.</p>'+
+ row('go/mix','Одна фраза, разные слова','Примерочная и рынок · 6 игр и диалог','sound')+
  '<div class="smalltitle">Быстрый старт</div>'+'<div class="grid">'+card('go/mahjong','Маджонг','Выбрать тему','tiles')+card('go/chess','Коты Галаты','Шахматы с Лейлой','chess')+'</div>'
 }
 function entry(){
@@ -73,6 +74,7 @@ function entry(){
 function free(){
  return head('Что потренируем?','Самостоятельно')+'<div class="grid">'+[
  ['words','Слова','Словарь и игры','butterfly'],['phrases','Фразы','Изучение, слух и речь','jewel'],['grammar','Грамматика','Правила и практика','chess'],['dialogues','Диалоги','Ситуации и роли','talk']].map(a=>card(...a)).join('')+'</div>'+
+ row('go/mix','Одна фраза, разные слова','Примерочная и рынок · 6 игр и диалог','sound')+
  '<div class="smalltitle">Быстрый старт</div>'+'<div class="grid">'+card('go/mahjong','Маджонг','Выбрать тему','tiles')+card('go/chess','Коты Галаты','Шахматы с Лейлой','chess')+'</div>'+row('writing','Письмо','Ввод с клавиатуры во всех четырёх разделах','pen')
 }
 function category(id){
@@ -102,9 +104,10 @@ function run(){
  document.querySelector('.pinStory[open]')?.close();
 
  if(id==='go'&&TopicGames.section(detail)){
-  const mix=detail==='mix',fromGrammar=mix&&originPage==='grammar',words=TopicGames.section(detail)==='words';
+  const mix=detail==='mix',words=TopicGames.section(detail)==='words';
+  const from=detail==='review'?'profile':words?'words':detail==='scenes'||(mix&&originPage==='grammar')?'grammar':detail==='shops'?'dialogues':'phrases';
   document.title=(words?'Слова':mix?'Слова в деле':label[detail])+' · LingQuest';
-  app.innerHTML=header()+'<main>'+back(words?'words':fromGrammar?'grammar':'phrases',words?'Слова':fromGrammar?'Грамматика':'Фразы')+head(words?'Игры со словами':mix?'Одна фраза, разные слова':label[detail],'Самостоятельно')+'<section class="topicShelf"></section></main>'+nav('free');
+  app.innerHTML=header()+'<main>'+back(from,paths[from]||'Профиль')+head(words?'Игры со словами':mix?'Одна фраза, разные слова':label[detail],'Самостоятельно')+'<section class="topicShelf"></section></main>'+nav('free');
   releaseAtlas=TopicGames.open(app.querySelector('.topicShelf'),detail);window.scrollTo(0,0);return
  }
  if(id==='today'||id==='walk'||(id==='go'&&detail==='day')){
