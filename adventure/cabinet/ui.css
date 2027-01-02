@@ -47,10 +47,10 @@ main>.back{margin:-17px 0 12px}
 .garden{background-image:url(../phrase-preview/voice/garden.webp)}
 /* Each sprite has a natural frame ratio. Scale that frame uniformly,
    then clip it inside the artwork window, independently of the label. */
-.art:is(.tiles,.rain,.search,.cross,.listen,.talk,.jewel,.paper,.radio,.mirror,.chess,.rubble,.mazeArt,.detectArt,.shopWindow){
+.art:is(.tiles,.rain,.search,.cross,.listen,.talk,.jewel,.paper,.radio,.mirror,.chess,.rubble,.mazeArt,.detectArt,.galleryArt,.shopWindow){
  container-type:size;overflow:hidden;background:none
 }
-.art:is(.tiles,.rain,.search,.cross,.listen,.talk,.jewel,.paper,.radio,.mirror,.chess,.rubble,.mazeArt,.detectArt,.shopWindow):before{
+.art:is(.tiles,.rain,.search,.cross,.listen,.talk,.jewel,.paper,.radio,.mirror,.chess,.rubble,.mazeArt,.detectArt,.galleryArt,.shopWindow):before{
  content:'';position:absolute;top:var(--fy,50%);left:var(--fx,50%);
  width:100%;width:max(100%,calc(100cqh * var(--ratio)));aspect-ratio:var(--ratio);
  transform:translate(calc(0% - var(--fx,50%)),calc(0% - var(--fy,50%)));
@@ -69,7 +69,7 @@ main>.back{margin:-17px 0 12px}
 .chess,.rubble{--sheet:url(../play/covers.webp);--scale:202%;--ratio:1.5;--frame:.4% .4%;--fx:72%}
 .rubble{--frame:99.6% 99.6%}
 .mazeArt{--sheet:url(../phrase-preview/relics.webp);--scale:204%;--ratio:1.025;--frame:99.5% .4%}
-.detectArt{--sheet:url(../phrase-preview/casebook.webp);--scale:202%;--ratio:2.036;--frame:right top}
+.detectArt{--sheet:url(../phrase-preview/casebook.webp);--scale:202%;--ratio:2.01;--frame:right top;--fy:0%;--fx:44%}
 .shopWindow{--sheet:url(shops.webp);--scale:100%;--ratio:2.015;--frame:right top;--fx:80%}
 .sea{background-image:url(../islands/map.jpg);background-position:50% 54%}
 .note{font-size:14px;text-align:center;margin-top:17px}
@@ -248,9 +248,21 @@ main:has(.walkSpread){padding-top:16px}
 .gameTile{background:#072532;position:relative;isolation:isolate;overflow:hidden;text-align:left;min-height:146px;border:1px solid #efd29878;border-radius:18px;display:flex;align-items:end;padding:12px}
 .gameTile:first-child:nth-last-child(odd){grid-column:1/-1;min-height:120px}
 .gameTile:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#031829 1%,#051f2eec 26%,#03212b40 71%,transparent)}
-.gameTile:first-child:nth-last-child(odd):after{background:linear-gradient(90deg,#031e2afd 1%,#05212ccb 36%,#02182d13 85%)}
-.gameTile:first-child:nth-last-child(odd)>span{width:62%}
-.gameTile .art{left:0}
+/* Give wide game covers a separate image window. Keep faces clear of the title. */
+.treats .gameShelf{grid-template-columns:minmax(0,1fr)}
+.gameTile:is(:first-child:nth-last-child(odd),.treats .gameTile){
+ min-height:120px;align-items:center;background:linear-gradient(112deg,#0c3741,#052630 68%)
+}
+.gameTile:is(:first-child:nth-last-child(odd),.treats .gameTile) .art{
+ inset:0 0 0 auto;height:100%;width:auto;max-width:57%;aspect-ratio:var(--ratio,1.67);
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);
+ mask-image:linear-gradient(90deg,transparent,#000 30%)
+}
+.gameTile:is(:first-child:nth-last-child(odd),.treats .gameTile):after{background:linear-gradient(90deg,#03212c4d 28%,#03212c94 51%,transparent 70%)}
+.gameTile:is(:first-child:nth-last-child(odd),.treats .gameTile)>span{width:56%;text-shadow:0 1px 4px #01161b}
+.gameTile .detectArt{transform-origin:50% 0}
+.gameTile .raceArt{background-position:85% 62%}
+.gameTile .flyArt{background-position:center top}
 .gameTile strong{display:block;color:#fff4d6;font:normal clamp(20px,2.1vw,25px)/1.06 Georgia;letter-spacing:-.02em;text-shadow:0 1px 6px #000;overflow-wrap:anywhere}
 .gameTile span span{display:block;font-size:13px;line-height:1.25;color:#ddedf0;margin-top:4px}
 .gameTile:hover{border-color:#ffdf9d}.gameTile:hover i{transform:scale(1.05)}
@@ -261,7 +273,7 @@ main:has(.walkSpread){padding-top:16px}
 .bridgeArt{background-image:url(pier.webp)}
 .flyArt{background-image:url(fly.webp);background-size:cover;background-position:center 25%}
 .safeArt{background-image:url(../phrase-preview/voice/vault.webp)}
-.galleryArt{background-image:url(../phrase-preview/voice/gallery.webp)}
+.galleryArt{--sheet:url(../phrase-preview/voice/gallery.webp);--scale:304%;--ratio:1.01;--frame:right bottom}
 .prizeInvite{display:block;width:100%;margin:7px 0 15px;border-radius:14px;border:1px solid #eac5739e;min-height:46px;background:linear-gradient(100deg,#173e3e,#0a2833);color:#ffe2a3;text-align:left;padding:9px 14px;font-weight:600}
 .prizeInvite:before{content:'✦';margin-right:8px}
 .deckPreview summary{color:var(--gold);min-height:44px}
