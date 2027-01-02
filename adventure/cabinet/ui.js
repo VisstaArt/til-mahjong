@@ -83,12 +83,63 @@ function category(id){
  return head(paths[id],'Самостоятельно')+show(items[0])+(id==='grammar'||id==='phrases'?row('go/mix','Одна фраза, разные слова','В примерочной и на рынке · грамматика, слух и речь','sound'):'')+row('write/'+id,'Написать по памяти',WriteQuest.subtitle[id],'pen')+
  '<div class="smalltitle">Тренировки</div><div class="grid">'+items.slice(1).map(show).join('')+'</div>'
 }
+// Album membership follows completed course days. The preview never writes to the route.
+function albumLink(done){
+ const count=done?done+' из 12':'Собери первую открытку';
+ const progress=done<12?Visit.snapshot(false,done).step:0;
+ return '<a class="albumLink" href="#album"><span class="printStack" aria-hidden="true">'+
+  [2,1,0].map(k=>'<i>'+Visit.printView(Math.max(0,done-1-k))+'</i>').join('')+
+  '</span><span><h3>Альбом путешествий</h3><p>'+count+(progress?' · В сборке '+progress+'/6':'')+'</p></span>'+icon('chev')+'</a>'
+}
+function travelAlbum(example,detail){
+ const path=example?'album-demo':'album',atlas=IstanbulAtlas;
+ const done=example?3:Visit.load(false).done;
+ const d=Number(detail)-1;
+ const exampleNote=example?'<p class="previewLabel">Пример альбома · Без зачёта</p>':'';
+ if(Number.isInteger(d)&&d>=0&&d<done){
+  const place=Visit.destination(d),[tr,ru]=CityStory.scenes[d][5].split('|');
+  const turn=(index,title,mark)=>index<0||index>=done?'<span></span>':'<a href="#'+path+'/'+(index+1)+'" aria-label="'+title+'">'+icon(mark)+'</a>';
+  return back(path,'Альбом путешествий')+exampleNote+
+   '<article class="postViewer"><div class="albumTurn">'+turn(d-1,'Предыдущая открытка','back')+
+   '<small>Открытка '+(d+1)+' из '+done+'</small>'+turn(d+1,'Следующая открытка','arrow')+'</div>'+
+   '<div class="postScene"><div class="postFront"><div class="postArt">'+Visit.printView(d)+'</div>'+
+   '<h1 lang="tr">'+place[4]+'</h1><p>'+place[3]+'</p></div>'+
+   '<div class="postReverse" aria-hidden="true"><div class="postHead"><span><small>İstanbul · '+(d+1)+'. gün</small>'+atlas.title(d)+'</span>'+
+   '<span class="postMark" aria-hidden="true">'+Visit.printView(d)+icon('compass')+'</span></div>'+
+   '<p class="postMemory">'+atlas.memories[d]+'</p><div class="postQuote"><strong lang="tr">'+tr+'</strong><p>'+ru+'</p></div></div></div>'+
+   '<button type="button" class="turnPrint" aria-pressed="false">'+icon('book')+'<span>Перевернуть открытку</span></button>'+
+   (example?back('album','Мой альбом'):button('outing/'+(d+1),'Вернуться в день '+(d+1)))+'</article>'
+ }
+ const progress=done<12&&!example?Visit.snapshot(false,done).step:0;
+ const shelf=Array.from({length:done},(_,i)=>{
+  const place=Visit.destination(i);
+  return '<a class="albumPrint" href="#'+path+'/'+(i+1)+'"><div class="postArt">'+Visit.printView(i)+
+   '<span>День '+(i+1)+'</span></div><b lang="tr">'+place[4]+'</b><p>'+place[3]+'</p></a>'
+ }).join('');
+ return back(example?'album':'profile',example?'Мой альбом':'Профиль')+exampleNote+head('Альбом путешествий','Каникулы в Стамбуле')+
+  '<div class="albumCount"><span>Собрано '+done+' из 12</span><i aria-hidden="true">'+Array.from({length:12},(_,i)=>'<i class="'+(i<done?'earned':'')+'"></i>').join('')+'</i></div>'+
+  (!example&&done<12?'<a class="inAssembly" href="#outing/'+(done+1)+'">'+Visit.puzzle(done,progress,false,false,'День '+(done+1)+' · '+atlas.title(done))+'<span>'+(progress?'Продолжить сборку':'Начать день')+icon('arrow')+'</span></a>':'')+
+  (done?'<div class="albumShelf">'+shelf+'</div>':'<p class="albumInfo">Заверши шесть остановок дня, и собранная открытка останется здесь. На обороте тебя ждёт фраза из прогулки.</p>'+
+  '<a class="exampleAlbum" href="#album-demo">Посмотреть пример альбома '+icon('chev')+'</a>')+
+  (!example?'<p class="note">Открытки хранятся вместе с прогрессом в этом браузере.</p>':'')
+}
+function mountPrint(){
+ const btn=app.querySelector('.turnPrint');
+ if(!btn)return;
+ btn.onclick=()=>{
+  const reverse=app.querySelector('.postScene').classList.toggle('reversed');
+  app.querySelector('.postFront').setAttribute('aria-hidden',String(reverse));
+  app.querySelector('.postReverse').setAttribute('aria-hidden',String(!reverse));
+  btn.setAttribute('aria-pressed',String(reverse));
+  btn.querySelector('span').textContent=reverse?'Посмотреть открытку':'Перевернуть открытку'
+ }
+}
 function profile(){
  const d=Visit.load(false),r=WriteQuest.stats();
  const vocab=Object.values(TripMaterial.history()),due=vocab.filter(w=>w.due<=Date.now()).length;
  return head('Мой маршрут','Мой профиль')+
  '<div class="profile">'+art('garden')+'<small>Турецкий · А1</small><h2>Каникулы в Стамбуле</h2><p>Пройдено дней · '+d.done+' из 12</p><p>Письмо · '+r.correct+' из '+r.total+'</p></div>'+
- row('go/review','Мои повторения','В тренировках · '+vocab.length+'  /  К повторению · '+due,'book')+
+ albumLink(d.done)+row('go/review','Мои повторения','В тренировках · '+vocab.length+'  /  К повторению · '+due,'book')+
  row('atlas','Карта путешествия','Каникулы в Стамбуле · 12 занятий','map')+row('writing','Мои письменные задания','Повторить слова и выражения','pen')+
  row('go/recording','Мои записи','Для личного архива нужен вход в аккаунт','sound')+
  row('entry','Входной тест','Подобрать старт внутри A1','book')+row('welcome','Выбрать способ занятий','По программе или самостоятельно','compass')+
@@ -144,6 +195,11 @@ function run(){
   app.innerHTML='<div class="viewer"><div>'+back(dest,paths[dest]||'Назад')+'<b>'+name+'</b></div><iframe title="'+name+'" src="'+links[detail]+'"></iframe></div>';
   return
  }
+ if(id==='album'||id==='album-demo'){
+  document.title='Альбом путешествий · LingQuest';
+  app.innerHTML=header()+'<main class="travelAlbum">'+travelAlbum(id==='album-demo',detail)+'</main>'+nav('profile');
+  mountPrint();window.scrollTo(0,0);return
+ }
  const page=Object.hasOwn(paths,id)?id:'';
  const writing=id==='write'&&Object.hasOwn(paths,detail);
  const active=page||writing||id==='free'||id==='writing'?'free':id==='profile'?'profile':'today';
@@ -163,7 +219,12 @@ function run(){
  document.title=(h?.textContent||'Турецкий')+' · LingQuest';
  window.scrollTo(0,0)
 }
+window.addEventListener('storage',e=>{
+ if(e.key!==key('games.v1.chapter'))return;
+ Visit.refresh();
+ if(['#profile','#album'].includes(location.hash))run()
+});
 window.addEventListener('hashchange',run);
-window.addEventListener('pageshow',e=>{if(e.persisted)run()});
+window.addEventListener('pageshow',e=>{if(e.persisted){Visit.refresh();run()}});
 run()
 })();

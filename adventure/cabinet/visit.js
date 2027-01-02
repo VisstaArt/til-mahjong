@@ -234,8 +234,20 @@ const Visit=(()=>{
    edge(x+w,y,0,h,col<2?vertical(row,col):0)+edge(x+w,y+h,-w,0,row?0:-across)+
    edge(x,y+h,0,-h,col?-vertical(row,col-1):0)+'Z'
  }
+ // The final postcard closes the circle at Galata, where the trip began.
+ const destination=day=>atlas.places[(day+1)%atlas.places.length];
+ // Compose each print around the landmark. Use the same window on all six pieces.
+ const views=[[0,0,1],[518,0,1.9],[863,0,2],[232,238,1.32],[500,183,1.5],
+  [811,149,1],[1130,19,1.21],[1046,485,1],[680,539,1],[285,499,1],[338,331,1.42],[0,153,.76]];
+ function printImage(day){
+  const [x,y,zoom]=views[day];
+  return '<image href="../islands/old-town.webp" x="'+(-x*zoom)+'" y="'+(-y*zoom)+'" width="'+(1536*zoom)+'" height="'+(1024*zoom)+'"/>'
+ }
+ function printView(day){
+  return '<svg aria-hidden="true" viewBox="0 0 490 330">'+printImage(day)+'</svg>'
+ }
  function puzzle(day,count,move,large,label){
-  const next=atlas.places[Math.min(day+1,11)],x=Math.max(0,Math.min(1046,next[0]-245)),y=Math.max(0,Math.min(694,next[2]-165));
+  const next=destination(day);
   const order=[3,2,0,5,1,4],ink='mapInk'+(++print);
   const cells=order.map((i,step)=>{
    const filled=step<count,latest=move&&step===count-1;
@@ -245,7 +257,7 @@ const Visit=(()=>{
   const title=label||(day===11?'Последняя открытка':'Открытка следующего дня');
   return '<'+tag+' class="puzzleView '+(large&&move?'complete':'')+'" aria-label="Карта, собрано '+count+' из 6">'+
    '<svg aria-hidden="true" class="pieces" viewBox="0 0 490 330"><defs><pattern id="'+ink+'" patternUnits="userSpaceOnUse" width="490" height="330">'+
-   '<image href="../islands/old-town.webp" x="'+(-x)+'" y="'+(-y)+'" width="1536" height="1024"/></pattern></defs>'+cells+'</svg>'+
+   printImage(day)+'</pattern></defs>'+cells+'</svg>'+
    '<span><small>'+title+'</small><b>'+(count===6?(large&&move?'<span lang="tr">'+next[4]+'</span><span class="cardTranslation">'+next[3]+'</span>':next[3]):count+' из 6 фрагментов')+'</b></span></'+tag+'>'
  }
  function open(root,n,sample){
@@ -290,6 +302,7 @@ const Visit=(()=>{
     back.textContent=trial(sample)?'Вернуться к своему маршруту':d===11?'Завершить каникулы':'На карту · '+atlas.places[d+1][3]+' →';
     back.onclick=()=>{arrival=!sample?.finalPair&&!trial(sample)&&data.done===d+1;location.replace(atlasLink)};
     box.append(back)
+    if(!sample)box.insertAdjacentHTML('beforeend','<a class="toAlbum" href="#album/'+(d+1)+'">Посмотреть в альбоме →</a>')
    }
    if(finish){
     box.innerHTML='<p>'+atlas.memories[d]+'</p>'+puzzle(d,6,true,true)+'<p>'+(d===11?'Из двенадцати открыток сложилась роза ветров. Лейла вручает Ольге отремонтированный компас. На обороте гравировка «Artık burası da senin evin» — «Теперь и здесь твой дом».':CityStory.scenes[d+1][0])+'</p>';
@@ -339,5 +352,6 @@ const Visit=(()=>{
   present(!!sample?.postcard,shortcut);shortcut=false;
   return ()=>cleanup?.()
  }
- return {open,options,stops,games,credit,load,snapshot,launch}
+ function refresh(){delete memory[key(false)]}
+ return {open,options,stops,games,credit,load,snapshot,launch,refresh,printView,destination,puzzle}
 })();
