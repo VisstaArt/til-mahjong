@@ -32,7 +32,7 @@ const Visit=(()=>{
   garden:['Пробуждение','garden','Оживи спящий сад'],
   safe:['Голосовой сейф','safeArt','Открой замок и забери сокровище'],
   talk:['История Ольги','talk','Пройди разговор до конца'],
-  chess:['Коты Галаты','chess','Переведи 12 фраз и сделай 12 ходов'],
+  chess:['Коты Галаты','chess','12 ходов для этапа. Можно доиграть до конца'],
   rubble:['Завал','rubble','Освободи Мехмета из цистерны'],
   gallery:['Картинная галерея','galleryArt','Открой картину по голосу']
  };
@@ -94,16 +94,16 @@ const Visit=(()=>{
  }
  function launch(parent,d,index,id,sample,returnToDay,free=null){
   let close,played=false;
-  function start(){
+  function start(level=false){
    close=play(parent,d,index,id,sample,(won,choose,last,action)=>{
     played=played||won;
-    if(action==='again'){start();return}
+    if(action==='again'||action==='hard'){start(action==='hard');return}
     returnToDay(played,choose,last,action)
-   },free)
+   },free,level)
   }
   start();return ()=>close()
  }
- function play(parent,d,index,id,sample,returnToDay,free){
+ function play(parent,d,index,id,sample,returnToDay,free,chessLevel){
   const material=free||TripMaterial.forDay(d,!sample),mode=phrase.indexOf(id),scene=grammar.indexOf(id);
   const frame=document.createElement('iframe'),panel=document.createElement('section');
   panel.className='viewer expedition';panel.setAttribute('role','dialog');
@@ -126,14 +126,16 @@ const Visit=(()=>{
    if(finished&&!presented){found();return}
    dispose();returnToDay(free?finished:advanced,choose&&!finished,finished?id:null,action)
   }
-  let presented=false,amount=0,total=0;
+  let presented=false,amount=0,total=0,chessTurn=null;
   const purse=window.PhrasePurse,run=purse?.stamp();
   function found(){
    if(!current()||presented)return;
    presented=true;
    if(rewardTimer!=null)clearTimeout(rewardTimer);
    const count=free?0:snapshot(sample,d).step,complete=count===stops.length;
-   const [tr,ru]=id==='mahjong'?['Harika! Tüm çiftleri buldun!','Отлично! Все пары найдены!']:
+   const resumeChess=chessTurn&&!chessTurn.over;
+   const [tr,ru]=resumeChess?['Harika! 12 hamle yaptın!','Отлично! 12 ходов сделано.']:
+    id==='mahjong'?['Harika! Tüm çiftleri buldun!','Отлично! Все пары найдены!']:
     advanced&&complete?['Tebrikler! Haritayı tamamladın!','Поздравляю! Карта собрана!']:
     praise[index>=0?index:Object.keys(games).indexOf(id)%praise.length];
    const next=free?'К играм':complete?'Открыть открытку':'Продолжить путь';
@@ -147,13 +149,24 @@ const Visit=(()=>{
    panel.insertAdjacentHTML('beforeend','<dialog class="mapPrize" aria-labelledby="prizeTitle"><section>'+
     '<div class="prizeLine">'+games[id][0]+'</div>'+
     '<h2 id="prizeTitle" lang="tr">'+tr+'</h2><p>'+ru+'</p>'+progress+reward+
-    '<button class="gold onward">'+next+(destination?' · '+destination:'')+' →</button>'+
-    '<button class="playMore">'+(id==='mahjong'?'Ещё в маджонг':'Сыграть ещё раз')+'</button>'+
+    '<button class="gold onward">'+next+(destination?' · '+destination:'')+'&nbsp;→</button>'+
+    '<button class="playMore">'+(resumeChess?'Доиграть партию':id==='mahjong'?'Ещё в маджонг':'Сыграть ещё раз')+'</button>'+
+    (chessTurn?'<button class="repeatTurn"><span lang="tr">'+chessTurn.phrase+'</span> · Повторить</button>':'')+
     (free?'':'<button class="toWalk">К карте дня</button>')+'</section></dialog>');
    const dialog=panel.querySelector('.mapPrize');
    const go=action=>{if(!current())return;dialog.close();leave(false,action)};
    dialog.querySelector('.onward').onclick=()=>go(free?'map':'next');
-   dialog.querySelector('.playMore').onclick=()=>go('again');
+   if(chessTurn)dialog.querySelector('.repeatTurn').onclick=chessTurn.repeat;
+   dialog.querySelector('.playMore').onclick=()=>{
+    if(!resumeChess){go('again');return}
+    if(!current())return;
+    dialog.close();dialog.remove();
+    frame.inert=false;panel.querySelector('div').inert=false;
+    panel.querySelector('b').textContent='Этап пройден ✓';
+    change.textContent=free?'К играм':'Дальше →';
+    change.onclick=()=>leave(false,free?'map':'next');
+    frame.focus()
+   };
    if(!free)dialog.querySelector('.toWalk').onclick=()=>go('map');
    dialog.oncancel=e=>{e.preventDefault();go('map')};
    dialog.showModal();
@@ -190,6 +203,17 @@ const Visit=(()=>{
    if(word)record(word[0],ok)
   }
   const session={id,material,record,rateLine,history:()=>sample?{}:TripMaterial.history(),scene,win,free:!!free,story:!free,sender:CityStory.sender[d],adaptDialogue:original=>free?original:CityStory.dialogue(d,original),leave:()=>leave(),question:(k,words)=>TripMaterial.question(material,k,words)};
+  if(id==='chess'){
+   session.chessLevel=chessLevel;
+   if(sample?.twelfth&&!sample.shown){sample.shown=true;session.previewChess=true}
+   session.chessCheckpoint=turn=>{
+    if(!current()||finished)return;
+    chessTurn=turn;
+    frame.inert=true;
+    win()
+   };
+   session.restartChess=level=>leave(false,level?'hard':'again')
+  }
   window.LingQuestVisit=session;
   if(id==='mahjong'&&!free){
    session.board=board();
@@ -212,7 +236,7 @@ const Visit=(()=>{
   }else if(scene>=0)frame.src='../../adventure/regatta-grammar/Yor.html';
   else if(voices.includes(id))frame.src='../../adventure/phrase-preview/voice/index.html#'+id;
   else if(id==='talk')frame.src='../../adventure/islands/index.html?story=1&v=72';
-  else if(id==='chess'||id==='rubble')frame.src='../../adventure/play/v1/'+(id==='chess'?'chess':'cistern')+'.html';
+  else if(id==='chess'||id==='rubble')frame.src='../../adventure/play/v1/'+(id==='chess'?'chess.html?v=74':'cistern.html');
   else frame.src='../../practice.html?section='+id+'&v=72';
   parent.hidden=true;parent.after(panel);panel.append(frame);
   window.scrollTo(0,0);
@@ -347,7 +371,7 @@ const Visit=(()=>{
    if((moved||finishedId)&&innerWidth<736)root.querySelector('.visitPaper').scrollIntoView({block:'start'});
    if(moved||finishedId)box.querySelector(finish?'.gold':'.chooseGame')?.focus({preventScroll:true});
    if(action==='next'&&!done)begin(rec);
-   else if(sample?.finalPair&&!sample.shown)begin('mahjong')
+   else if(sample?.finalPair&&!sample.shown)begin(sample.twelfth?'chess':'mahjong')
   }
   present(!!sample?.postcard,shortcut);shortcut=false;
   return ()=>cleanup?.()

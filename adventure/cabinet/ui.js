@@ -34,7 +34,7 @@ const exhibits={
 };
 const sample=id=>'../../practice.html?section='+id;
 const links={study:voice+'#study',ears:voice+'#listen',speak:voice+'#speak',island:islands,story:islands+'?story=1',
- recording:islands+'#recordings',race:'../../adventure/regatta-grammar/Yor.html',chess:'../../adventure/play/v1/chess.html',rubble:'../../adventure/play/v1/cistern.html',
+ recording:islands+'#recordings',race:'../../adventure/regatta-grammar/Yor.html',chess:'../../adventure/play/v1/chess.html?v=74',rubble:'../../adventure/play/v1/cistern.html',
  placement:sample('placement'),list:sample('phrases'),rules:sample('grammar'),talks:sample('dialogues')};
 const label={placement:'Входной тест A1',recording:'Мои записи'};
 for(const items of Object.values(exhibits))for(const [id,title] of items){links[id]??=sample(id);label[id]=title}
@@ -163,6 +163,12 @@ function run(){
  }
  if(id==='today'||id==='walk'||(id==='go'&&detail==='day')){
   location.replace('#outing/'+Math.min(12,Visit.load(false).done+1));return
+ }
+ if(id==='finish'&&detail==='chess'){
+  document.title='Двенадцатый ход · LingQuest';
+  app.innerHTML='<main id="visit"></main>';
+  releaseAtlas=Visit.open(app.querySelector('#visit'),1,{finalPair:true,twelfth:true,done:0,days:{0:['mahjong','maze']}});
+  return
  }
  if(id==='finish'&&detail==='postcard'){
   document.title='Первая открытка · LingQuest';

@@ -411,6 +411,10 @@ main:has(.walkSpread){padding-top:16px}
 .mapPrize .gold{color:#0b2930}
 .mapPrize .playMore{margin-top:9px;border:1px solid #e8c68c91;background:#082e35;border-radius:14px;color:#ffe1a5}
 .mapPrize .toWalk{color:#d1e3e3;font-size:14px}
+.mapPrize .repeatTurn{font-size:14px;color:#aee9df}
+.mapPrize .repeatTurn span{font:18px Georgia,serif;color:#fff3c7}
+.mapPrize:has(.repeatTurn) .pieces{width:min(75%,26svh)}
+@media(max-height:640px){.mapPrize:has(.repeatTurn) .pieces{width:min(60%,21svh)}}
 @media(max-height:560px) and (min-width:610px){
  .mapPrize:has(.pieces){width:min(670px,100% - 24px)}
  .mapPrize:has(.pieces) section{padding:14px 18px;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:center}
