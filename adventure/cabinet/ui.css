@@ -545,3 +545,38 @@ main:has(.walkSpread){padding-top:16px}
  .editMode{margin-top:-5px;font-size:13px}
 }
 @media(prefers-reduced-motion:no-preference){.daySetup[open]{animation:mapArrival .32s ease-out}}
+
+/* Direct access to independent listening and speaking practice */
+.audioEntry{display:flex;align-items:center;gap:14px;min-height:90px;padding:15px 20px;margin-bottom:16px;border:1px solid #e9c47b99;border-radius:20px;background:radial-gradient(ellipse at 74% 100%,#3077746e,transparent 53%),linear-gradient(110deg,#154646,#072832);box-shadow:0 7px 23px #00141a42}
+.audioEntry h3{font-size:clamp(22px,3vw,28px);color:var(--light);letter-spacing:-.025em}
+.audioEntry p{margin-top:4px;color:var(--gold);font-size:14px}
+.audioEntry svg{color:var(--gold)}
+.audioArt{display:flex;margin-left:auto;padding-left:14px}
+.audioArt .art{position:relative;z-index:0;flex:none;width:58px;aspect-ratio:1;border-radius:50%;border:1px solid #e6c481;margin-left:-14px;box-shadow:-3px 0 13px #03151d}
+.audioGames.topicShelf{max-width:none;margin-top:0}
+.audioGames .gameShelf{display:block}
+.audioGames .voiceTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.audioGames .voiceTiles .gameTile{grid-column:auto;align-items:end;padding:14px;min-height:206px}
+.audioGames .voiceTiles .gameTile .art{inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;mask-image:none;-webkit-mask-image:none}
+.audioGames .voiceTiles .gameTile:after{background:linear-gradient(0deg,#031922 1%,#031925de 29%,#03212b15 80%)}
+.audioGames .voiceTiles .gameTile>span{width:100%;text-shadow:0 1px 4px #01161b}
+.audioGames .voiceTiles .gameTile strong{font-size:clamp(21px,2.65vw,24px);text-wrap:balance}
+.audioGames .voiceTiles .gameTile span span{font-size:14px;text-wrap:pretty}
+.audioGames .smalltitle{font:650 13px var(--font-ui,system-ui);color:var(--gold);letter-spacing:.15em;text-transform:uppercase}
+.audioEntry:hover{border-color:#ffe0a3}
+@media(max-width:680px){
+ .audioEntry{padding:12px 13px;gap:7px;min-height:80px;margin-bottom:12px}
+ .audioArt .art{width:43px}
+ .audioGames .voiceTiles{grid-template-columns:minmax(0,1fr);gap:9px}
+ .audioGames .voiceTiles .gameTile{min-height:98px;align-items:center;background:linear-gradient(100deg,#103945,#051f2c)}
+ .audioGames .voiceTiles .gameTile .art{inset:0 0 0 auto;max-width:53%;width:auto;aspect-ratio:var(--ratio,1.72);-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+ .audioGames .voiceTiles .gameTile:after{background:linear-gradient(90deg,transparent 39%,#08273473 55%,transparent 74%)}
+ .audioGames .voiceTiles .gameTile>span{width:59%}
+ .audioGames .voiceTiles .gameTile span span{font-size:13px}
+ .audioGames .smalltitle{margin:18px 0 10px}
+}
+@media(max-width:408px){.audioArt .garden{display:none}}
+@media(max-width:355px){.audioArt{display:none}.audioEntry svg{margin-left:auto}}
+
+.audioGames .safeArt{background-image:url(../phrase-preview/voice/door.webp)}
+.audioGames .radio,.audioEntry .radio{--sheet:url(../phrase-preview/voice/telegraph.webp);--scale:100%;--frame:center}

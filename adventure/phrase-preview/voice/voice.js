@@ -339,7 +339,7 @@ function show(burnStart,broken=false){
  if(visit){
   const back=app.querySelector('header .back');back.textContent=visit.free?'‹ К теме':'‹ К прогулке';
   back.onclick=e=>{e.preventDefault();visit.leave()};
-  $('balance').textContent=mode===1?'Призовая игра':visit.story&&mode<3?'Отправитель · '+visit.sender:visit.material.title
+  $('balance').textContent=mode===1&&!visit.free?'Призовая игра':visit.story&&mode<3?'Отправитель · '+visit.sender:visit.material.title
  }
  if(pathTopic){
   const link=app.querySelector('header .back');

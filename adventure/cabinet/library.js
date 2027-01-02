@@ -1,7 +1,8 @@
 'use strict';
 // Independent sessions reuse the real dictionary. The story never advances here.
 const TopicGames=(()=>{
- const groups={shops:'',scenes:'',mix:'mahjong race radio message mirror safe',words:Visit.stops[0][1],study:Visit.stops[1][1],ears:Visit.stops[3][1],speak:Visit.stops[4][1]};
+ const hearing=Visit.stops[3][1]+' gallery',speaking=Visit.stops[4][1];
+ const groups={audio:hearing+' '+speaking,shops:'',scenes:'',mix:'mahjong race radio message mirror safe',words:Visit.stops[0][1],study:Visit.stops[1][1],ears:hearing,speak:speaking};
  const section=id=>id==='review'?'words':Object.hasOwn(groups,id)?id:groups.words.split(' ').includes(id)?'words':null;
  function pack(rows,words){
   const seen=new Set(),rus=new Set();
@@ -149,6 +150,37 @@ const TopicGames=(()=>{
   }
   root.innerHTML='<label for="chooseTopic">Тема тренировки</label><select id="chooseTopic" disabled></select><p role="status">Загружаю темы…</p><div class="gameShelf"></div>';
   const select=root.querySelector('select'),status=root.querySelector('p'),shelf=root.querySelector('.gameShelf');
+  const vocal=['audio','ears','speak'].includes(key);
+  const cards=new Map();
+  if(vocal){
+   root.classList.add('audioGames');
+   const notes={
+    radio:'Расшифруй 6 сигналов телеграфа',
+    message:'Собери 6 фраз и спаси письмо от огня',
+    gallery:'6 картин со своими фразами',
+    mirror:'Повтори 12 фраз за голосом',
+    garden:'Произнеси 12 фраз и оживи сад',
+    safe:'Произнеси 12 фраз и забери сокровище'
+   };
+   // The six descriptions in the gallery are tied to its illustrations.
+   // It can be played even while a different phrase collection is loading.
+   for(const group of (key==='audio'?['ears','speak']:[key])){
+    const band=document.createElement('section');
+    band.innerHTML='<h2 class="smalltitle">'+(group==='ears'?'На слух':'Вслух')+'</h2><div class="voiceTiles"></div>';
+    for(const id of groups[group].split(' ')){
+     const [name,art]=Visit.games[id];
+     const b=document.createElement('button');
+     b.className='gameTile';b.disabled=id!=='gallery';
+     b.innerHTML='<i aria-hidden="true" class="art '+art+'"></i><span><strong>'+name+'</strong><span>'+notes[id]+'</span></span>';
+     if(id==='gallery')b.onclick=()=>playVoice(b,id,{title:'6 картин',id:'gallery',lines:[]});
+     cards.set(id,b);band.querySelector('.voiceTiles').append(b)
+    }
+    shelf.append(band)
+   }
+  }
+  function playVoice(b,id,material){
+   close=Visit.launch(root,0,-1,id,false,()=>{close=null;b.focus()},material)
+  }
   function error(){
    if(abort.signal.aborted)return;
    status.textContent='Не удалось открыть тему. Проверь подключение. ';
@@ -156,7 +188,10 @@ const TopicGames=(()=>{
   }
   async function choose(){
    const turn=++version,slug=select.value,title=select.selectedOptions[0].text;
-   shelf.replaceChildren();status.textContent='Готовлю подборку…';
+   if(vocal){
+    for(const [id,b] of cards)if(id!=='gallery'){b.disabled=true;b.onclick=null}
+   }else shelf.replaceChildren();
+   status.textContent='Готовлю подборку…';
    try{
     const h=TripMaterial.history();
     const review=Object.entries(h).filter(([,w])=>w.ru).sort((a,b)=>a[1].due-b[1].due).slice(0,30).map(([tr,w])=>({tr,ru:w.ru}));
@@ -175,19 +210,21 @@ const TopicGames=(()=>{
     if(ids.includes(code))ids.unshift(...ids.splice(ids.indexOf(code),1));
     for(const id of ids){
      const [name,art,description]=Visit.games[id];
-     const b=document.createElement('button');b.className='gameTile';
+     if(id==='gallery')continue;
+     const b=vocal?cards.get(id):document.createElement('button');b.className='gameTile';
      const grid=id==='search'||id==='cross',limit=id==='search'?8:9;
      const usable=grid?rows.filter(w=>{const s=activeCourse.upper(w.tr);return s.length>=3&&s.length<=limit&&activeCourse.alphabet.test(s)}):rows;
      b.disabled=usable.length<(words?6:3);
-     b.innerHTML='<i aria-hidden="true" class="art '+art+'"></i><span><strong>'+name+'</strong><span>'+(b.disabled?'В этой теме мало коротких слов':description)+'</span></span>';
+     if(!vocal)b.innerHTML='<i aria-hidden="true" class="art '+art+'"></i><span><strong>'+name+'</strong><span>'+(b.disabled?'В этой теме мало коротких слов':description)+'</span></span>';
      b.onclick=()=>{
       const pool=usable.slice();
       for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
       if(words)pool.sort((a,b)=>Number(history[b.tr]?.due<=now)-Number(history[a.tr]?.due<=now));
       const material={title,id:slug,words:words?pool:[],lines:words?[]:pool.slice(0,12)};
+      if(vocal)return playVoice(b,id,material);
       close=Visit.launch(root,0,-1,id,false,()=>{close=null;choose()},material)
      };
-     shelf.append(b)
+     if(!vocal)shelf.append(b)
     }
    }catch{if(turn===version)error()}
   }
@@ -200,6 +237,7 @@ const TopicGames=(()=>{
     if(words)select.add(new Option('Мои повторения','review'));
     if(code==='review')select.value='review';
     else if(saved&&Array.from(select.options).some(o=>o.value===saved))select.value=saved;
+    else if(vocal&&Array.from(select.options).some(o=>o.value==='privetstvie'))select.value='privetstvie';
     select.disabled=false;select.onchange=choose;choose()
    }catch{error()}
   }
