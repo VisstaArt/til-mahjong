@@ -46,6 +46,17 @@
    backToSetupBtn.textContent=back;backToSetupBtn.title='Вернуться к остановке';
    if(section==='mahjong'){
     setScreen('layout');layoutBackBtn.textContent='‹ '+back;
+    // Only the isolated finish preview starts on the last pair. The regular
+    // matching, win callback and return to the day run unchanged.
+    if(visit.lastPair){
+     const deck=getMahjongDeck(),word=deck.find(w=>w.tr==='kahve')||deck[0];
+     groupRound.words=dayDeckOverride=[word];
+     tileCountSlider.min='2';tileCountSlider.value='2';
+     selectedShape='pyramid';
+     restartBtn.hidden=true;
+     layoutPlayBtn.click();
+     return
+    }
     if(visit.story){
      const board=visit.board||{shape:'pyramid',n:90};
      selectedShape=board.shape;

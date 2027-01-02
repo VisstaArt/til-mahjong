@@ -40,6 +40,10 @@ const Visit=(()=>{
  const phrase=['sea','diamonds','detective','maze','scraps'];
  const grammar=['race','balloon','bridge'];
  const voices=['radio','message','mirror','garden','safe','gallery'];
+ const praise=[
+  ['Harika!','Отлично!'],['Aferin!','Молодец!'],['Çok iyi!','Очень хорошо!'],
+  ['Bravo!','Браво!'],['Mükemmel!','Великолепно!'],['Tebrikler!','Поздравляю!']
+ ];
  function board(){
   const key=activeCourse.key('lq.mahjong.layout.v1');
   let data;
@@ -55,6 +59,7 @@ const Visit=(()=>{
  const memory={};
  const storage=sample=>sample||typeof localStorage==='undefined'?sessionStorage:localStorage;
  function load(sample){
+  if(sample?.finalPair)return sample;
   const id=key(sample);
   if(memory[id])return memory[id];
   try{
@@ -73,10 +78,10 @@ const Visit=(()=>{
   if(d!==data.done||step!==index||!stops[index]?.[1].split(' ').includes(id))return false;
   (data.days[d]??=[]).push(id);
   if(data.days[d].length===stops.length)data.done++;
-  try{storage(sample).setItem(key(sample),JSON.stringify(data))}catch{}
+  if(!sample?.finalPair)try{storage(sample).setItem(key(sample),JSON.stringify(data))}catch{}
   return true
  }
- const route=sample=>sample&&!trial(sample)?'route':'atlas';
+ const route=sample=>sample&&!trial(sample)&&!sample.finalPair?'route':'atlas';
  const address=(sample,d)=>'#'+(sample?'visit':'outing')+'/'+(d+1);
  let arrival=false,shortcut=false;
  function options(sample){
@@ -112,10 +117,7 @@ const Visit=(()=>{
   function found(){
    if(!current())return;
    const count=index+1,complete=count===stops.length;
-   const [tr,ru]=[
-    ['Harika!','Отлично!'],['Aferin!','Молодец!'],['Çok iyi!','Очень хорошо!'],
-    ['Bravo!','Браво!'],['Mükemmel!','Великолепно!'],['Tebrikler! Haritayı tamamladın!','Поздравляю! Карта собрана!']
-   ][index];
+   const [tr,ru]=complete?['Tebrikler! Haritayı tamamladın!','Поздравляю! Карта собрана!']:praise[index];
    const next=complete?(d===11?'Итоги каникул':'Открыть карту'):'Дальше · '+games[CityStory.rec(d,count)][0];
    frame.inert=true;
    panel.querySelector('div').inert=true;
@@ -138,6 +140,14 @@ const Visit=(()=>{
     return
    }
    if(advanced)panel.querySelector('b').textContent='Карта · '+(index+1)+' / 6';
+   else if(!stops[0][1].split(' ').includes(id)){
+    // The word games already display bilingual wins on their own result cards.
+    const [tr,ru]=praise[Object.keys(games).indexOf(id)%praise.length];
+    const label=panel.querySelector('b');
+    label.className='gamePraise';
+    label.setAttribute('role','status');
+    label.innerHTML='<span lang="tr">'+tr+'</span><small>'+ru+'</small>'
+   }
    change.textContent=advanced?(index===5?'Открытка →':'Дальше →'):'К прогулке';
    change.classList.add('earned');exit.textContent=advanced?'✓ Пройдено':free?'‹ К теме':'‹ К прогулке';
    if(free)change.textContent='✓ К играм';
@@ -162,7 +172,13 @@ const Visit=(()=>{
   }
   const session={id,material,record,rateLine,history:()=>sample?{}:TripMaterial.history(),scene,win,free:!!free,story:!free,sender:CityStory.sender[d],adaptDialogue:original=>free?original:CityStory.dialogue(d,original),leave:()=>leave(),question:(k,words)=>TripMaterial.question(material,k,words)};
   window.LingQuestVisit=session;
-  if(id==='mahjong'&&!free)session.board=board();
+  if(id==='mahjong'&&!free){
+   session.board=board();
+   if(sample?.finalPair&&!sample.shown){
+    sample.shown=true;session.lastPair=true;
+    panel.querySelector('b').textContent='Последняя пара'
+   }
+  }
   exit.onclick=session.leave;change.onclick=()=>leave(true);
   if(mode>=0){
    let pending=false;
@@ -178,7 +194,7 @@ const Visit=(()=>{
   else if(voices.includes(id))frame.src='../../adventure/phrase-preview/voice/index.html#'+id;
   else if(id==='talk')frame.src='../../adventure/islands/index.html?story=1';
   else if(id==='chess'||id==='rubble')frame.src='../../adventure/play/v1/'+(id==='chess'?'chess':'cistern')+'.html';
-  else frame.src='../../practice.html?section='+id+'&v=70';
+  else frame.src='../../practice.html?section='+id+'&v=71';
   parent.hidden=true;parent.after(panel);panel.append(frame);
   window.scrollTo(0,0);
   return dispose
@@ -280,7 +296,8 @@ const Visit=(()=>{
    };
    window.scrollTo(0,0);
    if((moved||mahjongWin)&&innerWidth<736)root.querySelector('.visitPaper').scrollIntoView({block:'start'});
-   if(moved||mahjongWin)box.querySelector(finish?'.gold':'.chooseGame')?.focus({preventScroll:true})
+   if(moved||mahjongWin)box.querySelector(finish?'.gold':'.chooseGame')?.focus({preventScroll:true});
+   if(sample?.finalPair&&!sample.shown)begin('mahjong')
   }
   present(false,shortcut);shortcut=false;
   return ()=>cleanup?.()

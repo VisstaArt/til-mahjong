@@ -113,6 +113,12 @@ function run(){
  if(id==='today'||id==='walk'||(id==='go'&&detail==='day')){
   location.replace('#outing/'+Math.min(12,Visit.load(false).done+1));return
  }
+ if(id==='finish'&&detail==='mahjong'){
+  document.title='Последняя пара · LingQuest';
+  app.innerHTML='<main id="visit"></main>';
+  releaseAtlas=Visit.open(app.querySelector('#visit'),1,{finalPair:true,done:0,days:{}});
+  return
+ }
  if(id==='try'||id==='show'||id==='visit'||id==='outing'){
   if(id==='try'&&!/^(?:[1-9]|1[0-2])$/.test(detail)){location.replace('#atlas');return}
   document.title='Каникулы в Стамбуле · LingQuest';

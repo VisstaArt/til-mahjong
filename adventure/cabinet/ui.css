@@ -413,3 +413,6 @@ main:has(.walkSpread){padding-top:16px}
 .tileAward+.puzzleView{justify-content:center;padding:18px 0;margin-bottom:18px}
 .tileAward+.puzzleView .pieces{width:42%}
 .visitPaper .replayBoard{width:100%;border:1px solid #eabe768c;color:#ffe6b6;border-radius:14px;min-height:48px;margin-top:9px;background:#0a333b}
+.expedition .gamePraise{white-space:normal;text-align:center;padding-block:5px;line-height:1.12}
+.gamePraise [lang=tr]{display:block;font:normal clamp(18px,4vw,23px)/1.15 var(--font);color:#ffe29d}
+.gamePraise small{display:block;color:#daece7;font-size:12px;letter-spacing:0;text-transform:none}
