@@ -35,7 +35,7 @@ function galleryPage(host){
      release=Museum.show(stage,i);
      control(modal,'‹ Все картины',list).className='bare'
     });
-    b.setAttribute('aria-label',GalleryDeck.works[i][1]);b.innerHTML='<span>'+frameArt(i)+'</span>'+GalleryDeck.works[i][1]
+    b.setAttribute('aria-label',GalleryDeck.works[i][1]+' · '+GalleryDeck.catalog[i].topic);b.innerHTML='<span>'+frameArt(i)+'</span>'+GalleryDeck.works[i][1]+'<small>'+GalleryDeck.catalog[i].topic+'</small>';b.querySelector('img').loading='lazy'
    }
   }
   modal.onclose=()=>{bye();modal.className=''};list();modal.showModal()

@@ -39,7 +39,7 @@
 .pinakothek #revealTR{display:block;margin:2px auto}
 .pinakothek #feedback{margin:10px 0 6px}
 .pinakothek #next{margin:5px 0 18px}
-.masterArt canvas{display:block;width:100%;cursor:pointer}
+.masterArt canvas{display:block;width:100%;pointer-events:none}
 .artTip,.artMeta{text-align:center;margin:14px auto}
 .artMeta{color:var(--gold);font-size:14px}
 #modal.artArchive{background:#06242d;border:1px solid #b89153;border-radius:18px;color:#fceccf;width:min(94vw,520px);padding:16px;max-height:92dvh;overflow:auto}
@@ -57,7 +57,7 @@
 img.oil{display:block;width:100%;height:100%;object-fit:contain;background:#05171a}
 .artProgress,.miniArchive span{background:#05171a}
 .masterArt{width:min(100% - 6px,calc(53vh * var(--ratio)));width:min(100% - 6px,calc(53svh * var(--ratio)));aspect-ratio:var(--ratio);margin:12px auto 18px;box-sizing:content-box;box-shadow:0 0 0 1px #fbe2a1,0 0 0 4px #744422,0 0 0 5px #cf9d56,0 12px 32px #0009;border-radius:1px}
-.masterArt canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.masterArt canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none}
 .masterArt canvas[hidden]{display:none}
 .masterArt canvas:focus-visible{outline-offset:-4px}
 .salon .plaque,.museumText,.artTip{text-align:center}
@@ -90,3 +90,10 @@ img.oil{display:block;width:100%;height:100%;object-fit:contain;background:#0517
 .artProgress .screens{display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-auto-rows:1fr}
 .artProgress .screens i{border-bottom:1px solid #e8c98c82;background:linear-gradient(110deg,#06171df5,#08313af2)}
 @media(max-height:730px){.artProgress{width:min(99%,calc(144px * var(--ratio)))}}
+
+.salon .artTip:empty{display:none}
+.salon .workTopic{color:var(--ice);font:500 13px/1.3 system-ui;letter-spacing:.035em;margin:10px auto 6px}
+.miniArchive small{display:block;margin:4px auto 0;color:#aecacb;font:12px/1.25 system-ui}
+#artTopic{display:block;max-width:100%;width:min(100%,430px);margin:0 auto 18px;font:16px system-ui;color:#fceccc;background:#0b303b;border:1px solid #bda36c80;border-radius:12px;padding:10px 12px;text-overflow:ellipsis}
+.museumDemo nav{margin-bottom:10px}
+.museumDemo .workTopic{display:none}

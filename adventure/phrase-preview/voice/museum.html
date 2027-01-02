@@ -5,29 +5,35 @@
 <meta name="theme-color" content="#041824">
 <title>Живая галерея · LingQuest</title>
 <link rel="stylesheet" href="voice.css">
-<link rel="stylesheet" href="exhibition.css?v=78">
+<link rel="stylesheet" href="exhibition.css?v=79">
 <main class="museumDemo">
-<header><a class="back" href="../../cabinet/?v=78#go/audio">‹ К играм</a><span class="tag">Турецкая живопись</span></header>
+<header><a class="back" href="../../cabinet/?v=79#go/audio">‹ К играм</a><span class="tag">Турецкая живопись</span></header>
 <nav aria-label="Листать картины"><button id="prev" aria-label="Предыдущая картина">‹</button><span id="number"></span><button id="nextArt" aria-label="Следующая картина">›</button></nav>
+<select id="artTopic" aria-label="Тема занятий"></select>
 <div id="view"></div>
 <div class="miniArchive" id="thumbs"></div>
 </main>
-<script src="collection.js?v=78"></script>
-<script src="museum.js?v=78"></script>
+<script src="collection.js?v=79"></script>
+<script src="museum.js?v=79"></script>
 <script>
 const catalog=GalleryDeck.catalog,el=id=>document.getElementById(id);
 let pos=0,clear;
 function go(i){location.hash=catalog[(i+catalog.length)%catalog.length].code}
 function show(){
  clear?.();pos=Math.max(0,catalog.findIndex(a=>a.code===location.hash.slice(1)));
+ el('artTopic').value=catalog[pos].code;
  el('number').textContent='Картина '+(pos+1)+' из '+catalog.length;
  clear=Museum.show(el('view'),pos);
  for(const [i,b] of Array.from(el('thumbs').children).entries())b.setAttribute('aria-current',i===pos?'true':'false');
  window.scrollTo(0,0)
 }
+for(const a of [...catalog].sort((a,b)=>a.topic.localeCompare(b.topic,'ru'))){
+ el('artTopic').add(new Option(a.topic,a.code))
+}
+el('artTopic').onchange=e=>{location.hash=e.target.value};
 catalog.forEach((a,i)=>{
- const b=document.createElement('button');b.innerHTML='<span>'+Museum.miniature(i)+'</span>'+a.ru;
- b.setAttribute('aria-label',a.ru);b.querySelector('img').loading='lazy';b.onclick=()=>{if(pos===i)window.scrollTo(0,0);else go(i)};el('thumbs').append(b)
+ const b=document.createElement('button');b.innerHTML='<span>'+Museum.miniature(i)+'</span>'+a.ru+'<small>'+a.topic+'</small>';
+ b.setAttribute('aria-label',a.ru+' · '+a.topic);b.querySelector('img').loading='lazy';b.onclick=()=>{if(pos===i)window.scrollTo(0,0);else go(i)};el('thumbs').append(b)
 });
 el('prev').onclick=()=>go(pos-1);el('nextArt').onclick=()=>go(pos+1);
 window.addEventListener('hashchange',show);
