@@ -57,7 +57,7 @@
 img.oil{display:block;width:100%;height:100%;object-fit:contain;background:#05171a}
 .artProgress,.miniArchive span{background:#05171a}
 .masterArt{width:min(100% - 6px,calc(53vh * var(--ratio)));width:min(100% - 6px,calc(53svh * var(--ratio)));aspect-ratio:var(--ratio);margin:12px auto 18px;box-sizing:content-box;box-shadow:0 0 0 1px #fbe2a1,0 0 0 4px #744422,0 0 0 5px #cf9d56,0 12px 32px #0009;border-radius:1px}
-.masterArt canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none}
+.masterArt canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .masterArt canvas[hidden]{display:none}
 .masterArt canvas:focus-visible{outline-offset:-4px}
 .salon .plaque,.museumText,.artTip{text-align:center}
